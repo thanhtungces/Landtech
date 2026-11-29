@@ -81,7 +81,13 @@
   <script>
     // bản web / iPhone: chạy offline + xin giữ dữ liệu lâu dài (bản Android không cần)
     if (!window.AndroidBridge && location.protocol === 'https:' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(function () { });
+      var swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (swReloaded) return;
+        swReloaded = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () { });
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { });
     }
   </script>
