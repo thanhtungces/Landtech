@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2.20' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2026.11.29' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
   const DEF = { mode: 'auto', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
@@ -23,12 +23,31 @@
   map.attributionControl.setPrefix(APP.name + ' © ' + APP.author + ' · ĐT ' + APP.phone);
 
   const GO = (l) => 'https://mt{s}.google.com/vt/lyrs=' + l + '&x={x}&y={y}&z={z}&hl=vi';
+  const BingTileLayer = L.TileLayer.extend({
+    getTileUrl(coords) {
+      let q = '';
+      for (let i = coords.z; i > 0; i--) {
+        let d = 0;
+        const m = 1 << (i - 1);
+        if (coords.x & m) d += 1;
+        if (coords.y & m) d += 2;
+        q += d;
+      }
+      const s = this._getSubdomain(coords);
+      return L.Util.template(this._url, L.extend({ s, q }, this.options));
+    }
+  });
   const BASES = {
     gsat: { name: 'Vệ tinh Google (nét nhất, zoom sâu)', url: GO('s'), o: { subdomains: '0123', maxNativeZoom: 21, maxZoom: 22, attribution: 'Imagery © Google' } },
     ghyb: { name: 'Vệ tinh + tên đường (Google)', url: GO('y'), o: { subdomains: '0123', maxNativeZoom: 21, maxZoom: 22, attribution: 'Imagery © Google' } },
+    bing: { name: 'Vệ tinh Bing (Microsoft, rõ nét)', url: 'https://ecn.t{s}.tiles.virtualearth.net/tiles/a{q}.jpeg?g=1', quadkey: true, o: { subdomains: '0123', minZoom: 1, maxNativeZoom: 19, maxZoom: 22, attribution: 'Imagery © Microsoft Bing' } },
+    binghyb: { name: 'Vệ tinh + tên đường (Bing)', url: 'https://ecn.t{s}.tiles.virtualearth.net/tiles/h{q}.jpeg?g=1&mkt=vi-VN', quadkey: true, o: { subdomains: '0123', minZoom: 1, maxNativeZoom: 19, maxZoom: 22, attribution: 'Imagery © Microsoft Bing' } },
+    esri_clarity: { name: 'Vệ tinh Esri Clarity (ảnh nét, ít mây)', url: 'https://clarity.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', labels: true, o: { maxNativeZoom: 19, maxZoom: 22, attribution: 'Tiles © Esri, Maxar' } },
+    esri: { name: 'Vệ tinh Esri (zoom tới 18, sau đó phóng ảnh)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', labels: true, o: { maxNativeZoom: 18, maxZoom: 22, attribution: 'Tiles © Esri, Maxar, Earthstar Geographics' } },
+    esri17: { name: 'Vệ tinh Esri (vùng nông thôn ít chi tiết, zoom 17)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', labels: true, o: { maxNativeZoom: 17, maxZoom: 22, attribution: 'Tiles © Esri' } },
+    s2: { name: 'Vệ tinh Sentinel-2 (2024, ít mây, toàn cảnh)', url: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg', labels: true, o: { maxNativeZoom: 14, maxZoom: 22, attribution: 'Sentinel-2 cloudless © EOX' } },
     groad: { name: 'Bản đồ đường (Google)', url: GO('m'), o: { subdomains: '0123', maxNativeZoom: 20, maxZoom: 22, attribution: 'Map © Google' } },
-    esri: { name: 'Vệ tinh Esri (zoom tới 18, sau đó phóng ảnh)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', o: { maxNativeZoom: 18, maxZoom: 22, attribution: 'Tiles © Esri, Maxar, Earthstar Geographics' } },
-    esri17: { name: 'Vệ tinh Esri (vùng nông thôn ít chi tiết, zoom 17)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', o: { maxNativeZoom: 17, maxZoom: 22, attribution: 'Tiles © Esri' } },
+    gterr: { name: 'Địa hình + đường (Google)', url: GO('p'), o: { subdomains: '0123', maxNativeZoom: 20, maxZoom: 22, attribution: 'Map © Google' } },
     osm: { name: 'Bản đồ đường phố (OSM)', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', o: { maxNativeZoom: 19, maxZoom: 22, attribution: '© OpenStreetMap contributors' } },
     topo: { name: 'Địa hình (Esri)', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', o: { maxNativeZoom: 18, maxZoom: 22, attribution: 'Tiles © Esri' } },
     none: { name: 'Không có nền (đen)', url: null }
@@ -39,9 +58,10 @@
     if (!BASES[k]) k = 'gsat';
     S.base = k; save();
     if (baseLayer) map.removeLayer(baseLayer);
-    baseLayer = BASES[k].url ? L.tileLayer(BASES[k].url, BASES[k].o).addTo(map) : null;
+    const b = BASES[k];
+    baseLayer = b.url ? (b.quadkey ? new BingTileLayer(b.url, b.o) : L.tileLayer(b.url, b.o)).addTo(map) : null;
     if (baseLayer) baseLayer.bringToBack();
-    if (S.labels && (k === 'esri' || k === 'esri17')) LABELS.addTo(map); else map.removeLayer(LABELS);
+    if (S.labels && b.labels) LABELS.addTo(map); else map.removeLayer(LABELS);
   }
   setBase(S.base);
 
