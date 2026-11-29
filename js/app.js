@@ -314,7 +314,7 @@
     return pts.map(p => { const ll = Ly.P(p); const r = CRS.toVN2000(ll[0], ll[1], S.lon0); return [r.E, r.N]; });
   }
 
-  Attr.init({ layers: () => layers, S, map, openSheet, closeSheet, toast, esc, fmt, loading, select, markColors: MARK_COLORS, markLabelOf });
+  Attr.init({ layers: () => layers, S, map, openSheet, closeSheet, toast, esc, fmt, loading, select, markColors: MARK_COLORS });
   FindNav.init({ layers: () => layers, S, map, openSheet, closeSheet, toast, esc, fmt, select });
 
   // Giữ tay (hoặc chuột phải) lên bản đồ: dẫn đường tới điểm đó
