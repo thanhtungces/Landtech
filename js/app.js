@@ -14,6 +14,7 @@
   const save = () => { try { localStorage.setItem('settings', JSON.stringify(S)); } catch (e) { } };
   if (S.textMinPx === 5) S.textMinPx = 3;
   if (S.base === 'esri') S.base = 'gsat';
+  if (!S.baseDef2026) { S.base = 'gsat'; S.baseDef2026 = 1; save(); } // bản 2026.11.29: mặc định vệ tinh Google mới & nét nhất
   if (!S.luDef0) { S.luAlpha = 0; S.luDef0 = 1; save(); } // bản 2.17: mặc định không tô màu nền (0%)
   window.__dgnUor = S.dgnUor || 0;
 
