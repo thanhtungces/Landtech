@@ -1153,6 +1153,99 @@
 
   // ---------- GPS ----------
   let gpsWatch = null, gpsMarker = null, gpsCircle = null, gpsFirst = true;
+  let gpsCompassOn = false, gpsCompassHeading = null, gpsLastPos = null;
+  let gpsSin = 0, gpsCos = 0, gpsHasSmooth = false, gpsUiTimer = 0;
+  const GPS_DIRS = ['B', 'ĐB', 'Đ', 'ĐN', 'N', 'TN', 'T', 'TB'];
+  const gpsConeSvg = '<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><linearGradient id="gpsConeG" x1="0" y1="1" x2="0" y2="0">' +
+    '<stop offset="0%" stop-color="#2f9bff" stop-opacity="0.6"/>' +
+    '<stop offset="100%" stop-color="#2f9bff" stop-opacity="0"/>' +
+    '</linearGradient></defs>' +
+    '<path d="M28 28 L15 5.5 A26 26 0 0 1 41 5.5 Z" fill="url(#gpsConeG)"/>' +
+    '<polygon points="28,10 24,17 32,17" fill="#2f9bff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '</svg>';
+
+  function fmtDir(deg) { return GPS_DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
+  function accMeta(acc) {
+    const cls = acc <= 10 ? 'good' : acc <= 30 ? 'mid' : 'poor';
+    const label = acc <= 10 ? 'Tốt' : acc <= 30 ? 'Trung bình' : 'Kém';
+    const text = acc < 10 ? acc.toFixed(1) : String(Math.round(acc));
+    return { cls, label, text };
+  }
+  function currentHeading() {
+    if (gpsCompassHeading != null && isFinite(gpsCompassHeading)) return gpsCompassHeading;
+    if (gpsLastPos && gpsLastPos.heading != null && isFinite(gpsLastPos.heading)) return gpsLastPos.heading;
+    return null;
+  }
+  function updateGpsCone() {
+    if (!gpsMarker) return;
+    const el = gpsMarker.getElement();
+    if (!el) return;
+    const cone = el.querySelector('.gps-cone');
+    if (!cone) return;
+    const h = currentHeading();
+    if (h == null) { cone.style.display = 'none'; }
+    else { cone.style.display = 'block'; cone.style.transform = 'rotate(' + h.toFixed(1) + 'deg)'; }
+  }
+  function updateGpsInfo(force) {
+    const now = Date.now();
+    if (!force && now - gpsUiTimer < 180) return;
+    gpsUiTimer = now;
+    const h = currentHeading();
+    const hHtml = h != null
+      ? '<span class="gps-hdg">🧭 ' + Math.round(h) + '° ' + fmtDir(h) + '</span>'
+      : '<span class="gps-hdg" style="opacity:.6">🧭 --°</span>';
+    if (gpsLastPos) {
+      const a = accMeta(gpsLastPos.accuracy);
+      $('gpsBox').innerHTML = '<span>📍</span><span class="gps-acc ' + a.cls + '">±' + a.text + ' m</span>' +
+        '<span class="sep">·</span>' + hHtml;
+      $('gpsBox').classList.remove('hidden');
+      if (gpsMarker) {
+        const vn = CRS.toVN2000(gpsLastPos.lat, gpsLastPos.lng, S.lon0);
+        const hLine = h != null ? '<br>Hướng xoay: <b>' + Math.round(h) + '° (' + fmtDir(h) + ')</b>' : '';
+        const html = '<b>Vị trí của tôi</b><br>Độ chính xác: <b>±' + a.text + ' m</b> (' + a.label + ')' + hLine +
+          '<br>Vĩ độ ' + gpsLastPos.lat.toFixed(7) + '<br>Kinh độ ' + gpsLastPos.lng.toFixed(7) +
+          '<br>VN-2000 (KTT ' + CRS.fmtDeg(S.lon0) + '):<br>X = ' + fmt(vn.N, 3) + '<br>Y = ' + fmt(vn.E, 3);
+        if (!gpsMarker.getPopup()) gpsMarker.bindPopup(html);
+        else gpsMarker.setPopupContent(html);
+      }
+    }
+  }
+  function onDeviceOrient(e) {
+    if (gpsWatch == null) return;
+    let raw = null;
+    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+      raw = e.webkitCompassHeading + ((screen.orientation && screen.orientation.angle) || window.orientation || 0);
+    } else if (e.alpha != null && (e.absolute === true || e.type === 'deviceorientationabsolute')) {
+      raw = 360 - e.alpha + ((screen.orientation && screen.orientation.angle) || window.orientation || 0);
+    }
+    if (raw == null || !isFinite(raw)) return;
+    raw = ((raw % 360) + 360) % 360;
+    const rad = raw * Math.PI / 180;
+    if (!gpsHasSmooth) { gpsSin = Math.sin(rad); gpsCos = Math.cos(rad); gpsHasSmooth = true; }
+    else { gpsSin = gpsSin * 0.72 + Math.sin(rad) * 0.28; gpsCos = gpsCos * 0.72 + Math.cos(rad) * 0.28; }
+    gpsCompassHeading = ((Math.atan2(gpsSin, gpsCos) * 180 / Math.PI) + 360) % 360;
+    updateGpsCone();
+    updateGpsInfo(false);
+  }
+  function startCompass() {
+    if (gpsCompassOn) return;
+    gpsCompassOn = true;
+    window.addEventListener('deviceorientationabsolute', onDeviceOrient, true);
+    window.addEventListener('deviceorientation', onDeviceOrient, true);
+  }
+  function stopCompass() {
+    if (!gpsCompassOn) return;
+    gpsCompassOn = false;
+    window.removeEventListener('deviceorientationabsolute', onDeviceOrient, true);
+    window.removeEventListener('deviceorientation', onDeviceOrient, true);
+    gpsCompassHeading = null; gpsHasSmooth = false;
+  }
+
+  $('gpsBox').onclick = () => {
+    if (gpsMarker) { map.setView(gpsMarker.getLatLng(), Math.max(map.getZoom(), 18)); gpsMarker.openPopup(); }
+  };
+
   $('btnGps').onclick = () => {
     if (gpsWatch != null) {
       if (gpsMarker && !gpsFirst) { map.setView(gpsMarker.getLatLng(), Math.max(map.getZoom(), 18)); }
@@ -1160,15 +1253,32 @@
     }
     if (!navigator.geolocation) return toast('Thiết bị không hỗ trợ định vị.', true);
     $('btnGps').classList.add('on'); gpsFirst = true;
+    // Xin quyền la bàn trên iOS 13+ (phải gọi trực tiếp trong sự kiện chạm)
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then((st) => { if (st === 'granted') startCompass(); }).catch(() => {});
+    } else if (typeof DeviceOrientationEvent !== 'undefined') {
+      startCompass();
+    }
     toast('Đang lấy vị trí GPS…');
     gpsWatch = navigator.geolocation.watchPosition((pos) => {
       const ll = [pos.coords.latitude, pos.coords.longitude];
+      gpsLastPos = { lat: ll[0], lng: ll[1], accuracy: pos.coords.accuracy, heading: pos.coords.heading };
       if (!gpsMarker) {
-        gpsMarker = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="gps-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 1000 }).addTo(map);
-        gpsCircle = L.circle(ll, { radius: pos.coords.accuracy, color: '#2f9bff', weight: 1, fillOpacity: 0.12, interactive: false }).addTo(map);
-      } else { gpsMarker.setLatLng(ll); gpsCircle.setLatLng(ll).setRadius(pos.coords.accuracy); }
-      const vn = CRS.toVN2000(ll[0], ll[1], S.lon0);
-      gpsMarker.bindPopup('Vị trí của tôi (±' + Math.round(pos.coords.accuracy) + ' m)<br>Vĩ độ ' + ll[0].toFixed(7) + '<br>Kinh độ ' + ll[1].toFixed(7) + '<br>VN-2000 (KTT ' + CRS.fmtDeg(S.lon0) + '):<br>X = ' + fmt(vn.N, 3) + '<br>Y = ' + fmt(vn.E, 3));
+        gpsMarker = L.marker(ll, {
+          icon: L.divIcon({
+            className: '',
+            html: '<div class="gps-wrap"><div class="gps-cone" style="display:none">' + gpsConeSvg + '</div><div class="gps-dot"></div></div>',
+            iconSize: [56, 56], iconAnchor: [28, 28]
+          }),
+          zIndexOffset: 1000
+        }).addTo(map);
+        gpsCircle = L.circle(ll, { radius: pos.coords.accuracy, color: '#2f9bff', weight: 1.5, opacity: 0.65, fillColor: '#2f9bff', fillOpacity: 0.12, interactive: false }).addTo(map);
+      } else {
+        gpsMarker.setLatLng(ll);
+        gpsCircle.setLatLng(ll).setRadius(pos.coords.accuracy);
+      }
+      updateGpsCone();
+      updateGpsInfo(true);
       if (gpsFirst) { map.setView(ll, Math.max(map.getZoom(), 18)); gpsFirst = false; }
     }, (err) => {
       toast('Không lấy được vị trí: ' + err.message + '\nHãy bật GPS và cấp quyền Vị trí cho app.', true);
@@ -1179,7 +1289,10 @@
   function stopGpsIfDouble() { const now = Date.now(); if (now - lastGpsTap < 600) { stopGps(); toast('Đã tắt GPS'); } lastGpsTap = now; }
   function stopGps() {
     if (gpsWatch != null) navigator.geolocation.clearWatch(gpsWatch);
-    gpsWatch = null; $('btnGps').classList.remove('on');
+    gpsWatch = null; gpsLastPos = null;
+    stopCompass();
+    $('btnGps').classList.remove('on');
+    $('gpsBox').classList.add('hidden');
     if (gpsMarker) { map.removeLayer(gpsMarker); map.removeLayer(gpsCircle); gpsMarker = gpsCircle = null; }
   }
 

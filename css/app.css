@@ -79,7 +79,17 @@ select, input[type=number], input[type=text] { width: 100%; font: inherit; color
 .leaflet-control-attribution { font-size: 10px; background: rgba(0,0,0,.5) !important; color: #ccc; }
 .leaflet-control-attribution a { color: #9cf; }
 .leaflet-control-scale-line { background: rgba(0,0,0,.5); color: #fff; border-color: #fff; }
-.gps-dot { width: 18px; height: 18px; border-radius: 50%; background: #2f9bff; border: 3px solid #fff; box-shadow: 0 0 6px rgba(0,0,0,.6); }
+.gps-wrap { position: relative; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.gps-cone { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 50%; will-change: transform; }
+.gps-cone svg { display: block; width: 56px; height: 56px; }
+.gps-dot { position: relative; z-index: 2; width: 18px; height: 18px; border-radius: 50%; background: #2f9bff; border: 3px solid #fff; box-shadow: 0 0 6px rgba(0,0,0,.6); pointer-events: auto; }
+#gpsBox { position: absolute; z-index: 1000; left: 8px; bottom: calc(86px + env(safe-area-inset-bottom)); max-width: calc(100vw - 84px); background: rgba(28,34,43,.92); border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; box-shadow: 0 2px 8px rgba(0,0,0,.45); cursor: pointer; }
+#gpsBox .gps-acc { font-weight: 700; }
+#gpsBox .gps-acc.good { color: #22c38e; }
+#gpsBox .gps-acc.mid { color: #ffd54a; }
+#gpsBox .gps-acc.poor { color: #ff7b5c; }
+#gpsBox .gps-hdg { color: #7cc4ff; font-weight: 600; }
+#gpsBox .sep { color: var(--muted); }
 
 /* --- Tung_LandTech: bảng, tra cứu, giới thiệu --- */
 #sheetBody .info { margin: 6px 0; font-size: 14px; }
@@ -130,6 +140,7 @@ button.mini { padding: 2px 7px; font-size: 12px; border-radius: 6px; margin-righ
 #timeBar .tb-op { flex: 1; min-width: 110px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 #timeBar .tb-op input { flex: 1; min-width: 50px; }
 body.time-on #coordBox, body.time-on #measureBox { bottom: calc(158px + env(safe-area-inset-bottom)); }
+body.time-on #gpsBox { bottom: calc(218px + env(safe-area-inset-bottom)); }
 body.time-on #fab { bottom: calc(170px + env(safe-area-inset-bottom)); }
 #swipe { position: absolute; z-index: 980; top: 0; bottom: 0; width: 0; pointer-events: none; }
 #swipe .sw-line { position: absolute; top: 0; bottom: 0; left: -1px; width: 3px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.8); }
