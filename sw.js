@@ -2,7 +2,7 @@
  * Tung_LandTech – chạy offline khi cài lên iPhone / iPad (web app).
  * Lưu sẵn toàn bộ file của app; ảnh nền vệ tinh vẫn tải qua mạng.
  */
-const CACHE = 'tlt-v2026.12.04a';
+const CACHE = 'tlt-v2026.12.04b';
 const FILES = [
     './',
     'css/app.css',
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (e) => {
   const isAppCode = e.request.mode === 'navigate' || /\/($|index\.html$|js\/|css\/)/.test(u.pathname);
   if (isAppCode) {
     e.respondWith(
-      fetch(e.request).then(res => {
+      fetch(e.request, { cache: 'no-cache' }).then(res => {
         if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); }
         return res;
       }).catch(() => caches.match(e.request, { ignoreSearch: true }))
