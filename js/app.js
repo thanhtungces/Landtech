@@ -1151,10 +1151,11 @@
       '<div class="hint">© ' + new Date().getFullYear() + ' ' + APP.author + '. Bảo lưu mọi quyền.</div></div>');
   };
 
-  // ---------- GPS ----------
+  // ---------- GPS & Xoay bản đồ ----------
   let gpsWatch = null, gpsMarker = null, gpsCircle = null, gpsFirst = true;
   let gpsCompassOn = false, gpsCompassHeading = null, gpsLastPos = null;
   let gpsSin = 0, gpsCos = 0, gpsHasSmooth = false, gpsUiTimer = 0;
+  let mapRotOn = false, mapRotRad = 0;
   const GPS_DIRS = ['B', 'ĐB', 'Đ', 'ĐN', 'N', 'TN', 'T', 'TB'];
   const gpsConeSvg = '<svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">' +
     '<defs><linearGradient id="gpsConeG" x1="0" y1="1" x2="0" y2="0">' +
@@ -1164,6 +1165,34 @@
     '<path d="M28 28 L15 5.5 A26 26 0 0 1 41 5.5 Z" fill="url(#gpsConeG)"/>' +
     '<polygon points="28,10 24,17 32,17" fill="#2f9bff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>' +
     '</svg>';
+
+  // Chỉnh tọa độ chạm & kéo khi bản đồ đang xoay bằng CSS
+  const origGetMousePos = L.DomEvent.getMousePosition;
+  L.DomEvent.getMousePosition = function (e, container) {
+    if (mapRotRad !== 0 && container === map.getContainer()) {
+      const sx = e.clientX - window.innerWidth / 2;
+      const sy = e.clientY - window.innerHeight / 2;
+      const c = Math.cos(mapRotRad), s = Math.sin(mapRotRad);
+      return new L.Point(container.clientWidth / 2 + (sx * c + sy * s), container.clientHeight / 2 + (-sx * s + sy * c));
+    }
+    return origGetMousePos.call(this, e, container);
+  };
+  if (map.dragging && map.dragging._draggable) {
+    const dr = map.dragging._draggable;
+    const origMove = dr._onMove;
+    dr._onMove = function (e) {
+      if (mapRotRad !== 0 && this._startPoint && !(e.touches && e.touches.length > 1)) {
+        const pt = e.touches && e.touches.length === 1 ? e.touches[0] : e;
+        const dx = pt.clientX - this._startPoint.x, dy = pt.clientY - this._startPoint.y;
+        const c = Math.cos(mapRotRad), s = Math.sin(mapRotRad);
+        const rx = this._startPoint.x + (dx * c + dy * s), ry = this._startPoint.y + (-dx * s + dy * c);
+        const fakePt = { clientX: rx, clientY: ry };
+        const fakeEv = { touches: e.touches ? [fakePt] : undefined, clientX: rx, clientY: ry, preventDefault: () => e.preventDefault && e.preventDefault(), stopPropagation: () => e.stopPropagation && e.stopPropagation() };
+        return origMove.call(this, fakeEv);
+      }
+      return origMove.call(this, e);
+    };
+  }
 
   function fmtDir(deg) { return GPS_DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
   function accMeta(acc) {
@@ -1176,6 +1205,24 @@
     if (gpsCompassHeading != null && isFinite(gpsCompassHeading)) return gpsCompassHeading;
     if (gpsLastPos && gpsLastPos.heading != null && isFinite(gpsLastPos.heading)) return gpsLastPos.heading;
     return null;
+  }
+  function applyMapRotation(h) {
+    if (!mapRotOn) { mapRotRad = 0; return; }
+    const deg = h != null ? h : 0;
+    mapRotRad = -deg * Math.PI / 180;
+    $('map').style.transform = 'translate(-50%, -50%) rotate(' + (-deg).toFixed(1) + 'deg)';
+  }
+  function setMapRotate(on) {
+    mapRotOn = !!on;
+    document.body.classList.toggle('map-rot', mapRotOn);
+    if (!mapRotOn) {
+      mapRotRad = 0;
+      $('map').style.transform = '';
+    } else {
+      applyMapRotation(currentHeading());
+    }
+    map.invalidateSize({ animate: false });
+    updateGpsInfo(true);
   }
   function updateGpsCone() {
     if (!gpsMarker) return;
@@ -1198,7 +1245,8 @@
     if (gpsLastPos) {
       const a = accMeta(gpsLastPos.accuracy);
       $('gpsBox').innerHTML = '<span>📍</span><span class="gps-acc ' + a.cls + '">±' + a.text + ' m</span>' +
-        '<span class="sep">·</span>' + hHtml;
+        '<span class="sep">·</span>' + hHtml +
+        '<button type="button" class="gps-rot' + (mapRotOn ? ' on' : '') + '">↻ Xoay BĐ</button>';
       $('gpsBox').classList.remove('hidden');
       if (gpsMarker) {
         const vn = CRS.toVN2000(gpsLastPos.lat, gpsLastPos.lng, S.lon0);
@@ -1226,6 +1274,7 @@
     else { gpsSin = gpsSin * 0.72 + Math.sin(rad) * 0.28; gpsCos = gpsCos * 0.72 + Math.cos(rad) * 0.28; }
     gpsCompassHeading = ((Math.atan2(gpsSin, gpsCos) * 180 / Math.PI) + 360) % 360;
     updateGpsCone();
+    applyMapRotation(gpsCompassHeading);
     updateGpsInfo(false);
   }
   function startCompass() {
@@ -1242,7 +1291,12 @@
     gpsCompassHeading = null; gpsHasSmooth = false;
   }
 
-  $('gpsBox').onclick = () => {
+  $('gpsBox').onclick = (e) => {
+    if (e.target && e.target.closest('.gps-rot')) {
+      setMapRotate(!mapRotOn);
+      toast(mapRotOn ? 'Đã bật xoay bản đồ theo hướng' : 'Đã tắt xoay bản đồ');
+      return;
+    }
     if (gpsMarker) { map.setView(gpsMarker.getLatLng(), Math.max(map.getZoom(), 18)); gpsMarker.openPopup(); }
   };
 
@@ -1278,6 +1332,7 @@
         gpsCircle.setLatLng(ll).setRadius(pos.coords.accuracy);
       }
       updateGpsCone();
+      applyMapRotation(currentHeading());
       updateGpsInfo(true);
       if (gpsFirst) { map.setView(ll, Math.max(map.getZoom(), 18)); gpsFirst = false; }
     }, (err) => {
@@ -1290,6 +1345,7 @@
   function stopGps() {
     if (gpsWatch != null) navigator.geolocation.clearWatch(gpsWatch);
     gpsWatch = null; gpsLastPos = null;
+    if (mapRotOn) setMapRotate(false);
     stopCompass();
     $('btnGps').classList.remove('on');
     $('gpsBox').classList.add('hidden');

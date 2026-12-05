@@ -90,6 +90,10 @@ select, input[type=number], input[type=text] { width: 100%; font: inherit; color
 #gpsBox .gps-acc.poor { color: #ff7b5c; }
 #gpsBox .gps-hdg { color: #7cc4ff; font-weight: 600; }
 #gpsBox .sep { color: var(--muted); }
+#gpsBox .gps-rot { padding: 3px 8px; font-size: 12px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+#gpsBox .gps-rot.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+body.map-rot #map { inset: auto; left: 50%; top: 50%; width: 145vmax; height: 145vmax; transform-origin: 50% 50%; will-change: transform; }
+body.map-rot .leaflet-control-container { display: none; }
 
 /* --- Tung_LandTech: bảng, tra cứu, giới thiệu --- */
 #sheetBody .info { margin: 6px 0; font-size: 14px; }
