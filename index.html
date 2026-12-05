@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#0F3D5E">
   <meta name="format-detection" content="telephone=no">
   <link rel="stylesheet" href="lib/leaflet.css">
-  <link rel="stylesheet" href="css/app.css?v=2026.12.04c">
+  <link rel="stylesheet" href="css/app.css?v=2026.12.04d">
 </head>
 <body>
   <div id="map"></div>
@@ -32,6 +32,7 @@
 
   <div id="fab">
     <button id="btnGps" title="Vị trí của tôi">◎</button>
+    <button id="btnStake" title="Bắt điểm & Tìm mốc">🎯</button>
     <button id="btnMeasure" title="Đo khoảng cách / diện tích">📏</button>
     <button id="btnCross" title="Tọa độ tâm màn hình">✛</button>
     <button id="btnTime" title="Xem lùi thời gian ảnh vệ tinh">🕘</button>
@@ -42,8 +43,9 @@
   <section id="fInfo" class="hidden"></section>
   <div id="measureBox" class="hidden">
     <div id="measureText">Chạm lên bản đồ để thêm điểm</div>
-    <div class="row"><button id="mUndo">↶ Lùi</button><button id="mClear">Xóa</button><button id="mClose">Đóng</button></div>
+    <div class="row"><button id="mSnap" class="on">🧲 Bắt điểm</button><button id="mUndo">↶ Lùi</button><button id="mClear">Xóa</button><button id="mClose">Đóng</button></div>
   </div>
+  <div id="stakeBox" class="hidden"></div>
 
   <input type="file" id="fileInput" multiple hidden>
 
@@ -70,14 +72,14 @@
   <script src="js/gdb.js"></script>
   <script src="js/loaders.js"></script>
   <script src="js/export.js"></script>
-  <script src="js/fastlayer.js?v=2026.11.29e"></script>
+  <script src="js/fastlayer.js?v=2026.12.04d"></script>
   <script src="js/textlayer.js"></script>
   <script src="js/landuse.js"></script>
   <script src="js/attr.js?v=2026.11.29e"></script>
   <script src="js/polygonize.js"></script>
   <script src="js/wayback.js"></script>
   <script src="js/findnav.js?v=2026.11.29e"></script>
-  <script src="js/app.js?v=2026.12.04c"></script>
+  <script src="js/app.js?v=2026.12.04d"></script>
   <script>
     // bản web / iPhone: chạy offline + xin giữ dữ liệu lâu dài (bản Android không cần)
     if (!window.AndroidBridge && location.protocol === 'https:' && 'serviceWorker' in navigator) {

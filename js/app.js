@@ -319,7 +319,7 @@
 
   // Giữ tay (hoặc chuột phải) lên bản đồ: dẫn đường tới điểm đó
   map.on('contextmenu', (ev) => {
-    if (measuring) return;
+    if (measuring || staking) return;
     const ll = ev.latlng;
     const box = document.createElement('div');
     box.innerHTML = '<div>' + ll.lat.toFixed(7) + ', ' + ll.lng.toFixed(7) + '</div><div class="pbtn"><button class="pn">🚗 Dẫn đường tới đây</button></div>';
@@ -328,7 +328,7 @@
   });
 
   map.on('click', (ev) => {
-    if (measuring) return;
+    if (measuring || staking) return;
     for (let k = layers.length - 1; k >= 0; k--) {
       const Ly = layers[k];
       if (!Ly.visible || !Ly.fast) continue;
@@ -1276,6 +1276,7 @@
     updateGpsCone();
     applyMapRotation(gpsCompassHeading);
     updateGpsInfo(false);
+    if (typeof updateStakeBox === 'function' && staking && stakeTarget) updateStakeBox(true);
   }
   function startCompass() {
     if (gpsCompassOn) return;
@@ -1334,6 +1335,7 @@
       updateGpsCone();
       applyMapRotation(currentHeading());
       updateGpsInfo(true);
+      if (typeof updateStakeBox === 'function' && staking && stakeTarget) updateStakeBox(false);
       if (gpsFirst) { map.setView(ll, Math.max(map.getZoom(), 18)); gpsFirst = false; }
     }, (err) => {
       toast('Không lấy được vị trí: ' + err.message + '\nHãy bật GPS và cấp quyền Vị trí cho app.', true);
@@ -1352,13 +1354,28 @@
     if (gpsMarker) { map.removeLayer(gpsMarker); map.removeLayer(gpsCircle); gpsMarker = gpsCircle = null; }
   }
 
+  // ---------- Trạng thái HUD đáy & Bắt điểm (Snap) ----------
+  let crossOn = false, measuring = false, staking = false;
+  function syncHudOpen() { document.body.classList.toggle('hud-open', crossOn || measuring || staking); }
+  function snapLatLng(ll, tolPx) {
+    let best = null;
+    for (let k = layers.length - 1; k >= 0; k--) {
+      const Ly = layers[k];
+      if (!Ly.visible || !Ly.fast || !Ly.fast.snapVertex) continue;
+      const r = Ly.fast.snapVertex(ll, tolPx || 28);
+      if (r && (!best || r.dist < best.dist)) best = r;
+    }
+    return best ? { latlng: best.latlng, snapped: true } : { latlng: ll, snapped: false };
+  }
+
   // ---------- Tọa độ tâm màn hình ----------
-  let crossOn = false;
   $('btnCross').onclick = () => {
     crossOn = !crossOn;
+    if (crossOn) { if (measuring) $('btnMeasure').click(); if (staking) setStaking(false); }
     $('btnCross').classList.toggle('on', crossOn);
     $('crosshair').classList.toggle('hidden', !crossOn);
     $('coordBox').classList.toggle('hidden', !crossOn);
+    syncHudOpen();
     updateCoord();
   };
   function updateCoord() {
@@ -1371,20 +1388,31 @@
   map.on('move', updateCoord);
 
   // ---------- Đo đạc ----------
-  let measuring = false, mPts = [], mLine = null, mMarkers = L.layerGroup();
+  let mPts = [], mLine = null, mMarkers = L.layerGroup(), measureSnap = true;
   $('btnMeasure').onclick = () => {
     measuring = !measuring;
+    if (measuring) { if (crossOn) $('btnCross').click(); if (staking) setStaking(false); }
     $('btnMeasure').classList.toggle('on', measuring);
     $('measureBox').classList.toggle('hidden', !measuring);
+    syncHudOpen();
     if (measuring) { mMarkers.addTo(map); map.closePopup(); drawMeasure(); }
     else { clearMeasure(); map.removeLayer(mMarkers); }
   };
+  $('mSnap').onclick = () => { measureSnap = !measureSnap; $('mSnap').classList.toggle('on', measureSnap); toast(measureSnap ? 'Đã bật bắt điểm đỉnh' : 'Đã tắt bắt điểm'); };
   $('mClose').onclick = () => $('btnMeasure').click();
   $('mUndo').onclick = () => { mPts.pop(); drawMeasure(); };
   $('mClear').onclick = () => { clearMeasure(); drawMeasure(); };
   function clearMeasure() { mPts = []; if (mLine) map.removeLayer(mLine); mLine = null; mMarkers.clearLayers(); }
   let lastM = 0;
-  map.on('click', (e) => { if (!measuring) return; const now = Date.now(); const l = mPts[mPts.length - 1]; if (now - lastM < 400 || (l && l.distanceTo(e.latlng) < 0.05)) return; lastM = now; mPts.push(e.latlng); drawMeasure(); });
+  map.on('click', (e) => {
+    if (!measuring) return;
+    const now = Date.now();
+    const res = measureSnap ? snapLatLng(e.latlng, 26) : { latlng: e.latlng, snapped: false };
+    const pt = res.latlng;
+    const l = mPts[mPts.length - 1];
+    if (now - lastM < 350 || (l && l.distanceTo(pt) < 0.05)) return;
+    lastM = now; mPts.push(pt); drawMeasure();
+  });
   function drawMeasure() {
     if (mLine) map.removeLayer(mLine);
     mMarkers.clearLayers();
@@ -1397,6 +1425,129 @@
     if (xy.length >= 3) { const r = planar(xy); txt += ' · Diện tích: <b>' + fmt(r.area, 1) + ' m²</b> · Chu vi: ' + fmt(r.per, 2) + ' m'; }
     $('measureText').innerHTML = txt;
   }
+
+  // ---------- Bắt điểm & Tìm mốc ----------
+  let stakeSnap = true, stakeTarget = null, stakeSnapped = false;
+  let stakeMarker = null, stakeLine = null, stakeUiTimer = 0;
+
+  function calcBearing(lat1, lng1, lat2, lng2) {
+    const r1 = lat1 * Math.PI / 180, r2 = lat2 * Math.PI / 180, dl = (lng2 - lng1) * Math.PI / 180;
+    const y = Math.sin(dl) * Math.cos(r2);
+    const x = Math.cos(r1) * Math.sin(r2) - Math.sin(r1) * Math.cos(r2) * Math.cos(dl);
+    return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+  }
+  function setStakeTarget(ll, snapped) {
+    stakeTarget = L.latLng(ll.lat, ll.lng);
+    stakeSnapped = !!snapped;
+    if (!stakeMarker) {
+      stakeMarker = L.marker(stakeTarget, {
+        icon: L.divIcon({ className: '', html: '<div class="stake-pin"></div>', iconSize: [28, 28], iconAnchor: [14, 14] }),
+        zIndexOffset: 990, interactive: false
+      }).addTo(map);
+    } else {
+      stakeMarker.setLatLng(stakeTarget);
+    }
+    updateStakeBox(false);
+  }
+  function clearStakeLayers() {
+    if (stakeMarker) { map.removeLayer(stakeMarker); stakeMarker = null; }
+    if (stakeLine) { map.removeLayer(stakeLine); stakeLine = null; }
+    stakeTarget = null; stakeSnapped = false;
+  }
+  function updateStakeBox(throttle) {
+    if (!staking) return;
+    const now = Date.now();
+    if (throttle && now - stakeUiTimer < 180) return;
+    stakeUiTimer = now;
+    const head = '<div class="st-head"><span class="st-title">🎯 Bắt điểm & Tìm mốc</span>' +
+      '<button type="button" class="st-btn' + (stakeSnap ? ' on' : '') + '" data-act="snap">🧲 Bắt điểm</button>' +
+      '<button type="button" class="st-btn" data-act="xy">✎ XY</button>' +
+      '<button type="button" class="st-btn" data-act="close">✕</button></div>';
+    if (!stakeTarget) {
+      if (stakeLine) { map.removeLayer(stakeLine); stakeLine = null; }
+      $('stakeBox').innerHTML = head + '<div class="st-xy">Chạm lên bản đồ để bắt đỉnh / chọn mốc, hoặc bấm <b>✎ XY</b> nhập tọa độ VN-2000.</div>';
+      return;
+    }
+    const vnT = CRS.toVN2000(stakeTarget.lat, stakeTarget.lng, S.lon0);
+    const snapTag = stakeSnapped ? '<span class="st-snap">🧲 Đã bắt đỉnh</span>' : '';
+    const xyRow = '<div class="st-xy"><span>Mốc: <b>X ' + fmt(vnT.N, 2) + '</b> · <b>Y ' + fmt(vnT.E, 2) + '</b></span>' + snapTag + '</div>';
+    if (!gpsLastPos) {
+      if (stakeLine) { map.removeLayer(stakeLine); stakeLine = null; }
+      $('stakeBox').innerHTML = head + xyRow +
+        '<div class="st-guide"><button type="button" class="st-btn on" data-act="gps">◎ Bật GPS để dẫn tới mốc</button></div>';
+      return;
+    }
+    const curLL = L.latLng(gpsLastPos.lat, gpsLastPos.lng);
+    if (!stakeLine) {
+      stakeLine = L.polyline([curLL, stakeTarget], { color: '#ffd54a', weight: 2.5, dashArray: '6, 6', opacity: 0.9, interactive: false }).addTo(map);
+    } else {
+      stakeLine.setLatLngs([curLL, stakeTarget]);
+    }
+    const dist = map.distance(curLL, stakeTarget);
+    const brg = calcBearing(gpsLastPos.lat, gpsLastPos.lng, stakeTarget.lat, stakeTarget.lng);
+    const h = currentHeading();
+    const rel = h != null ? ((brg - h) % 360 + 360) % 360 : brg;
+    const hit = dist < 1.0;
+    const distTxt = hit ? ('✓ ĐÃ TỚI MỐC (' + dist.toFixed(2) + ' m)') : (dist >= 1000 ? (dist / 1000).toFixed(2) + ' km' : dist >= 10 ? dist.toFixed(1) + ' m' : dist.toFixed(2) + ' m');
+    const vnC = CRS.toVN2000(gpsLastPos.lat, gpsLastPos.lng, S.lon0);
+    const dX = vnT.N - vnC.N, dY = vnT.E - vnC.E;
+    const dirTxt = h != null ? ('Hướng ' + Math.round(brg) + '° ' + fmtDir(brg)) : ('Hướng ' + Math.round(brg) + '° ' + fmtDir(brg) + ' (chưa có la bàn)');
+    $('stakeBox').innerHTML = head + xyRow +
+      '<div class="st-guide">' +
+      '<div class="st-arrow' + (hit ? ' hit' : '') + '" style="transform:rotate(' + rel.toFixed(1) + 'deg)">' + (hit ? '✓' : '↑') + '</div>' +
+      '<div class="st-info">' +
+      '<div class="st-dist' + (hit ? ' hit' : '') + '">' + distTxt + '</div>' +
+      '<div class="st-dxy">' + dirTxt + ' · ΔX <b>' + (dX >= 0 ? '+' : '') + dX.toFixed(2) + '</b> · ΔY <b>' + (dY >= 0 ? '+' : '') + dY.toFixed(2) + '</b> m</div>' +
+      '</div></div>';
+  }
+  function setStaking(on) {
+    staking = !!on;
+    if (staking) {
+      if (crossOn) $('btnCross').click();
+      if (measuring) $('btnMeasure').click();
+      map.closePopup();
+    } else {
+      clearStakeLayers();
+    }
+    $('btnStake').classList.toggle('on', staking);
+    $('stakeBox').classList.toggle('hidden', !staking);
+    syncHudOpen();
+    if (staking) updateStakeBox(false);
+  }
+  $('btnStake').onclick = () => setStaking(!staking);
+  $('stakeBox').onclick = (e) => {
+    const b = e.target && e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'snap') { stakeSnap = !stakeSnap; updateStakeBox(false); toast(stakeSnap ? 'Đã bật bắt điểm đỉnh' : 'Đã tắt bắt điểm'); }
+    else if (act === 'close') { setStaking(false); }
+    else if (act === 'gps') { if (gpsWatch == null) $('btnGps').click(); }
+    else if (act === 'xy') {
+      const defX = stakeTarget ? CRS.toVN2000(stakeTarget.lat, stakeTarget.lng, S.lon0).N.toFixed(3) : '';
+      const defY = stakeTarget ? CRS.toVN2000(stakeTarget.lat, stakeTarget.lng, S.lon0).E.toFixed(3) : '';
+      openSheet('Nhập tọa độ mốc VN-2000',
+        '<div class="hint">Hệ VN-2000 · KTT ' + CRS.fmtDeg(S.lon0) + '</div>' +
+        '<label class="f">X (Bắc – mét)</label><input type="number" step="any" id="stX" value="' + defX + '" placeholder="Ví dụ: 1213456.78">' +
+        '<label class="f">Y (Đông – mét)</label><input type="number" step="any" id="stY" value="' + defY + '" placeholder="Ví dụ: 523456.78">' +
+        '<div class="btnrow"><button class="primary" id="stGo">🎯 Chọn mốc này</button></div>');
+      $('stGo').onclick = () => {
+        const xv = parseFloat($('stX').value), yv = parseFloat($('stY').value);
+        if (!isFinite(xv) || !isFinite(yv)) return toast('Vui lòng nhập đủ X và Y hợp lệ.', true);
+        const tf = CRS.makeTransform('vn3', S.lon0);
+        const ll = tf.toWgs([yv, xv]);
+        closeSheet();
+        const tll = L.latLng(ll[1], ll[0]);
+        setStakeTarget(tll, false);
+        map.setView(tll, Math.max(map.getZoom(), 18));
+      };
+    }
+  };
+  map.on('click', (e) => {
+    if (!staking) return;
+    const res = stakeSnap ? snapLatLng(e.latlng, 28) : { latlng: e.latlng, snapped: false };
+    setStakeTarget(res.latlng, res.snapped);
+    if (res.snapped) toast('Đã bắt đỉnh mốc');
+  });
 
   // Mở file khi Android gửi vào (Mở bằng…)
   window.openExternalFile = async function (name, url) {

@@ -32,10 +32,30 @@ button.danger { color: var(--danger); }
 #crosshair::before { left: 14px; top: 0; width: 2px; height: 30px; }
 #crosshair::after { top: 14px; left: 0; height: 2px; width: 30px; }
 
-#coordBox, #measureBox { position: absolute; z-index: 1000; left: 8px; right: 70px; bottom: calc(26px + env(safe-area-inset-bottom)); background: rgba(28,34,43,.94); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+#coordBox, #measureBox, #stakeBox { position: absolute; z-index: 1000; left: 8px; right: 70px; bottom: calc(26px + env(safe-area-inset-bottom)); background: rgba(28,34,43,.94); border: 1px solid var(--border); border-radius: 14px; padding: 8px 11px; font-size: 13px; font-variant-numeric: tabular-nums; box-shadow: 0 4px 16px rgba(0,0,0,.45); }
 #coordBox b { color: #ffd54a; }
-#measureBox .row { display: flex; gap: 6px; margin-top: 6px; }
+#measureBox .row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
 #measureBox .row button { padding: 5px 10px; font-size: 13px; }
+#measureBox .row button.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+#stakeBox .st-head { display: flex; align-items: center; gap: 6px; }
+#stakeBox .st-title { font-weight: 700; color: #ffd54a; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#stakeBox .st-btn { padding: 4px 8px; font-size: 12px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+#stakeBox .st-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+#stakeBox .st-xy { color: var(--muted); font-size: 12px; margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+#stakeBox .st-xy b { color: var(--text); }
+#stakeBox .st-snap { background: rgba(34,195,142,.18); color: #22c38e; border: 1px solid rgba(34,195,142,.4); border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 600; }
+#stakeBox .st-guide { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+#stakeBox .st-arrow { width: 38px; height: 38px; border-radius: 50%; background: var(--panel2); border: 1.5px solid var(--accent); display: flex; align-items: center; justify-content: center; flex: none; font-size: 20px; color: #ffd54a; transition: transform .15s linear; }
+#stakeBox .st-arrow.hit { border-color: #22c38e; background: rgba(34,195,142,.2); color: #22c38e; }
+#stakeBox .st-info { flex: 1; min-width: 0; }
+#stakeBox .st-dist { font-size: 17px; font-weight: 800; color: #ffd54a; line-height: 1.2; }
+#stakeBox .st-dist.hit { color: #22c38e; }
+#stakeBox .st-dxy { font-size: 12px; color: var(--muted); margin-top: 2px; }
+#stakeBox .st-dxy b { color: var(--text); }
+.stake-pin { position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.stake-pin::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #ffd54a; background: rgba(255,213,74,.18); animation: stakepulse 1.4s ease-out infinite; }
+.stake-pin::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #ff5c5c; border: 2px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,.7); }
+@keyframes stakepulse { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
 
 #sheet { position: absolute; z-index: 1100; left: 0; right: 0; bottom: 0; max-height: 72%; background: var(--panel); border-radius: 16px 16px 0 0; box-shadow: 0 -4px 20px rgba(0,0,0,.5); display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border); }
@@ -143,8 +163,10 @@ button.mini { padding: 2px 7px; font-size: 12px; border-radius: 6px; margin-righ
 #timeBar .tb-row button { padding: 5px 9px; font-size: 13px; }
 #timeBar .tb-op { flex: 1; min-width: 110px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
 #timeBar .tb-op input { flex: 1; min-width: 50px; }
-body.time-on #coordBox, body.time-on #measureBox { bottom: calc(158px + env(safe-area-inset-bottom)); }
+body.hud-open #gpsBox { bottom: calc(144px + env(safe-area-inset-bottom)); }
+body.time-on #coordBox, body.time-on #measureBox, body.time-on #stakeBox { bottom: calc(158px + env(safe-area-inset-bottom)); }
 body.time-on #gpsBox { bottom: calc(218px + env(safe-area-inset-bottom)); }
+body.time-on.hud-open #gpsBox { bottom: calc(276px + env(safe-area-inset-bottom)); }
 body.time-on #fab { bottom: calc(170px + env(safe-area-inset-bottom)); }
 #swipe { position: absolute; z-index: 980; top: 0; bottom: 0; width: 0; pointer-events: none; }
 #swipe .sw-line { position: absolute; top: 0; bottom: 0; left: -1px; width: 3px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.8); }

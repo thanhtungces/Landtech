@@ -334,6 +334,30 @@
       if (bestLine >= 0 && bestLd < tol * 0.45) return bestLine;
       if (bestPoly >= 0) return bestPoly;
       return bestLine;
+    },
+
+    /** Bắt đỉnh gần nhất trong bán kính tolPx (pixel). Trả về { latlng, dist } hoặc null. */
+    snapVertex: function (latlng, tolPx) {
+      const d = this.d, map = this._map;
+      if (!d || !d.grid) return null;
+      const z = map.getZoom();
+      const res = 40075016.686 / (256 * Math.pow(2, z));
+      const tol = (tolPx || 26) * res;
+      const x = mercX(latlng.lng), y = mercY(latlng.lat);
+      const hid = this.hiddenLid, mx = d.mx, my = d.my;
+      let bestD = tol, bx = 0, by = 0, found = false;
+      query(d, x - tol, y - tol, x + tol, y + tol, (i) => {
+        if (hid && hid.has(d.fLid[i])) return;
+        for (let p = d.fPart[i]; p < d.fPart[i + 1]; p++) {
+          const s = d.pStart[p], n = d.pLen[p];
+          for (let j = 0; j < n; j++) {
+            const vx = mx[s + j], vy = my[s + j];
+            const dd = Math.hypot(vx - x, vy - y);
+            if (dd < bestD) { bestD = dd; bx = vx; by = vy; found = true; }
+          }
+        }
+      });
+      return found ? { latlng: L.latLng(unY(by), unX(bx)), dist: bestD } : null;
     }
   });
 
