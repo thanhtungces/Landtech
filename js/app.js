@@ -4,6 +4,7 @@
  */
 (function () {
   'use strict';
+  if (window.__locked) return;
   const $ = (id) => document.getElementById(id);
   const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2026.12.04' };
 
