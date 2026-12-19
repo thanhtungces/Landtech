@@ -1,0 +1,1946 @@
+{
+  "updatedAt": "2026-12-19 07:48",
+  "source": "Cục Quản lý đất đai – Bộ Nông nghiệp và Môi trường (qldd.mae.gov.vn)",
+  "sourceUrl": "https://qldd.mae.gov.vn/danh-sach-van-ban.htm",
+  "types": [
+    {
+      "id": "luat",
+      "name": "Luật & Nghị quyết"
+    },
+    {
+      "id": "nghi-dinh",
+      "name": "Nghị định"
+    },
+    {
+      "id": "thong-tu",
+      "name": "Thông tư"
+    },
+    {
+      "id": "vbhn",
+      "name": "Văn bản hợp nhất"
+    },
+    {
+      "id": "khac",
+      "name": "Quyết định & Văn bản khác"
+    }
+  ],
+  "total": 97,
+  "maxId": 257,
+  "items": [
+    {
+      "id": 256,
+      "code": "56/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định tiêu chí phân loại; tiêu chí, điều kiện thành lập, tổ chức lại, giải thể đơn vị sự nghiệp công lập thuộc ngành, lĩnh vực nông nghiệp và môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Nguyễn Hoàng Hiệp",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "25/11/2026",
+      "ts": 1795564800,
+      "url": "https://qldd.mae.gov.vn/van-ban-256.htm",
+      "files": [
+        {
+          "name": "56-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/256/56-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 257,
+      "code": "47/2026/QH16",
+      "type": "luat",
+      "typeRaw": "LUẬT",
+      "title": "Luật Đất đai số 47/2026/QH16",
+      "field": "Đất đai",
+      "signer": "Trần Thanh Mẫn",
+      "agency": "QUỐC HỘI",
+      "date": "21/11/2026",
+      "ts": 1795219200,
+      "url": "https://qldd.mae.gov.vn/van-ban-257.htm",
+      "files": [
+        {
+          "name": "Luật Đất đai số 47 2026 QH16.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/257/Lu%E1%BA%ADt%20%C4%90%E1%BA%A5t%20%C4%91ai%20s%E1%BB%91%2047%202026%20QH16.pdf"
+        }
+      ]
+    },
+    {
+      "id": 255,
+      "code": "51/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định phân cấp thẩm quyền của Bộ trưởng Bộ Nông nghiệp và Môi trường trong lĩnh vực quản lý, sử dụng tài sản công",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Đặng Ngọc Điệp",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "06/11/2026",
+      "ts": 1793923200,
+      "url": "https://qldd.mae.gov.vn/van-ban-255.htm",
+      "files": [
+        {
+          "name": "51-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/255/51-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 253,
+      "code": "94/2026/VBHN-TT-BNNMT",
+      "type": "vbhn",
+      "typeRaw": "VĂN BẢN HỢP NHẤT",
+      "title": "Văn bản hợp nhất Quy định kỹ thuật và Định mức kinh tế - kỹ thuật về công tác thu nhận, lưu trữ, bảo quản và cung cấp thông tin, dữ liệu tài nguyên và môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Đặng Ngọc Điệp",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "12/10/2026",
+      "ts": 1791763200,
+      "url": "https://qldd.mae.gov.vn/van-ban-253.htm",
+      "files": [
+        {
+          "name": "94-2026-VBHN-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/253/94-2026-VBHN-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 252,
+      "code": "93/2026/VBHN-BNNMT",
+      "type": "vbhn",
+      "typeRaw": "VĂN BẢN HỢP NHẤT",
+      "title": "Văn bản hợp nhất quy trình và Định mức kinh tế - kỹ thuật xây dựng cơ sở dữ liệu tài nguyên và môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Đặng Ngọc Điệp",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "12/10/2026",
+      "ts": 1791763200,
+      "url": "https://qldd.mae.gov.vn/van-ban-252.htm",
+      "files": [
+        {
+          "name": "93-2026-VBHN-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/252/93-2026-VBHN-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 254,
+      "code": "385/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định về kiểm soát thủ tục hành chính",
+      "field": "Chung",
+      "signer": "Phạm Thị Thanh Trà",
+      "agency": "Chính phủ",
+      "date": "09/10/2026",
+      "ts": 1791504000,
+      "url": "https://qldd.mae.gov.vn/van-ban-254.htm",
+      "files": [
+        {
+          "name": "385-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/254/385-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 251,
+      "code": "40/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư ban hành định mức kinh tế - kỹ thuật thành lập bản đồ chuyên đề bằng công nghệ viễn thám",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "25/09/2026",
+      "ts": 1790294400,
+      "url": "https://qldd.mae.gov.vn/van-ban-251.htm",
+      "files": [
+        {
+          "name": "40-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/251/40-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "code": "39/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định danh mục và thời hạn định kỳ chuyển đổi vị trí công tác đối với công chức, viên chức không giữ chức vụ lãnh đạo, quản lý trực tiếp tiếp xúc và giải quyết công việc trong các lĩnh vực thuộc phạm vi quản lý của Bộ Nông nghiệp và Môi trường tại cơ quan, tổ chức, đơn vị thuộc bộ, cơ quan ngang bộ và chính quyền địa phương",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Trịnh Việt Hùng",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "18/09/2026",
+      "ts": 1789689600,
+      "url": "https://qldd.mae.gov.vn/van-ban-250.htm",
+      "files": [
+        {
+          "name": "39-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/250/39-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 231,
+      "code": "355/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Nông nghiệp và Môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "15/09/2026",
+      "ts": 1789430400,
+      "url": "https://qldd.mae.gov.vn/van-ban-231.htm",
+      "files": [
+        {
+          "name": "355-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/231/355-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 236,
+      "code": "356/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định của Chính phủ bãi bỏ một số nghị định của Chính phủ",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "14/09/2026",
+      "ts": 1789344000,
+      "url": "https://qldd.mae.gov.vn/van-ban-236.htm",
+      "files": [
+        {
+          "name": "356-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/236/356-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 233,
+      "code": "38/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Ban hành Thông tư quy định tiêu chí, trình tự, thủ tục công nhận tiến bộ kỹ thuật trong nông nghiệp và môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Đặng Ngọc Điệp",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "10/09/2026",
+      "ts": 1788998400,
+      "url": "https://qldd.mae.gov.vn/van-ban-233.htm",
+      "files": [
+        {
+          "name": "38-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/233/38-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "code": "349/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định sửa đổi, bổ sung một số điều của các Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Đấu thầu về lựa chọn nhà thầu",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "09/09/2026",
+      "ts": 1788912000,
+      "url": "https://qldd.mae.gov.vn/van-ban-237.htm",
+      "files": [
+        {
+          "name": "349-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/237/349-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "code": "66.26/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết về hỗ trợ bảo đảm sinh kế, ổn định đời sống và tái định cư cho người sử dụng đất khi Nhà nước thu hồi đất thực hiện dự án điện hạt nhân đã được Quốc hội quyết định chủ trương đầu tư",
+      "field": "Đất đai",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "05/09/2026",
+      "ts": 1788566400,
+      "url": "https://qldd.mae.gov.vn/van-ban-230.htm",
+      "files": [
+        {
+          "name": "66.26-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/230/66.26-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 232,
+      "code": "36/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư ban hành định mức kinh tế - kỹ thuật vận hành hệ thống cơ sở dữ liệu ảnh viễn thám quốc gia",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "28/08/2026",
+      "ts": 1787875200,
+      "url": "https://qldd.mae.gov.vn/van-ban-232.htm",
+      "files": [
+        {
+          "name": "36-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/232/36-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 229,
+      "code": "27-NQ/TW",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết số 27-NQ/TW ngày 28/8/2026 của Bộ Chính trị về phát triển các vùng và tổ chức không gian phát triển quốc gia trong giai đoạn mới",
+      "field": "Chung",
+      "signer": "Tô Lâm",
+      "agency": "Ban Chấp hành Trung ương",
+      "date": "28/08/2026",
+      "ts": 1787875200,
+      "url": "https://qldd.mae.gov.vn/van-ban-229.htm",
+      "files": [
+        {
+          "name": "27-NQ-TW.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/229/27-NQ-TW.pdf"
+        }
+      ]
+    },
+    {
+      "id": 226,
+      "code": "337/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Tiếp cận thông tin",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "26/08/2026",
+      "ts": 1787702400,
+      "url": "https://qldd.mae.gov.vn/van-ban-226.htm",
+      "files": [
+        {
+          "name": "337-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/226/337-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "code": "44/2026/QH16",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Về việc tách Dự án điện hạt nhân Ninh Thuận thành các dự án độc lập",
+      "field": "Chung",
+      "signer": "Trần Thanh Mẫn",
+      "agency": "QUỐC HỘI",
+      "date": "24/08/2026",
+      "ts": 1787529600,
+      "url": "https://qldd.mae.gov.vn/van-ban-225.htm",
+      "files": [
+        {
+          "name": "44-2026-QH16.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/225/44-2026-QH16.pdf"
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "code": "328/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định phòng, chống tin giả, tin sai sự thật",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "19/08/2026",
+      "ts": 1787097600,
+      "url": "https://qldd.mae.gov.vn/van-ban-241.htm",
+      "files": [
+        {
+          "name": "328-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/241/328-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 240,
+      "code": "330/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh mạng và bảo vệ dữ liệu cá nhân",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "19/08/2026",
+      "ts": 1787097600,
+      "url": "https://qldd.mae.gov.vn/van-ban-240.htm",
+      "files": [
+        {
+          "name": "330-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/240/330-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 239,
+      "code": "331/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định về bảo vệ an ninh mạng đối với hệ thống thông tin",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "19/08/2026",
+      "ts": 1787097600,
+      "url": "https://qldd.mae.gov.vn/van-ban-239.htm",
+      "files": [
+        {
+          "name": "331-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/239/331-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 238,
+      "code": "333/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật An ninh mạng",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "19/08/2026",
+      "ts": 1787097600,
+      "url": "https://qldd.mae.gov.vn/van-ban-238.htm",
+      "files": [
+        {
+          "name": "333-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/238/333-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 224,
+      "code": "326/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định về định danh địa điểm",
+      "field": "Chung",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "19/08/2026",
+      "ts": 1787097600,
+      "url": "https://qldd.mae.gov.vn/van-ban-224.htm",
+      "files": [
+        {
+          "name": "326-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/224/326-2026-N%C4%90-CP.pdf"
+        },
+        {
+          "name": "326-2026-NĐ-CP-PL.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/224/326-2026-N%C4%90-CP-PL.pdf"
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "code": "34/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định chi tiết và hướng dẫn thi hành một số điều của Luật Thi đua, khen thưởng trong ngành Nông nghiệp và Môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Trịnh Việt Hùng",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "14/08/2026",
+      "ts": 1786665600,
+      "url": "https://qldd.mae.gov.vn/van-ban-222.htm",
+      "files": [
+        {
+          "name": "34-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/222/34-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 234,
+      "code": "229/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Về việc ban hành Kế hoạch của Chính phủ thực hiện Nghị quyết số 21-NQ/TW ngày 28 tháng 7 năm 2026 của Ban Chấp hành Trung ương Đảng khóa XIV về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan và Kế hoạch số 07-KH/TW ngày 28 tháng 7 năm 2026 của Bộ Chính trị thực hiện Nghị quyết số 21-NQ/TW",
+      "field": "Đất đai",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "13/08/2026",
+      "ts": 1786579200,
+      "url": "https://qldd.mae.gov.vn/van-ban-234.htm",
+      "files": [
+        {
+          "name": "229-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/234/229-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "code": "311/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 189/2025/NĐ-CР ngày 01 tháng 7 năm 2025 của Chính phủ quy định chi tiết Luật Xử lý vi phạm hành chính về thẩm quyền xử phạt vi phạm hành chính",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "06/08/2026",
+      "ts": 1785974400,
+      "url": "https://qldd.mae.gov.vn/van-ban-227.htm",
+      "files": [
+        {
+          "name": "311-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/227/311-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 243,
+      "code": "300/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 170/2025/NĐ-CР ngày 30 tháng 6 năm 2025 của Chính phủ quy định về tuyển dụng, sử dụng và quản lý công chức",
+      "field": "Chung",
+      "signer": "Phạm Thị Thanh Trà",
+      "agency": "Chính phủ",
+      "date": "29/07/2026",
+      "ts": 1785283200,
+      "url": "https://qldd.mae.gov.vn/van-ban-243.htm",
+      "files": [
+        {
+          "name": "300-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/243/300-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "code": "21-NQ/TW",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết số 21-NQ/TW về quan điểm, định hướng sửa đổi Luật Đất đai và các luật có liên quan",
+      "field": "Đất đai",
+      "signer": "Tô Lâm",
+      "agency": "Ban Chấp hành Trung ương",
+      "date": "28/07/2026",
+      "ts": 1785196800,
+      "url": "https://qldd.mae.gov.vn/van-ban-221.htm",
+      "files": [
+        {
+          "name": "21-NQ-TW.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/221/21-NQ-TW.pdf"
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "code": "189/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết thông qua chính sách của Luật Đất đai (sửa đổi)",
+      "field": "Đất đai",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "18/07/2026",
+      "ts": 1784332800,
+      "url": "https://qldd.mae.gov.vn/van-ban-219.htm",
+      "files": [
+        {
+          "name": "189-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/219/189-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "code": "32/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư bãi bỏ toàn bộ hoặc một phần một số văn bản quy phạm pháp luật thuộc thẩm quyền ban hành của Bộ trưởng Bộ Nông nghiệp và Môi trường",
+      "field": "Chung",
+      "signer": "Võ Văn Hưng",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "17/07/2026",
+      "ts": 1784246400,
+      "url": "https://qldd.mae.gov.vn/van-ban-216.htm",
+      "files": [
+        {
+          "name": "32-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/216/32-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "code": "281/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định số 281/2026/NĐ-CP của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 123/2024/NĐ-CP ngày 04 tháng 10 năm 2024 của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực đất đai",
+      "field": "Đất đai",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "13/07/2026",
+      "ts": 1783900800,
+      "url": "https://qldd.mae.gov.vn/van-ban-214.htm",
+      "files": [
+        {
+          "name": "281-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/214/281-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "code": "66.22/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết: Về phát triển công dân số",
+      "field": "Chung",
+      "signer": "Hồ Quốc Dũng",
+      "agency": "Chính phủ",
+      "date": "09/07/2026",
+      "ts": 1783555200,
+      "url": "https://qldd.mae.gov.vn/van-ban-217.htm",
+      "files": [
+        {
+          "name": "66.22-2026-NQ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/217/66.22-2026-NQ-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "code": "175/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết về chính sách Luật Nhà ở ( sửa đổi ) và Luật Kinh doanh bất động sản ( sửa đổi )",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "03/07/2026",
+      "ts": 1783036800,
+      "url": "https://qldd.mae.gov.vn/van-ban-220.htm",
+      "files": [
+        {
+          "name": "175-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/220/175-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 242,
+      "code": "266/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Tiết kiệm, chống lãng phí",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "01/07/2026",
+      "ts": 1782864000,
+      "url": "https://qldd.mae.gov.vn/van-ban-242.htm",
+      "files": [
+        {
+          "name": "266-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/242/266-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 245,
+      "code": "250/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết về kỹ thuật trình bày văn bản hợp nhất",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "30/06/2026",
+      "ts": 1782777600,
+      "url": "https://qldd.mae.gov.vn/van-ban-245.htm",
+      "files": [
+        {
+          "name": "250-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/245/250-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 244,
+      "code": "259/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định về tuyển dụng, sử dụng và quản lý viên chức",
+      "field": "Chung",
+      "signer": "Phạm Thị Thanh Trà",
+      "agency": "Chính phủ",
+      "date": "30/06/2026",
+      "ts": 1782777600,
+      "url": "https://qldd.mae.gov.vn/van-ban-244.htm",
+      "files": [
+        {
+          "name": "259-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/244/259-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 246,
+      "code": "245/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định gia hạn thời hạn nộp thuế giá trị gia tăng, thuế thu nhập doanh nghiệp, thuế thu nhập cá nhân và tiền thuê đất trong năm 2026",
+      "field": "Chung",
+      "signer": "Nguyễn Văn Thắng",
+      "agency": "Chính phủ",
+      "date": "27/06/2026",
+      "ts": 1782518400,
+      "url": "https://qldd.mae.gov.vn/van-ban-246.htm",
+      "files": [
+        {
+          "name": "245-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/246/245-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "code": "31/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết: Về các cơ chế chính sách đặc thù nhằm đẩy nhanh tiến độ xử lý khai thác nhà, đất dôi dư sau khi sắp xếp, tinh gọn tổ chức bộ máy của hệ thống chính trị, sắp xếp các đơn vị hành chính",
+      "field": "Lĩnh vực tổng hợp",
+      "signer": "Nguyễn Văn Thắng",
+      "agency": "Chính phủ",
+      "date": "24/06/2026",
+      "ts": 1782259200,
+      "url": "https://qldd.mae.gov.vn/van-ban-213.htm",
+      "files": [
+        {
+          "name": "31-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/213/31-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "code": "161/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Về việc bãi bỏ các quy định có liên quan đến việc dành tối thiểu 10% số thu ngân sách từ đất đai để thực hiện công tác đo đạc, đăng ký đất đai, cấp Giấy chứng nhận, xây dựng cơ sở dữ liệu đất đai và đăng ký biến động, chỉnh lý hồ sơ địa chính",
+      "field": "Đất đai",
+      "signer": "Nguyễn Văn Thắng",
+      "agency": "Chính phủ",
+      "date": "22/06/2026",
+      "ts": 1782086400,
+      "url": "https://qldd.mae.gov.vn/van-ban-208.htm",
+      "files": [
+        {
+          "name": "161-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/208/161-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "code": "217/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết một số điều của Luật Xây dựng về quản lý hoạt động xây dựng",
+      "field": "Chung",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "19/06/2026",
+      "ts": 1781827200,
+      "url": "https://qldd.mae.gov.vn/van-ban-235.htm",
+      "files": [
+        {
+          "name": "217-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/235/217-2026-N%C4%90-CP.pdf"
+        },
+        {
+          "name": "217-2026-NĐ-CP-PL.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/235/217-2026-N%C4%90-CP-PL.pdf"
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "code": "66.20/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết quy định một số cơ chế, chính sách xử lý khó khăn, vướng mắc do quy định của pháp luật về sử dụng quỹ đất dự kiến lấn biển để thanh toán cho nhà đầu tư thực hiện công trình, dự án phục vụ Hội nghị cấp cao APEC 2027 theo hình thức hợp đồng Xây dựng - Chuyển giao",
+      "field": "Đất đai",
+      "signer": "Phạm Gia Túc",
+      "agency": "Chính phủ",
+      "date": "18/06/2026",
+      "ts": 1781740800,
+      "url": "https://qldd.mae.gov.vn/van-ban-218.htm",
+      "files": [
+        {
+          "name": "66.20-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/218/66.20-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "code": "26/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư hướng dẫn một số nội dung tại Nghị định số 289/2025/NĐ-CP ngày 06/11/2025 của Chính phủ hướng dẫn thi hành Nghị quyết số 197/2025/QH15 ngày 17/5/2025 của Quốc hội về một số cơ chế, chính sách đặc biệt tạo đột phá trong xây dựng và tổ chức thi hành pháp luật",
+      "field": "Chung",
+      "signer": "Võ Văn Hưng",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "29/05/2026",
+      "ts": 1780012800,
+      "url": "https://qldd.mae.gov.vn/van-ban-215.htm",
+      "files": [
+        {
+          "name": "26-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/215/26-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 247,
+      "code": "177/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết một số điều và biện pháp thi hành Luật Giám định tư pháp",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "19/05/2026",
+      "ts": 1779148800,
+      "url": "https://qldd.mae.gov.vn/van-ban-247.htm",
+      "files": [
+        {
+          "name": "177-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/247/177-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "code": "22/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư sửa đổi, bổ sung một số Thông tư liên quan phân cấp, cắt giảm, đơn giản hóa thủ tục hành chính thuộc phạm vi quản lý nhà nước của Bộ Nông nghiệp và Môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Nguyễn Hoàng Hiệp",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "19/05/2026",
+      "ts": 1779148800,
+      "url": "https://qldd.mae.gov.vn/van-ban-207.htm",
+      "files": [
+        {
+          "name": "22-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/207/22-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "code": "66.19/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết: Về cắt giảm, phân quyền, đơn giản hóa thủ tục hành chính và cắt giảm, đơn giản hoá điều kiện kinh doanh thuộc phạm vi quản lý của Bộ Nông nghiệp và Môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "18/05/2026",
+      "ts": 1779062400,
+      "url": "https://qldd.mae.gov.vn/van-ban-211.htm",
+      "files": [
+        {
+          "name": "NQ 66_.19_2026_NQ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/211/NQ%2066_.19_2026_NQ-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "code": "66.18/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết: Phân quyền, cắt giảm, đơn giản hóa thủ tục hành chính điều kiện kinh doanh",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "18/05/2026",
+      "ts": 1779062400,
+      "url": "https://qldd.mae.gov.vn/van-ban-210.htm",
+      "files": [
+        {
+          "name": "66.18-2026-NQ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/210/66.18-2026-NQ-CP.pdf"
+        },
+        {
+          "name": "Phụ lục I.3.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/210/Ph%E1%BB%A5%20l%E1%BB%A5c%20I.3.pdf"
+        },
+        {
+          "name": "Phụ lục I.4.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/210/Ph%E1%BB%A5%20l%E1%BB%A5c%20I.4.pdf"
+        },
+        {
+          "name": "phụ lục I.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/210/ph%E1%BB%A5%20l%E1%BB%A5c%20I.pdf"
+        },
+        {
+          "name": "Phụ lục II.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/210/Ph%E1%BB%A5%20l%E1%BB%A5c%20II.pdf"
+        }
+      ]
+    },
+    {
+      "id": 249,
+      "code": "156/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 31/2019/NĐ-CP ngày 10 tháng 4 năm 2019 của Chính phủ quy định chi tiết một số điều và biện pháp tổ chức thi hành Luật Tố cáo",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "15/05/2026",
+      "ts": 1778803200,
+      "url": "https://qldd.mae.gov.vn/van-ban-249.htm",
+      "files": [
+        {
+          "name": "156-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/249/156-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 248,
+      "code": "155/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 124/2020/NĐ-CP ngày 19 tháng 10 năm 2020 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Khiếu nại",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "15/05/2026",
+      "ts": 1778803200,
+      "url": "https://qldd.mae.gov.vn/van-ban-248.htm",
+      "files": [
+        {
+          "name": "155-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/248/155-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "code": "164/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định về kiểm soát tài sản, thu nhập của người có chức vụ, quyền hạn trong cơ quan, tổ chức, đơn vị",
+      "field": "Chung",
+      "signer": "Lê Tiến Châu",
+      "agency": "Chính phủ",
+      "date": "15/05/2026",
+      "ts": 1778803200,
+      "url": "https://qldd.mae.gov.vn/van-ban-223.htm",
+      "files": [
+        {
+          "name": "164-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/223/164-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "code": "147/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định: Hướng dẫn thực hiện cơ chế chính sách đặc thù tháo gỡ khó khăn, vướng mắc cho các dự án tồn đong, kéo dài quy định tại Nghị quyết số 29/2026/NQ16 ngày 24 tháng 4 năm 2026 của Quốc hội",
+      "field": "Đất đai",
+      "signer": "Nguyễn Văn Thắng",
+      "agency": "Chính phủ",
+      "date": "07/05/2026",
+      "ts": 1778112000,
+      "url": "https://qldd.mae.gov.vn/van-ban-206.htm",
+      "files": [
+        {
+          "name": "147-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/206/147-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "code": "21/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Quy định chi tiết một số điều của Luật Giám định tư pháp trong lĩnh vực nông nghiệp và môi trường",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "Võ Văn Hưng",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "01/05/2026",
+      "ts": 1777593600,
+      "url": "https://qldd.mae.gov.vn/van-ban-212.htm",
+      "files": [
+        {
+          "name": "21-2026-TT-BNNMT.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/212/21-2026-TT-BNNMT.pdf"
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "code": "29/2026/QH16",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết số 29/2026/QH16 của Quốc hội: Cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật về đất đai của tổ chức, cá nhân xảy ra trước khi Luật Đất đai năm 2024 có hiệu lực và tháo gỡ khó khăn, vướng mắc cho các dự án tồn đọng, kéo dài",
+      "field": "Đất đai",
+      "signer": "Trần Thanh Mẫn",
+      "agency": "QUỐC HỘI",
+      "date": "24/04/2026",
+      "ts": 1776988800,
+      "url": "https://qldd.mae.gov.vn/van-ban-205.htm",
+      "files": [
+        {
+          "name": "29-2026-QH16.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/205/29-2026-QH16.pdf"
+        }
+      ]
+    },
+    {
+      "id": 228,
+      "code": "04-NQ/TW",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết số 04-NQ/TW ngày 01/4/2026 Hội nghị lần thứ hai Ban Chấp hành Trung ương Đảng khóa XIV về tiếp tục tăng cường sự lãnh đạo của Đảng đối với công tác phòng, chống tham nhũng, lãng phí, tiêu cực trong giai đoạn mới",
+      "field": "Chung",
+      "signer": "Tô Lâm",
+      "agency": "Ban Chấp hành Trung ương",
+      "date": "01/04/2026",
+      "ts": 1775001600,
+      "url": "https://qldd.mae.gov.vn/van-ban-228.htm",
+      "files": [
+        {
+          "name": "04-NQ-TW.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/228/04-NQ-TW.pdf"
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "code": "19/2026/TT-BNNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định kỹ thuật lồng ghép nội dung đo đạc lập bản đồ địa chính, đăng ký đất đai, lập hồ sơ địa chính và xây dựng CSDL quốc gia về đất đai",
+      "field": "Đất đai",
+      "signer": "Trần Đức Thắng",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "date": "30/03/2026",
+      "ts": 1774828800,
+      "url": "https://qldd.mae.gov.vn/van-ban-204.htm",
+      "files": [
+        {
+          "name": "19-bnnmt.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/204/19-bnnmt.pdf"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "code": "50/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Quy định chi tiết một số điều của Nghị quyết số 254/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai về tiền sử dụng đất, tiền thuê đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "31/01/2026",
+      "ts": 1769817600,
+      "url": "https://qldd.mae.gov.vn/van-ban-203.htm",
+      "files": [
+        {
+          "name": "50-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/203/50-2026-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "code": "49/2026/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Quy định chi tiết và hướng dẫn một số điều của Nghị quyết số 254/2025/QH15 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "31/01/2026",
+      "ts": 1769817600,
+      "url": "https://qldd.mae.gov.vn/van-ban-202.htm",
+      "files": [
+        {
+          "name": "49-2026-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/202/49-2026-N%C4%90-CP.pdf"
+        },
+        {
+          "name": "49-2026-NĐ-CP-PL.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/202/49-2026-N%C4%90-CP-PL.pdf"
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "code": "66.11/2026/NQ-CP",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Nghị quyết của Chính phủ quy định xử lý khó khăn, vướng mắc về đấu giá quyền sử dụng đất trong trường hợp giao đất ở theo quy định của Luật Đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "06/01/2026",
+      "ts": 1767657600,
+      "url": "https://qldd.mae.gov.vn/van-ban-200.htm",
+      "files": [
+        {
+          "name": "66.11-2026-NQ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/200/66.11-2026-NQ-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "code": "326/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định số 326/2025/NĐ-CP của Chính phủ: Về đất đai và môi trường trong Trung tâm tài chính quốc tế tại Việt Nam",
+      "field": "Nông nghiệp-Môi trường",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "18/12/2025",
+      "ts": 1766016000,
+      "url": "https://qldd.mae.gov.vn/van-ban-201.htm",
+      "files": [
+        {
+          "name": "326-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/201/326-2025-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "code": "131/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định phân định thẩm quyền của chính quyền địa phương hai cấp trong lĩnh vực quản lý nhà nước của Bộ Nông nghiệp và Môi trường",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "12/06/2025",
+      "ts": 1749686400,
+      "url": "https://qldd.mae.gov.vn/van-ban-199.htm",
+      "files": [
+        {
+          "name": "131-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/199/131-2025-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "code": "136/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định phân quyền phân cấp trong lĩnh vực nông nghiệp và môi trường",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "12/06/2025",
+      "ts": 1749686400,
+      "url": "https://qldd.mae.gov.vn/van-ban-198.htm",
+      "files": [
+        {
+          "name": "136-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/198/136-2025-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "code": "151/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định về phân quyền, phân cấp trong lĩnh vực đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "12/06/2025",
+      "ts": 1749686400,
+      "url": "https://qldd.mae.gov.vn/van-ban-197.htm",
+      "files": [
+        {
+          "name": "151-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/197/151-2025-N%C4%90-CP.pdf"
+        },
+        {
+          "name": "151-2025-NĐ-CP-PL1.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/197/151-2025-N%C4%90-CP-PL1.pdf"
+        },
+        {
+          "name": "151-2025-NĐ-CP-PL2.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/197/151-2025-N%C4%90-CP-PL2.pdf"
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "code": "87/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định của Chính phủ quy định việc giảm tiền thuê đất năm 2024",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "11/04/2025",
+      "ts": 1744329600,
+      "url": "https://qldd.mae.gov.vn/van-ban-196.htm",
+      "files": [
+        {
+          "name": "87-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/196/87-2025-N%C4%90-CP.pdf"
+        },
+        {
+          "name": "87-2025-NĐ-CP-PL1.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/196/87-2025-N%C4%90-CP-PL1.pdf"
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "code": "80/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định về tổ chức thi hành văn bản quy phạm Pháp luật",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "01/04/2025",
+      "ts": 1743465600,
+      "url": "https://qldd.mae.gov.vn/van-ban-195.htm",
+      "files": [
+        {
+          "name": "80-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/195/80-2025-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "code": "79/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định về kiểm tra, rà soát, hệ thống hóa và xử lý văn bản quy phạm pháp luật",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "01/04/2025",
+      "ts": 1743465600,
+      "url": "https://qldd.mae.gov.vn/van-ban-194.htm",
+      "files": [
+        {
+          "name": "79-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/194/79-2025-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "code": "76/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết Nghị quyết số 170/2024/QH15 ngày 30/11/2024 của Quốc hội về cơ chế, chính sách đặc thù để tháo gỡ khó khăn, vướng mắc đối với các dự án, đất đai trong kết luận thanh tra, kiểm tra, bản án tại thành phố Hồ Chí Minh, thành phố Đà Nẵng và tỉnh Khánh Hòa",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "01/04/2025",
+      "ts": 1743465600,
+      "url": "https://qldd.mae.gov.vn/van-ban-193.htm",
+      "files": [
+        {
+          "name": "76-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/193/76-2025-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "code": "75/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định chi tiết thi hành Nghị quyết số 171/2024/QH15 ngày 30 tháng 11 năm 2024 của Quốc hội về thí điểm thực hiện dự án nhà ở thương mại thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "01/04/2025",
+      "ts": 1743465600,
+      "url": "https://qldd.mae.gov.vn/van-ban-192.htm",
+      "files": [
+        {
+          "name": "75-2025-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/192/75-2025-N%C4%90-CP.pdf"
+        },
+        {
+          "name": "75-2025-NĐ-CP-PL.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/192/75-2025-N%C4%90-CP-PL.pdf"
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "code": "03/2025/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định việc sắp xếp lại, xử lý tài sản công là nhà, đất",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "01/01/2025",
+      "ts": 1735689600,
+      "url": "https://qldd.mae.gov.vn/van-ban-191.htm",
+      "files": [
+        {
+          "name": "03-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/191/03-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "code": "178/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chính sách, chế độ đãi ngọ với cán bộ, công chức, viên chức, người lao động và lực lượng vũ trang trong thực hiện sắp xếp tổ chức bộ máy của hệ thống chính trị",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "31/12/2024",
+      "ts": 1735603200,
+      "url": "https://qldd.mae.gov.vn/van-ban-190.htm",
+      "files": [
+        {
+          "name": "178-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/190/178-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "code": "179/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chính sách thu hút, trọng dụng người có tài năng làm việc trong cơ quan, tổ chức, đơn vị của Đảng Cộng sản Việt Nam, Nhà nước, Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "31/12/2024",
+      "ts": 1735603200,
+      "url": "https://qldd.mae.gov.vn/van-ban-189.htm",
+      "files": [
+        {
+          "name": "179-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/189/179-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "code": "177/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chế độ, chính sách đối với trường hợp không tái cử, tái bổ nhiệm và cán bộ thôi việc, nghỉ hưu theo nguyện vọng",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "31/12/2024",
+      "ts": 1735603200,
+      "url": "https://qldd.mae.gov.vn/van-ban-187.htm",
+      "files": [
+        {
+          "name": "177-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/187/177-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "code": "34/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định kỹ thuật về quy trình xây dựng cơ sở dữ liệu nền địa lý quốc gia tỷ lệ 1:50.000 bằng phương pháp đo sâu hồi âm và thành lập bản đồ địa hình đáy biển từ cơ sở dữ liệu nền địa lý quốc gia tỷ lệ tương ứng",
+      "field": "Đất đai",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "16/12/2024",
+      "ts": 1734307200,
+      "url": "https://qldd.mae.gov.vn/van-ban-183.htm",
+      "files": [
+        {
+          "name": "34-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/183/34-2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "code": "29/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định kỹ thuật về lập, điều chỉnh quy hoạch, kế hoạch sử dụng đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "12/12/2024",
+      "ts": 1733961600,
+      "url": "https://qldd.mae.gov.vn/van-ban-185.htm",
+      "files": [
+        {
+          "name": "29-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/185/29-2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "code": "28/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư ban hành Quy chuẩn kỹ thuật quốc gia về bản đồ hành chính",
+      "field": "Đất đai",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "29/11/2024",
+      "ts": 1732838400,
+      "url": "https://qldd.mae.gov.vn/van-ban-182.htm",
+      "files": [
+        {
+          "name": "28-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/182/28-2024-tt-btnmt_Signed.pdf"
+        },
+        {
+          "name": "QCVN_Bandohanhchinh_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/182/QCVN_Bandohanhchinh_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "code": "27/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư ban hành Quy chuẩn kỹ thuật quốc gia về quy trình xây dựng cơ sở dữ liệu nền địa lý quốc gia tỷ lệ 1:2.000, 1:5.000, 1:10.000",
+      "field": "Đất đai",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "29/11/2024",
+      "ts": 1732838400,
+      "url": "https://qldd.mae.gov.vn/van-ban-181.htm",
+      "files": [
+        {
+          "name": "27-2014-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/181/27-2014-tt-btnmt_Signed.pdf"
+        },
+        {
+          "name": "DT_QCVN_QTXayDungCSDLNenDiaLyQG2N5N10N_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/181/DT_QCVN_QTXayDungCSDLNenDiaLyQG2N5N10N_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "code": "172/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định quy định chi tiết một số điều của Luật Đấu giá tài sản số 01/2016/QH14 được sửa đổi, bổ sung một số điều theo Luật số 37/2014/QH15",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "27/11/2024",
+      "ts": 1732665600,
+      "url": "https://qldd.mae.gov.vn/van-ban-188.htm",
+      "files": [
+        {
+          "name": "172-NĐ-CP.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/188/172-N%C4%90-CP.pdf"
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "code": "26/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Ban hành Thông tư quy định kỹ thuật về đo đạc lập bản đồ địa chính",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "26/11/2024",
+      "ts": 1732579200,
+      "url": "https://qldd.mae.gov.vn/van-ban-186.htm",
+      "files": [
+        {
+          "name": "26-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/186/26-2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "code": "25/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định về quy trình xây dựng cơ sở dữ liệu quốc gia về đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "26/11/2024",
+      "ts": 1732579200,
+      "url": "https://qldd.mae.gov.vn/van-ban-184.htm",
+      "files": [
+        {
+          "name": "25-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/184/25-2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "code": "24/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Ban hành Quy chuẩn kỹ thuật quốc gia về quy trình thành lập bản đồ địa hình quốc gia tỷ lệ 1:2.000, 1:5.000, 1:10.000 từ cơ sở dữ liệu nền địa lý quốc gia",
+      "field": "Đất đai",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "26/11/2024",
+      "ts": 1732579200,
+      "url": "https://qldd.mae.gov.vn/van-ban-178.htm",
+      "files": [
+        {
+          "name": "24-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/178/24-2024-tt-btnmt_Signed.pdf"
+        },
+        {
+          "name": "QCVN_QTThanhLapBanDo2N5N10N_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/178/QCVN_QTThanhLapBanDo2N5N10N_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "code": "82/2024/TT-BTC",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư hướng dẫn sử dụng kinh phí xây dựng, quản lý, vận hành và khai thác hệ thống thông tin, cơ sở dữ liệu về nhà ở và thị trường bất động sản",
+      "field": "Chung",
+      "signer": "",
+      "agency": "BỘ TÀI CHÍNH",
+      "date": "25/11/2024",
+      "ts": 1732492800,
+      "url": "https://qldd.mae.gov.vn/van-ban-179.htm",
+      "files": [
+        {
+          "name": "84-2024-tt-btc_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/179/84-2024-tt-btc_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "code": "21/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định kỹ thuật điều tra, đánh giá tài nguyên và thăm dò khoáng sản đất hiếm",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "21/11/2024",
+      "ts": 1732147200,
+      "url": "https://qldd.mae.gov.vn/van-ban-180.htm",
+      "files": [
+        {
+          "name": "21-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/180/21-2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "code": "20/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư bãi bỏ một số văn bản quy phạm pháp luật trong lĩnh vực đất đai thuộc thẩm quyền của Bộ trưởng Bộ Tài nguyên và Môi trường ban hành, liên tịch ban hành",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "16/11/2024",
+      "ts": 1731715200,
+      "url": "https://qldd.mae.gov.vn/van-ban-176.htm",
+      "files": [
+        {
+          "name": "20--2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/176/20--2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "code": "147/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quản lý, cung cấp, sử dụng dịch vụ internet và thông tin trên mạng",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "09/11/2024",
+      "ts": 1731110400,
+      "url": "https://qldd.mae.gov.vn/van-ban-177.htm",
+      "files": [
+        {
+          "name": "147-2024-NĐ-CP_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/177/147-2024-N%C4%90-CP_Signed.pdf"
+        },
+        {
+          "name": "147-2024-NĐ-CP-PL_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/177/147-2024-N%C4%90-CP-PL_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "code": "19/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư sửa đổi, bổ sung một số điều của Thông tư số 24/2018/TT-BTNMT ngày 15 tháng 11 năm 2018 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về kiểm tra, thẩm định, nghiệm thu chất lượng sản phẩm đo đạc và bản đồ",
+      "field": "Đất đai",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "31/10/2024",
+      "ts": 1730332800,
+      "url": "https://qldd.mae.gov.vn/van-ban-175.htm",
+      "files": [
+        {
+          "name": "19-2024-tt-btnmt1_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/175/19-2024-tt-btnmt1_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "code": "1216/NQ-UBTVQH15",
+      "type": "luat",
+      "typeRaw": "Nghị Quyết",
+      "title": "Điều chỉnh chủ trương chuyển mục đích sử dụng rừng, đất rừng và đất trồng lúa nước từ hai vụ trở lên của DA xây dựng công trình đường bộ cao tốc Bắc - Nam phía Đông giai đoạn 2021-2025",
+      "field": "Đất đai",
+      "signer": "Trần Thanh Mẫn",
+      "agency": "Ủy ban Thường vụ Quốc hội",
+      "date": "08/10/2024",
+      "ts": 1728345600,
+      "url": "https://qldd.mae.gov.vn/van-ban-173.htm",
+      "files": [
+        {
+          "name": "1216-NQ-UBTVQH15.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/173/1216-NQ-UBTVQH15.pdf"
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "code": "123/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định về xử phạt vi phạm hành chính trong lĩnh vực đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "04/10/2024",
+      "ts": 1728000000,
+      "url": "https://qldd.mae.gov.vn/van-ban-171.htm",
+      "files": [
+        {
+          "name": "123-2024-NĐ-CP_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/171/123-2024-N%C4%90-CP_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "code": "15/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư sửa đổi, bổ sung một số nội dung của các Thông tư quy định định mức kinh tế - kỹ thuật thuộc lĩnh vực đo đạc, bản đồ và thông tin địa lý",
+      "field": "Đất đai",
+      "signer": "Nguyễn Thị Phương Hoa",
+      "agency": "Bộ Tài nguyên và Môi trường",
+      "date": "20/09/2024",
+      "ts": 1726790400,
+      "url": "https://qldd.mae.gov.vn/van-ban-172.htm",
+      "files": [
+        {
+          "name": "15-2024-tt-btnmt_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/172/15-2024-tt-btnmt_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "code": "115/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định chi tiết một số điều và biện pháp thi hành Luật Đấu thầu về lựa chọn nhà đầu tư thực hiện dự án đầu tư có sử dụng đất",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "16/09/2024",
+      "ts": 1726444800,
+      "url": "https://qldd.mae.gov.vn/van-ban-170.htm",
+      "files": [
+        {
+          "name": "115-2024-NĐ-CP_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/170/115-2024-N%C4%90-CP_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "code": "112/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Nghị định quy định chi tiết về đất trồng lúa",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "11/09/2024",
+      "ts": 1726012800,
+      "url": "https://qldd.mae.gov.vn/van-ban-169.htm",
+      "files": [
+        {
+          "name": "112-2024-NĐ-CP_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/169/112-2024-N%C4%90-CP_Signed.pdf"
+        },
+        {
+          "name": "112-2024-NĐ-CP-PL_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/169/112-2024-N%C4%90-CP-PL_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "code": "108/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định về việc quản lý, sử dụng và khai thác nhà, đất là tài sản công không sử dụng vào mục đích để ở giao cho tổ chức có chức năng quản lý kinh doanh nhà địa phương quản lý, khai thác",
+      "field": "Chung",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "23/08/2024",
+      "ts": 1724371200,
+      "url": "https://qldd.mae.gov.vn/van-ban-168.htm",
+      "files": [
+        {
+          "name": "108-2024-NĐ-CP_Signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/168/108-2024-N%C4%90-CP_Signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "code": "104/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định về Quỹ phát triển đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-167.htm",
+      "files": [
+        {
+          "name": "104-2024-nd-cp_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/167/104-2024-nd-cp_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "code": "08/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định về thống kê, kiểm kê đất đai và lập bản đồ hiện trạng sử dụng đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-166.htm",
+      "files": [
+        {
+          "name": "08-2024-tt-btnmt_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/166/08-2024-tt-btnmt_signed.pdf"
+        },
+        {
+          "name": "phu-luc-i-den-vi-kem-theo-tt-so-08-2024-tt-btnmt_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/166/phu-luc-i-den-vi-kem-theo-tt-so-08-2024-tt-btnmt_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "code": "09/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định về nội dung, cấu trúc, kiểu thông tin cơ sở dữ liệu quốc gia về đất đai và yêu cầu kỹ thuật đối với phần mềm ứng dụng của Hệ thống thông tin quốc gia về đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-165.htm",
+      "files": [
+        {
+          "name": "09-2024-tt-btnmt_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/165/09-2024-tt-btnmt_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "code": "10/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định về hồ sơ địa chính, Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-164.htm",
+      "files": [
+        {
+          "name": "10-2024-tt-btnmt_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/164/10-2024-tt-btnmt_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "code": "11/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định kỹ thuật điều tra,đánh giá đất đai; kỹ thuật bảo vệ, cải tạo, phục hồi đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-163.htm",
+      "files": [
+        {
+          "name": "11-2024-tt-btnmt_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/163/11-2024-tt-btnmt_signed.pdf"
+        },
+        {
+          "name": "bh-phu-luc-thong-tu-dtdgdd-trinh_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/163/bh-phu-luc-thong-tu-dtdgdd-trinh_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "code": "12/2024/TT-BTNMT",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định chi tiết về đào tạo, bồi dưỡng, cập nhật kiến thức cho cá nhân hành nghề tư vấn định giá đất; khung chương trình đào tạo, bồi dưỡng nghiệp vụ về giá đất",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-162.htm",
+      "files": [
+        {
+          "name": "12-2024-tt-btnmt_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/162/12-2024-tt-btnmt_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "code": "56/2024/TT-BTC",
+      "type": "thong-tu",
+      "typeRaw": "Thông tư",
+      "title": "Thông tư quy định mức thu, chế độ thu, nộp, quản lý, sử dụng phí khai thác và sử dụng tài liệu đất đai từ Hệ thống thông tin quốc gia về đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "BỘ TÀI CHÍNH",
+      "date": "31/07/2024",
+      "ts": 1722384000,
+      "url": "https://qldd.mae.gov.vn/van-ban-161.htm",
+      "files": [
+        {
+          "name": "56-2024-tt-btc_1.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/161/56-2024-tt-btc_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "code": "102/2024/NĐ-CP",
+      "type": "nghi-dinh",
+      "typeRaw": "Nghị định",
+      "title": "Nghị định Quy định chi tiết thi hành một số điều của Luật Đất đai",
+      "field": "Đất đai",
+      "signer": "",
+      "agency": "Chính phủ",
+      "date": "30/07/2024",
+      "ts": 1722297600,
+      "url": "https://qldd.mae.gov.vn/van-ban-160.htm",
+      "files": [
+        {
+          "name": "102-2024-nd-cp_signed.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/160/102-2024-nd-cp_signed.pdf"
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "code": "43/2024/QH15",
+      "type": "luat",
+      "typeRaw": "LUẬT",
+      "title": "Sửa đổi, bổ sung một số điều của Luật đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15, Luật kinh daonh BĐS số 29/2023/QH15 và Luật các tổ chức tín dụng số 32/2024/QH15",
+      "field": "Chung",
+      "signer": "Trần Thanh Mẫn",
+      "agency": "QUỐC HỘI",
+      "date": "29/06/2024",
+      "ts": 1719619200,
+      "url": "https://qldd.mae.gov.vn/van-ban-174.htm",
+      "files": [
+        {
+          "name": "43-2024-QH15.pdf",
+          "url": "https://qldd.mae.gov.vn/noidung/Lists/VBQPPL/Attachments/174/43-2024-QH15.pdf"
+        }
+      ]
+    }
+  ]
+}

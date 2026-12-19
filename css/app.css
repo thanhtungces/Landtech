@@ -303,3 +303,14 @@ body.time-on #fab { bottom: calc(170px + env(safe-area-inset-bottom)); }
 .qa-btxt p:last-child { margin-bottom: 0; }
 .qa-law-hl { color: #0f52ba; font-weight: 600; background: #e8f2ff; padding: 0 3px; border-radius: 4px; }
 .qa-ext { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 10px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f52ba; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+.qap-tabs { display: flex; gap: 6px; margin-bottom: 10px; background: #f1f5f9; padding: 4px; border-radius: 12px; border: 1px solid #e2e8f0; }
+.qap-tab { flex: 1; padding: 7px 10px; border: none; background: transparent; color: #475569; font-size: 13.5px; font-weight: 600; border-radius: 9px; cursor: pointer; text-align: center; }
+.qap-tab.on { background: #ffffff; color: #0f62fe; box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+.doc-code { font-weight: 800; font-size: 13px; color: #0f52ba; background: #e8f2ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.doc-type-luat { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.doc-type-nghi-dinh { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.doc-type-thong-tu { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+.doc-type-vbhn { background: #ede9fe; color: #6d28d9; border-color: #ddd6fe; }
+.doc-files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.doc-file-btn { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f52ba; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+.doc-file-btn:hover { background: #e8f2ff; border-color: #93c5fd; }
