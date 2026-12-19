@@ -79,6 +79,7 @@
   if (window.Wayback) Wayback.init({ map, toast });
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (n, d) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+  if (window.LandQA) LandQA.init({ openSheet, closeSheet, toast, esc });
 
   // ---------- Lớp dữ liệu ----------
   const layers = [];
@@ -1142,6 +1143,7 @@
 
   // ---------- Tra cứu & Giới thiệu ----------
   $('btnSearch').onclick = () => Attr.showSearch();
+  if ($('btnQA')) $('btnQA').onclick = () => window.LandQA && LandQA.show();
   $('btnAbout').onclick = () => {
     openSheet('Giới thiệu', '<div class="about"><div class="logo">LT</div><h3>' + APP.name + '</h3><div class="hint">Phiên bản ' + APP.version + '</div>' +
       '<p>Xem, tra cứu và biên tập bản đồ địa chính trên điện thoại.</p>' +

@@ -2,10 +2,11 @@
  * Tung_LandTech – chạy offline khi cài lên iPhone / iPad (web app).
  * Lưu sẵn toàn bộ file của app; ảnh nền vệ tinh vẫn tải qua mạng.
  */
-const CACHE = 'tlt-v2026.12.16';
+const CACHE = 'tlt-v2026.12.18';
 const FILES = [
     './',
     'css/app.css',
+    'data/land_qa.json',
     'icons/icon-180.png',
     'icons/icon-192.png',
     'icons/icon-512.png',
@@ -20,6 +21,7 @@ const FILES = [
     'js/fastlayer.js',
     'js/findnav.js',
     'js/gdb.js',
+    'js/landqa.js',
     'js/landuse.js',
     'js/loaders.js',
     'js/ole.js',
@@ -51,7 +53,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return; // ảnh vệ tinh: đi thẳng ra mạng
-  const isAppCode = e.request.mode === 'navigate' || /\/($|index\.html$|js\/|css\/)/.test(u.pathname);
+  const isAppCode = e.request.mode === 'navigate' || /\/($|index\.html$|js\/|css\/|data\/)/.test(u.pathname);
   if (isAppCode) {
     e.respondWith(
       fetch(e.request, { cache: 'no-cache' }).then(res => {

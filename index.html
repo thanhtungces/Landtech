@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#0F3D5E">
   <meta name="format-detection" content="telephone=no">
   <link rel="stylesheet" href="lib/leaflet.css">
-  <link rel="stylesheet" href="css/app.css?v=2026.12.04d">
+  <link rel="stylesheet" href="css/app.css?v=2026.12.18">
 </head>
 <body>
   <div id="map"></div>
@@ -27,6 +27,7 @@
     <button id="btnCrs" title="Hệ tọa độ">⌖ Hệ tọa độ</button>
     <button id="btnBase" title="Bản đồ nền">🛰 Nền</button>
     <button id="btnSearch" title="Tra cứu tờ - thửa - chủ">🔍 Tra cứu</button>
+    <button id="btnQA" title="Hỏi đáp đất đai (Bộ NN&MT)">⚖ Hỏi đáp</button>
     <button id="btnAbout" title="Giới thiệu / bản quyền">ⓘ</button>
   </header>
 
@@ -78,7 +79,8 @@
   <script src="js/polygonize.js"></script>
   <script src="js/wayback.js"></script>
   <script src="js/findnav.js?v=2026.11.29e"></script>
-  <script src="js/app.js?v=2026.12.16"></script>
+  <script src="js/landqa.js?v=2026.12.18"></script>
+  <script src="js/app.js?v=2026.12.18"></script>
   <script>
     // bản web / iPhone: chạy offline + xin giữ dữ liệu lâu dài (bản Android không cần)
     if (!window.AndroidBridge && location.protocol === 'https:' && 'serviceWorker' in navigator) {

@@ -1,0 +1,29 @@
+name: Cập nhật Hỏi đáp Đất đai (Bộ NN&MT)
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # 08:00 sáng giờ Việt Nam hằng ngày
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch latest Land Q&A
+        run: python3 scripts/fetch_land_qa.py 8
+      - name: Commit changes if any
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/land_qa.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Cập nhật hỏi đáp đất đai Bộ NN&MT ($(date +%d/%m/%Y))"
+            git push
+          fi

@@ -261,3 +261,36 @@ body.time-on #fab { bottom: calc(170px + env(safe-area-inset-bottom)); }
 #luBar .lu-range { flex: 1; margin: 0; min-width: 0; }
 #luBar .lu-val { width: 38px; text-align: right; }
 #luBar .lu-t { white-space: nowrap; opacity: .85; }
+
+/* ---------- Hỏi đáp đất đai (Bộ NN&MT) ---------- */
+.qa-top { position: sticky; top: -10px; z-index: 5; background: var(--panel); padding: 4px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.qa-status { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.qa-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 2px; }
+.qa-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; font-size: 12.5px; border-radius: 16px; background: var(--panel2); border: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+.qa-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.qa-cnt { background: rgba(255,255,255,.14); border-radius: 10px; padding: 0 6px; font-size: 11px; }
+.qa-list { display: flex; flex-direction: column; gap: 8px; }
+.qa-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; cursor: pointer; transition: border-color .15s; }
+.qa-card:active { filter: brightness(1.15); }
+.qa-chead { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+.qa-cat-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: #7cc4ff; background: rgba(47,155,255,.14); border: 1px solid rgba(47,155,255,.32); border-radius: 10px; padding: 2px 8px; }
+.qa-new { font-size: 10.5px; font-weight: 800; color: #fff; background: #22c38e; border-radius: 8px; padding: 1px 6px; }
+.qa-date { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qa-ctitle { font-weight: 700; font-size: 14.5px; color: var(--text); line-height: 1.35; }
+.qa-csapo { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.qa-cfoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 7px; font-size: 11.5px; color: var(--muted); }
+.qa-law { background: rgba(255,213,74,.12); color: #ffd54a; border: 1px solid rgba(255,213,74,.3); border-radius: 8px; padding: 1px 7px; font-size: 11px; }
+.qa-detail .qa-dhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.qa-back { padding: 5px 10px; font-size: 13px; }
+.qa-dtitle { margin: 4px 0 8px; font-size: 16.5px; line-height: 1.35; color: #ffd54a; }
+.qa-dmeta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.qa-laws { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.qa-box { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--panel2); }
+.qa-abox { border-color: rgba(34,195,142,.4); background: rgba(34,195,142,.06); }
+.qa-blab { font-size: 12.5px; font-weight: 700; color: #7cc4ff; margin-bottom: 6px; }
+.qa-abox .qa-blab { color: #22c38e; }
+.qa-btxt { font-size: 13.8px; line-height: 1.55; color: var(--text); }
+.qa-btxt p { margin: 0 0 8px; }
+.qa-btxt p:last-child { margin-bottom: 0; }
+.qa-law-hl { color: #ffd54a; font-weight: 600; }
+.qa-ext { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--border); color: #7cc4ff; text-decoration: none; font-size: 14px; }
