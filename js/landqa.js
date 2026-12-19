@@ -207,10 +207,11 @@
     };
   }
 
-  async function syncUpdates() {
+  async function syncUpdates(opts) {
+    const silent = !!(opts && opts.silent);
     if (state.syncing) return;
     state.syncing = true;
-    render();
+    updateSyncBar();
     let totalAdded = 0;
 
     try {
@@ -234,7 +235,7 @@
         }
       }
 
-      const toFetch = newLinks.slice(0, 12);
+      const toFetch = newLinks.slice(0, 15);
       const fetched = [];
       for (let i = 0; i < toFetch.length; i += 3) {
         const batch = toFetch.slice(i, i + 3);
@@ -255,23 +256,54 @@
         String(now.getMinutes()).padStart(2, '0');
       if (fetched.length) {
         totalAdded += mergeItems(fetched, stamp);
-      } else if (!data.updatedAt) {
+      } else {
         data.updatedAt = stamp;
         saveCache();
       }
-      ctx.toast(totalAdded > 0
-        ? ('Đã cập nhật thêm ' + totalAdded + ' câu hỏi mới!')
-        : ('Dữ liệu đã mới nhất (' + data.items.length + ' câu).'));
+      if (totalAdded > 0) {
+        ctx.toast('Đã cập nhật thêm ' + totalAdded + ' câu hỏi mới!');
+      } else if (!silent) {
+        ctx.toast('Dữ liệu đã mới nhất (' + data.items.length + ' câu).');
+      }
     } catch (e) {
       if (totalAdded > 0) {
-        ctx.toast('Đã cập nhật ' + totalAdded + ' câu mới từ kho dữ liệu.');
-      } else {
+        ctx.toast('Đã cập nhật ' + totalAdded + ' câu mới.');
+      } else if (!silent) {
         ctx.toast('Không tải được cập nhật trực tuyến. Đang dùng dữ liệu đã lưu.', true);
       }
     } finally {
       state.syncing = false;
-      render();
+      if (totalAdded > 0 && !state.selectedId) {
+        updateCatCounts();
+        renderListOnly();
+      }
+      updateSyncBar();
     }
+  }
+
+  function updateSyncBar() {
+    const btn = document.getElementById('qaSync');
+    if (btn) {
+      btn.disabled = state.syncing;
+      btn.textContent = state.syncing ? '⏳ Đang cập nhật…' : '🔄 Cập nhật';
+    }
+    const st = document.querySelector('#qaPage .qa-status');
+    if (st) {
+      st.innerHTML = 'Nguồn: Bộ Nông nghiệp & Môi trường · <b>' + data.items.length + '</b> câu' +
+        (state.syncing ? ' · <span class="qa-syncing">Đang kiểm tra câu hỏi mới trực tuyến…</span>' :
+          (data.updatedAt ? (' · Cập nhật: ' + ctx.esc(data.updatedAt)) : ''));
+    }
+  }
+
+  function updateCatCounts() {
+    const sel = document.getElementById('qaCat');
+    if (!sel) return;
+    const counts = { all: data.items.length };
+    for (const it of data.items) counts[it.cat] = (counts[it.cat] || 0) + 1;
+    Array.from(sel.options).forEach(opt => {
+      const c = catInfo(opt.value);
+      opt.textContent = c.icon + ' ' + c.name + ' (' + (counts[c.id] || 0) + ')';
+    });
   }
 
   function formatAnswerHtml(text) {
@@ -366,7 +398,7 @@
       '<header class="qap-head">' +
         '<button type="button" id="qaClose" class="qap-btn">← Bản đồ</button>' +
         '<div class="qap-title">⚖ Hỏi đáp Đất đai (Bộ NN&MT)</div>' +
-        '<button type="button" id="qaSync" class="qap-btn primary"' + (state.syncing ? ' disabled' : '') + '>' + (state.syncing ? '⏳ Đang tải…' : '🔄 Cập nhật') + '</button>' +
+        '<button type="button" id="qaSync" class="qap-btn primary"' + (state.syncing ? ' disabled' : '') + '>' + (state.syncing ? '⏳ Đang cập nhật…' : '🔄 Cập nhật') + '</button>' +
       '</header>' +
       '<div class="qap-subbar">' +
         '<div class="qap-inner">' +
@@ -381,7 +413,8 @@
             '</select>' +
           '</div>' +
           '<div class="qa-status">Nguồn: Bộ Nông nghiệp & Môi trường · <b>' + data.items.length + '</b> câu' +
-            (data.updatedAt ? (' · Cập nhật: ' + esc(data.updatedAt)) : '') +
+            (state.syncing ? ' · <span class="qa-syncing">Đang kiểm tra câu hỏi mới trực tuyến…</span>' :
+              (data.updatedAt ? (' · Cập nhật: ' + esc(data.updatedAt)) : '')) +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -422,7 +455,7 @@
     document.getElementById('qaClose').onclick = closePage;
     const inp = document.getElementById('qaSearch');
     inp.oninput = () => { state.q = inp.value; renderListOnly(); };
-    document.getElementById('qaSync').onclick = syncUpdates;
+    document.getElementById('qaSync').onclick = () => syncUpdates({ silent: false });
     document.getElementById('qaCat').onchange = (e) => { state.cat = e.target.value; renderListOnly(); };
   }
 
@@ -471,10 +504,13 @@
     }
     render();
     try {
-      await loadBundledJson(false);
+      await loadBundledJson(true);
     } catch (e) { }
     state.loading = false;
     render();
+    if (navigator.onLine !== false) {
+      syncUpdates({ silent: true });
+    }
   }
 
   function init(c) {
