@@ -300,40 +300,51 @@
     });
   }
 
+  function getPage() { return document.getElementById('qaPage'); }
+  function closePage() {
+    const p = getPage();
+    if (p) p.classList.add('hidden');
+  }
+
   function render() {
-    const body = document.getElementById('sheetBody');
-    if (!body || document.getElementById('sheet').classList.contains('hidden')) return;
+    const page = getPage();
+    if (!page || page.classList.contains('hidden')) return;
     const esc = ctx.esc;
 
     if (state.selectedId) {
       const it = data.items.find(x => String(x.id) === String(state.selectedId));
       if (!it) { state.selectedId = null; render(); return; }
       const c = catInfo(it.cat);
-      const wrap = document.createElement('div');
-      wrap.className = 'qa-detail';
-      wrap.innerHTML =
-        '<div class="qa-dhead">' +
-          '<button type="button" id="qaBack" class="qa-back">← Danh sách</button>' +
-          '<span class="qa-cat-badge">' + c.icon + ' ' + esc(c.name) + '</span>' +
-        '</div>' +
-        '<h3 class="qa-dtitle">' + esc(it.title) + '</h3>' +
-        '<div class="qa-dmeta">' +
-          (it.author ? '<span>👤 ' + esc(it.author) + '</span>' : '') +
-          (it.date ? '<span>📅 ' + esc(it.date) + '</span>' : '') +
-          '<span>🏛️ ' + esc(it.agency || 'Bộ Nông nghiệp và Môi trường') + '</span>' +
-        '</div>' +
-        (it.laws && it.laws.length ? '<div class="qa-laws">' + it.laws.map(l => '<span class="qa-law">' + esc(l) + '</span>').join('') + '</div>' : '') +
-        '<div class="qa-box qa-qbox"><div class="qa-blab">❓ Chi tiết câu hỏi</div><div class="qa-btxt">' + esc(it.question).replace(/\n/g, '<br>') + '</div></div>' +
-        '<div class="qa-box qa-abox"><div class="qa-blab">⚖️ Trả lời chính thức</div><div class="qa-btxt">' + formatAnswerHtml(it.answer) + '</div></div>' +
-        '<div class="btnrow">' +
-          '<button type="button" id="qaCopy">📋 Sao chép nội dung</button>' +
-          '<a class="qa-ext" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 Xem trang gốc</a>' +
+      page.innerHTML =
+        '<header class="qap-head">' +
+          '<button type="button" id="qaBack" class="qap-btn">← Danh sách</button>' +
+          '<div class="qap-title">Chi tiết Hỏi đáp</div>' +
+          '<button type="button" id="qaClose" class="qap-btn">✕ Đóng</button>' +
+        '</header>' +
+        '<div class="qap-scroll" id="qaScroll">' +
+          '<div class="qap-inner qa-detail">' +
+            '<div class="qa-dhead">' +
+              '<span class="qa-cat-badge">' + c.icon + ' ' + esc(c.name) + '</span>' +
+              (isRecent(it.ts) ? '<span class="qa-new">MỚI</span>' : '') +
+            '</div>' +
+            '<h1 class="qa-dtitle">' + esc(it.title) + '</h1>' +
+            '<div class="qa-dmeta">' +
+              (it.author ? '<span>👤 ' + esc(it.author) + '</span>' : '') +
+              (it.date ? '<span>📅 ' + esc(it.date) + '</span>' : '') +
+              '<span>🏛️ ' + esc(it.agency || 'Bộ Nông nghiệp và Môi trường') + '</span>' +
+            '</div>' +
+            (it.laws && it.laws.length ? '<div class="qa-laws">' + it.laws.map(l => '<span class="qa-law">' + esc(l) + '</span>').join('') + '</div>' : '') +
+            '<div class="qa-box qa-qbox"><div class="qa-blab">❓ Chi tiết câu hỏi</div><div class="qa-btxt">' + esc(it.question).replace(/\n/g, '<br>') + '</div></div>' +
+            '<div class="qa-box qa-abox"><div class="qa-blab">⚖️ Trả lời chính thức</div><div class="qa-btxt">' + formatAnswerHtml(it.answer) + '</div></div>' +
+            '<div class="btnrow">' +
+              '<button type="button" id="qaCopy" class="qap-btn">📋 Sao chép nội dung</button>' +
+              '<a class="qa-ext" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 Xem trang gốc</a>' +
+            '</div>' +
+          '</div>' +
         '</div>';
-      body.innerHTML = '';
-      body.appendChild(wrap);
-      body.scrollTop = 0;
 
       document.getElementById('qaBack').onclick = () => { state.selectedId = null; render(); };
+      document.getElementById('qaClose').onclick = closePage;
       document.getElementById('qaCopy').onclick = async () => {
         const txt = it.title + '\n(' + it.date + ' - ' + it.agency + ')\n\nHỎI:\n' + it.question + '\n\nTRẢ LỜI:\n' + it.answer + '\n\nNguồn: ' + it.url;
         try {
@@ -351,35 +362,38 @@
     for (const it of data.items) counts[it.cat] = (counts[it.cat] || 0) + 1;
     const list = filteredItems();
 
-    const wrap = document.createElement('div');
-    wrap.className = 'qa-wrap';
-    wrap.innerHTML =
-      '<div class="qa-top">' +
-        '<div class="find-row">' +
-          '<input type="text" id="qaSearch" placeholder="Tìm từ khóa, điều luật (vd: tách thửa, 151/2025)..." value="' + esc(state.q) + '">' +
-          '<button type="button" id="qaSync" class="primary"' + (state.syncing ? ' disabled' : '') + '>' + (state.syncing ? '⏳ Đang tải…' : '🔄 Cập nhật') + '</button>' +
-        '</div>' +
-        '<div class="qa-status">Nguồn: Bộ Nông nghiệp & Môi trường · ' + data.items.length + ' câu' +
-          (data.updatedAt ? (' · Cập nhật: ' + esc(data.updatedAt)) : '') +
-        '</div>' +
-        '<div class="qa-chips">' +
-          CATS.map(c =>
-            '<button type="button" class="qa-chip' + (state.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' +
-              c.icon + ' ' + esc(c.name) + ' <span class="qa-cnt">' + (counts[c.id] || 0) + '</span>' +
-            '</button>'
-          ).join('') +
+    page.innerHTML =
+      '<header class="qap-head">' +
+        '<button type="button" id="qaClose" class="qap-btn">← Bản đồ</button>' +
+        '<div class="qap-title">⚖ Hỏi đáp Đất đai (Bộ NN&MT)</div>' +
+        '<button type="button" id="qaSync" class="qap-btn primary"' + (state.syncing ? ' disabled' : '') + '>' + (state.syncing ? '⏳ Đang tải…' : '🔄 Cập nhật') + '</button>' +
+      '</header>' +
+      '<div class="qap-subbar">' +
+        '<div class="qap-inner">' +
+          '<div class="find-row">' +
+            '<input type="text" id="qaSearch" placeholder="Tìm từ khóa, điều luật (vd: tách thửa, 151/2025)..." value="' + esc(state.q) + '">' +
+          '</div>' +
+          '<div class="qa-status">Nguồn: Bộ Nông nghiệp & Môi trường · <b>' + data.items.length + '</b> câu' +
+            (data.updatedAt ? (' · Cập nhật: ' + esc(data.updatedAt)) : '') +
+          '</div>' +
+          '<div class="qa-chips">' +
+            CATS.map(c =>
+              '<button type="button" class="qa-chip' + (state.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' +
+                c.icon + ' ' + esc(c.name) + ' <span class="qa-cnt">' + (counts[c.id] || 0) + '</span>' +
+              '</button>'
+            ).join('') +
+          '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="qa-list" id="qaList"></div>';
-
-    body.innerHTML = '';
-    body.appendChild(wrap);
+      '<div class="qap-scroll" id="qaScroll">' +
+        '<div class="qap-inner qa-list" id="qaList"></div>' +
+      '</div>';
 
     const listEl = document.getElementById('qaList');
     if (state.loading && !data.items.length) {
-      listEl.innerHTML = '<div class="hint">Đang tải danh sách hỏi đáp…</div>';
+      listEl.innerHTML = '<div class="qa-empty">Đang tải danh sách hỏi đáp…</div>';
     } else if (!list.length) {
-      listEl.innerHTML = '<div class="hint">Không có câu hỏi nào phù hợp bộ lọc.</div>';
+      listEl.innerHTML = '<div class="qa-empty">Không có câu hỏi nào phù hợp bộ lọc.</div>';
     } else {
       const frag = document.createDocumentFragment();
       for (const it of list) {
@@ -394,7 +408,7 @@
             '<span class="qa-date">' + esc(it.date || '') + '</span>' +
           '</div>' +
           '<div class="qa-ctitle">' + esc(it.title) + '</div>' +
-          '<div class="qa-csapo">' + esc(it.question.slice(0, 150)) + (it.question.length > 150 ? '…' : '') + '</div>' +
+          '<div class="qa-csapo">' + esc(it.question.slice(0, 170)) + (it.question.length > 170 ? '…' : '') + '</div>' +
           '<div class="qa-cfoot">' +
             '<span class="qa-agency">🏛️ ' + esc(it.agency || 'Bộ NN&MT') + '</span>' +
             (it.laws && it.laws.length ? '<span class="qa-law">' + esc(it.laws[0]) + '</span>' : '') +
@@ -405,10 +419,11 @@
       listEl.appendChild(frag);
     }
 
+    document.getElementById('qaClose').onclick = closePage;
     const inp = document.getElementById('qaSearch');
     inp.oninput = () => { state.q = inp.value; renderListOnly(); };
     document.getElementById('qaSync').onclick = syncUpdates;
-    wrap.querySelectorAll('.qa-chip').forEach(btn => {
+    page.querySelectorAll('.qa-chip').forEach(btn => {
       btn.onclick = () => { state.cat = btn.dataset.cat; render(); };
     });
   }
@@ -420,7 +435,7 @@
     const list = filteredItems();
     listEl.innerHTML = '';
     if (!list.length) {
-      listEl.innerHTML = '<div class="hint">Không có câu hỏi nào phù hợp bộ lọc.</div>';
+      listEl.innerHTML = '<div class="qa-empty">Không có câu hỏi nào phù hợp bộ lọc.</div>';
       return;
     }
     const frag = document.createDocumentFragment();
@@ -435,7 +450,7 @@
           '<span class="qa-date">' + esc(it.date || '') + '</span>' +
         '</div>' +
         '<div class="qa-ctitle">' + esc(it.title) + '</div>' +
-        '<div class="qa-csapo">' + esc(it.question.slice(0, 150)) + (it.question.length > 150 ? '…' : '') + '</div>' +
+        '<div class="qa-csapo">' + esc(it.question.slice(0, 170)) + (it.question.length > 170 ? '…' : '') + '</div>' +
         '<div class="qa-cfoot">' +
           '<span class="qa-agency">🏛️ ' + esc(it.agency || 'Bộ NN&MT') + '</span>' +
           (it.laws && it.laws.length ? '<span class="qa-law">' + esc(it.laws[0]) + '</span>' : '') +
@@ -449,11 +464,14 @@
   async function show() {
     state.selectedId = null;
     loadCache();
-    ctx.openSheet('⚖ Hỏi đáp Đất đai (Bộ NN&MT)', '<div class="hint">Đang tải dữ liệu…</div>');
+    if (ctx.closeSheet) ctx.closeSheet();
+    const page = getPage();
+    if (!page) return;
+    page.classList.remove('hidden');
     if (!data.items.length) {
       state.loading = true;
-      render();
     }
+    render();
     try {
       await loadBundledJson(false);
     } catch (e) { }
@@ -466,5 +484,5 @@
     loadCache();
   }
 
-  window.LandQA = { init, show };
+  window.LandQA = { init, show, close: closePage };
 })();
