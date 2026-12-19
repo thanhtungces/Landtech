@@ -370,18 +370,18 @@
       '</header>' +
       '<div class="qap-subbar">' +
         '<div class="qap-inner">' +
-          '<div class="find-row">' +
+          '<div class="qa-filters">' +
             '<input type="text" id="qaSearch" placeholder="Tìm từ khóa, điều luật (vd: tách thửa, 151/2025)..." value="' + esc(state.q) + '">' +
+            '<select id="qaCat" aria-label="Lọc theo dạng câu hỏi">' +
+              CATS.map(c =>
+                '<option value="' + c.id + '"' + (state.cat === c.id ? ' selected' : '') + '>' +
+                  c.icon + ' ' + esc(c.name) + ' (' + (counts[c.id] || 0) + ')' +
+                '</option>'
+              ).join('') +
+            '</select>' +
           '</div>' +
           '<div class="qa-status">Nguồn: Bộ Nông nghiệp & Môi trường · <b>' + data.items.length + '</b> câu' +
             (data.updatedAt ? (' · Cập nhật: ' + esc(data.updatedAt)) : '') +
-          '</div>' +
-          '<div class="qa-chips">' +
-            CATS.map(c =>
-              '<button type="button" class="qa-chip' + (state.cat === c.id ? ' on' : '') + '" data-cat="' + c.id + '">' +
-                c.icon + ' ' + esc(c.name) + ' <span class="qa-cnt">' + (counts[c.id] || 0) + '</span>' +
-              '</button>'
-            ).join('') +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -423,9 +423,7 @@
     const inp = document.getElementById('qaSearch');
     inp.oninput = () => { state.q = inp.value; renderListOnly(); };
     document.getElementById('qaSync').onclick = syncUpdates;
-    page.querySelectorAll('.qa-chip').forEach(btn => {
-      btn.onclick = () => { state.cat = btn.dataset.cat; render(); };
-    });
+    document.getElementById('qaCat').onchange = (e) => { state.cat = e.target.value; renderListOnly(); };
   }
 
   function renderListOnly() {
