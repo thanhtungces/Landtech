@@ -16,16 +16,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch latest Land Q&A and Legal Docs
+      - name: Fetch latest Land Q&A, Central & 34-Province Legal Docs
         run: |
           python3 scripts/fetch_land_qa.py 8
           python3 scripts/fetch_land_docs.py
+          python3 scripts/fetch_local_docs.py
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/land_qa.json data/land_docs.json
+          git add data/land_qa.json data/land_docs.json data/land_local_docs.json
           if ! git diff --cached --quiet; then
-            git commit -m "Cập nhật hỏi đáp & văn bản pháp luật đất đai ($(date +%d/%m/%Y))"
+            git commit -m "Cập nhật hỏi đáp & văn bản pháp luật đất đai TW + 34 tỉnh/TP ($(date +%d/%m/%Y))"
             git push
           fi
