@@ -579,20 +579,170 @@ def fetch_all_chinhphu(already_have_keys):
 
 
 # ---------------------------------------------------------------------------
+# Source 3: Công báo điện tử Chính phủ (congbao.chinhphu.vn) — BOTH PDF & Word (.docx)
+# ---------------------------------------------------------------------------
+
+CB_BASE = "https://congbao.chinhphu.vn"
+CB_LAND_RE = re.compile(
+    r"đất đai|sử dụng đất|giá đất|thu hồi đất|giao đất|cho thuê đất|tiền sử dụng đất|tiền thuê đất|"
+    r"bồi thường|tái định cư|giấy chứng nhận|địa chính|đo đạc|bản đồ|đất trồng lúa|lấn biển|"
+    r"nhà ở|bất động sản|quy hoạch|xây dựng|tài sản công|đấu giá|lệ phí trước bạ|công chứng|"
+    r"tài nguyên|môi trường|lâm nghiệp|nông nghiệp|phân định thẩm quyền|phân quyền|vi phạm hành chính",
+    re.I,
+)
+
+
+def _fetch_cb_page(loai_id, page, size=100):
+    url = f"{CB_BASE}/api-searchvanban/c0/l{loai_id}/d0/h0/0-0/s{size}/trang-{page}.htm"
+    req = urllib.request.Request(url, headers=HEADERS)
+    raw = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", errors="replace")
+    blocks = raw.split('<div class="item-newspaper"')[1:]
+    docs = []
+    for blk in blocks:
+        mc = re.search(r'class="txt-l"[^>]*>(.*?)</span>', blk, re.S)
+        if not mc:
+            continue
+        code = clean(mc.group(1))
+        code = re.sub(r"^Ký hiệu\s*:\s*", "", code, flags=re.I).strip()
+        if not code:
+            continue
+
+        ms = re.search(r'<a[^>]*href="(/van-ban/[^"]+\.htm)"[^>]*class="sapo"[^>]*>(.*?)</a>', blk, re.S)
+        if not ms:
+            ms = re.search(r'<a[^>]*href="(/van-ban/[^"]+\.htm)"[^>]*title="([^"]+)"', blk, re.S)
+        if not ms:
+            continue
+        detail_url = CB_BASE + htmllib.unescape(ms.group(1)).strip()
+        title = clean(ms.group(2))
+
+        md = re.search(r"Ban hành\s*:\s*(\d{1,2}/\d{1,2}/\d{4})", blk, re.I)
+        date_str, ts = parse_date_ts(md.group(1) if md else "")
+
+        mt = re.search(r'<p\s+class="tt"[^>]*>(.*?)</p>', blk, re.S)
+        type_raw = clean(mt.group(1)) if mt else ""
+
+        # Extract BOTH PDF and Word (.docx/.doc) download links from lstdowload
+        files = []
+        seen_ext = {"pdf": 0, "word": 0}
+        m_dl = re.search(r'<div\s+class="lstdowload"[^>]*>(.*?)</div>', blk, re.S)
+        if m_dl:
+            for fm in re.finditer(r'href="([^"]+)"[^>]*data-file="([^"]*)"', m_dl.group(1), re.S):
+                furl = htmllib.unescape(fm.group(1)).strip()
+                fname = clean(fm.group(2)).lower()
+                if fname.endswith(".pdf") or ".pdf" in furl.lower():
+                    seen_ext["pdf"] += 1
+                    lbl = "Tải PDF" if seen_ext["pdf"] == 1 else f"Tải PDF ({seen_ext['pdf']})"
+                    files.append({"name": lbl, "url": furl})
+                elif fname.endswith((".docx", ".doc")) or ".doc" in furl.lower():
+                    seen_ext["word"] += 1
+                    lbl = "Tải Word" if seen_ext["word"] == 1 else f"Tải Word ({seen_ext['word']})"
+                    files.append({"name": lbl, "url": furl})
+
+        doc_type = normalize_type(type_raw, code)
+        agency = _infer_agency_and_type(doc_type, code, "Chính phủ" if doc_type == "nghi-dinh" else "")
+        m_id = re.search(r"-(\d+)\.htm$", detail_url)
+        cid = f"cb-{m_id.group(1)}" if m_id else f"cb-{code_key(code)}"
+
+        docs.append({
+            "id": cid,
+            "code": code,
+            "type": doc_type,
+            "typeRaw": normalize_type_raw(doc_type, type_raw),
+            "title": title or code,
+            "field": "Đất đai",
+            "signer": "",
+            "agency": agency,
+            "date": date_str,
+            "ts": ts,
+            "url": detail_url,
+            "source": "congbao",
+            "files": files,
+        })
+    return docs
+
+
+def fetch_congbao_chinhphu(existing_keys):
+    """Fetch newest 2020-2026 central docs (PDF + Word) from congbao.chinhphu.vn."""
+    tasks = []
+    # l1=Nghị định (1400 newest), l13=Luật (300), l6=Nghị quyết (300), l3=Thông tư (600), l7=VBHN (400)
+    plan = [(1, 14), (13, 3), (6, 3), (3, 6), (7, 4)]
+    for lid, pages in plan:
+        for p in range(1, pages + 1):
+            tasks.append((lid, p))
+
+    print(f"[Công báo CP] Fetching {len(tasks)} pages (PDF + Word) from congbao.chinhphu.vn...")
+    raw_docs = []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(_fetch_cb_page, lid, p, 100): (lid, p) for lid, p in tasks}
+        for fut in as_completed(futs):
+            lid, p = futs[fut]
+            try:
+                raw_docs.extend(fut.result())
+            except Exception as e:
+                print(f"  [Công báo CP] l{lid} p{p} err: {e}", file=sys.stderr)
+
+    # Keep all docs matching existing keys (to attach Word+PDF) OR brand-new land/related docs
+    selected = []
+    matched_existing = 0
+    new_land = 0
+    for d in raw_docs:
+        ck = code_key(d.get("code"))
+        if ck in existing_keys:
+            selected.append(d)
+            matched_existing += 1
+        elif CB_LAND_RE.search(d.get("title", "")):
+            selected.append(d)
+            new_land += 1
+
+    print(f"[Công báo CP] Scanned {len(raw_docs)} docs -> {matched_existing} enriched with Word+PDF, {new_land} new land-related")
+    return selected
+
+
+# ---------------------------------------------------------------------------
 # Merge & Deduplicate
 # ---------------------------------------------------------------------------
 
+def _file_kind(f):
+    u = (f.get("url") or "").lower()
+    n = (f.get("name") or "").lower()
+    if ".docx" in u or ".doc" in u or "word" in n or n.endswith((".doc", ".docx")):
+        return "word"
+    if ".pdf" in u or "pdf" in n:
+        return "pdf"
+    return "other"
+
+
+def _organize_files(files):
+    """Deduplicate and order files cleanly: PDF(s) + Word(s) + other attachments."""
+    pdfs, words, others = [], [], []
+    seen_u = set()
+    for f in files:
+        u = f.get("url") or ""
+        if not u or u in seen_u:
+            continue
+        seen_u.add(u)
+        k = _file_kind(f)
+        if k == "pdf":
+            if len(pdfs) < 2:
+                pdfs.append(f)
+        elif k == "word":
+            if len(words) < 2:
+                words.append(f)
+        else:
+            if len(others) < 2:
+                others.append(f)
+    return pdfs + words + others
+
+
 def merge_doc(existing, incoming):
     """Merge two records representing the same legal document."""
-    # Prefer QLDD metadata (has signer & full agency) when available,
-    # but merge files from both portals so PDF downloads are always present.
-    base = dict(existing)
-    other = incoming
-    if existing.get("source") != "qldd" and incoming.get("source") == "qldd":
-        base = dict(incoming)
-        other = existing
+    # Prefer QLDD metadata (has signer & full agency), else vanban.chinhphu.vn, else congbao
+    rank = {"qldd": 3, "chinhphu": 2, "congbao": 1}
+    if rank.get(incoming.get("source"), 0) > rank.get(existing.get("source"), 0):
+        base, other = dict(incoming), existing
+    else:
+        base, other = dict(existing), incoming
 
-    # Fill missing fields from the other record
     if not base.get("signer") and other.get("signer"):
         base["signer"] = other["signer"]
     if not base.get("agency") and other.get("agency"):
@@ -607,17 +757,11 @@ def merge_doc(existing, incoming):
     if not base.get("cpId") and other.get("cpId"):
         base["cpId"] = other["cpId"]
 
-    # Prefer chinhphu direct PDF first if base has no files, otherwise combine unique URLs
-    files = list(base.get("files") or [])
-    seen_u = {f["url"] for f in files}
-    for f in other.get("files") or []:
-        if f["url"] not in seen_u:
-            seen_u.add(f["url"])
-            files.append(f)
-    base["files"] = files
+    # Combine files from all sources so BOTH PDF and Word (.docx) are present
+    base["files"] = _organize_files(list(base.get("files") or []) + list(other.get("files") or []))
 
-    # Keep alternate portal link if from both sources
-    if other.get("url") and other["url"] != base.get("url"):
+    # Keep alternate portal link if from different portals
+    if other.get("url") and other["url"] != base.get("url") and not base.get("altUrl"):
         base["altUrl"] = other["url"]
 
     return base
@@ -633,7 +777,6 @@ def main():
             with open(OUT_PATH, "r", encoding="utf-8") as f:
                 old = json.load(f)
                 for it in old.get("items", []):
-                    # Re-normalize existing records (fixes any old misclassifications/homoglyphs)
                     it["code"] = clean(it.get("code", ""))
                     it["title"] = clean(it.get("title", ""))
                     it["type"] = normalize_type(it.get("typeRaw", ""), it["code"])
@@ -660,7 +803,7 @@ def main():
     qldd_keys = {code_key(d.get("code")) for d in qldd_docs.values() if d.get("code")}
     cp_docs = fetch_all_chinhphu(qldd_keys)
 
-    # 3. Merge everything by normalized document code (falling back to unique id)
+    # 3. Merge QLDD + existing + CP first, then enrich with Công báo Chính phủ (PDF + Word)
     merged = {}
 
     def ingest(doc):
@@ -669,6 +812,8 @@ def main():
         if key in merged:
             merged[key] = merge_doc(merged[key], doc)
         else:
+            doc = dict(doc)
+            doc["files"] = _organize_files(doc.get("files") or [])
             merged[key] = doc
 
     for doc in qldd_docs.values():
@@ -676,6 +821,11 @@ def main():
     for doc in existing_other:
         ingest(doc)
     for doc in cp_docs:
+        ingest(doc)
+
+    # 4. Enrich with Công báo Chính phủ (adds Word .docx + signed PDF & newest Dec 2026 docs)
+    cb_docs = fetch_congbao_chinhphu(set(merged.keys()))
+    for doc in cb_docs:
         ingest(doc)
 
     # Sort newest first by issue timestamp, then code
@@ -689,7 +839,7 @@ def main():
     vn_tz = timezone(timedelta(hours=7))
     payload = {
         "updatedAt": datetime.now(vn_tz).strftime("%Y-%m-%d %H:%M"),
-        "source": "Cục Quản lý đất đai (Bộ NN&MT) & Cổng TTĐT Chính phủ",
+        "source": "Cục Quản lý đất đai (Bộ NN&MT), Cổng TTĐT & Công báo Chính phủ",
         "sourceUrl": f"{CP_BASE}/he-thong-van-ban?classid=1&mode=1&typegroupid=4",
         "types": [{"id": tid, "name": name} for tid, name in DOC_TYPES],
         "total": len(items),
@@ -702,7 +852,11 @@ def main():
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
     size_kb = os.path.getsize(OUT_PATH) / 1024
+    pdf_c = sum(1 for it in items if any(_file_kind(f) == "pdf" for f in it.get("files", [])))
+    word_c = sum(1 for it in items if any(_file_kind(f) == "word" for f in it.get("files", [])))
+    both_c = sum(1 for it in items if any(_file_kind(f) == "pdf" for f in it.get("files", [])) and any(_file_kind(f) == "word" for f in it.get("files", [])))
     print(f"\nSaved {len(items)} legal docs ({size_kb:.1f} KB) to {OUT_PATH}")
+    print(f"  Formats: PDF={pdf_c} | Word={word_c} | Both PDF+Word={both_c}")
     counts = {}
     for it in items:
         counts[it["type"]] = counts.get(it["type"], 0) + 1

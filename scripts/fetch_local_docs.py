@@ -798,11 +798,181 @@ def fetch_cp_recent_global():
     return docs
 
 
+# ---------------------------------------------------------------------------
+# Source 1B: Cổng TTĐT Thành phố Đồng Nai (dongnai.gov.vn) — SIGNED PDFs up to Dec 2026
+# ---------------------------------------------------------------------------
+
+DN_PORTAL = "https://dongnai.gov.vn"
+
+
+def fetch_dongnai_portal_pdfs():
+    """Fetch brand-new 2025-2026 signed PDFs for Thành phố Đồng Nai from dongnai.gov.vn."""
+    sections = [
+        ("van-ban-quy-pham-phap-luat", 4, "UBND Thành phố Đồng Nai"),
+        ("van-ban-hoi-dong-nhan-dan", 2, "HĐND Thành phố Đồng Nai"),
+    ]
+    candidates = []
+    seen_href = set()
+
+    for sec, max_pages, default_ag in sections:
+        for p in range(1, max_pages + 1):
+            u = f"{DN_PORTAL}/vi/news/{sec}/" if p == 1 else f"{DN_PORTAL}/vi/news/{sec}/page-{p}/"
+            try:
+                raw = urllib.request.urlopen(urllib.request.Request(u, headers=HEADERS), timeout=15).read().decode("utf-8", errors="replace")
+            except Exception as e:
+                print(f"  [ĐN Portal] {sec} p{p} err: {e}", file=sys.stderr)
+                break
+            found_p = 0
+            for m in re.finditer(rf'<a[^>]*href=["\'](/vi/news/{sec}/[^"\']+\.html)["\'][^>]*>(.*?)</a>', raw, re.S):
+                href = m.group(1).strip()
+                txt = clean(m.group(2))
+                if not txt or len(txt) < 18 or href in seen_href:
+                    continue
+                seen_href.add(href)
+                found_p += 1
+                if LAND_RE.search(txt):
+                    candidates.append((href, txt, default_ag))
+            if found_p == 0:
+                break
+
+    print(f"[ĐN Portal PDF] Inspecting {len(candidates)} land-related articles on dongnai.gov.vn...")
+
+    def fetch_article(item):
+        href, list_title, default_ag = item
+        url = DN_PORTAL + href
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=15).read().decode("utf-8", errors="replace")
+        except Exception:
+            return None
+
+        # Extract H1 title
+        mh1 = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S | re.I)
+        title = clean(mh1.group(1)) if mh1 else list_title
+        title = re.sub(r"\s*\(\d{2}/\d{2}/\d{4}\)\s*$", "", title).strip()
+
+        # Extract exact date: prefer (DD/MM/YYYY) in list_title, else article:published_time / datePublished
+        date_str, ts = "", 0
+        md_t = re.search(r"\((\d{2}/\d{2}/\d{4})\)", list_title)
+        if md_t:
+            date_str, ts = parse_date_ts(md_t.group(1))
+        if not ts:
+            md_meta = re.search(r'(?:article:published_time"[^>]*content="|datePublished"\s*:\s*")(\d{4})-(\d{2})-(\d{2})', raw)
+            if md_meta:
+                date_str, ts = parse_date_ts(f"{md_meta.group(3)}/{md_meta.group(2)}/{md_meta.group(1)}")
+
+        # Extract PDF and Word attachments from article
+        raw_files = list(dict.fromkeys(re.findall(r'href=["\']([^"\']*(?:\.pdf|\.docx?)[^"\']*)["\']', raw, re.I)))
+        files = []
+        pdf_n = word_n = 0
+        for fhref in raw_files:
+            furl = htmllib.unescape(fhref).strip()
+            if not furl.startswith("http"):
+                furl = DN_PORTAL + ("" if furl.startswith("/") else "/") + furl
+            furl = urllib.request.quote(furl, safe=":/?&=%")
+            low = furl.lower()
+            if low.endswith(".pdf"):
+                pdf_n += 1
+                files.append({"name": "Tải PDF" if pdf_n == 1 else f"Tải PDF ({pdf_n})", "url": furl})
+            elif low.endswith((".docx", ".doc")):
+                word_n += 1
+                files.append({"name": "Tải Word" if word_n == 1 else f"Tải Word ({word_n})", "url": furl})
+        if not files:
+            return None
+
+        # Extract document code from title, body, or PDF filename
+        body_m = re.search(r'id="news-bodyhtml"[^>]*>(.*?)</div>\s*</div>', raw, re.S | re.I)
+        body_txt = clean(body_m.group(1)) if body_m else clean(raw[:12000])
+        code = ""
+        for pat in (
+            r"\b(\d+(?:\.\d+)?/202\d/(?:QĐ-UBND|NQ-HĐND|VBHN-[A-ZĐ-]+))\b",
+            r"(?<!/)\b(\d{1,4}/(?:QĐ-UBND|NQ-HĐND))\b",
+        ):
+            mc = re.search(pat, title + " " + body_txt[:1500], re.I)
+            if mc:
+                code = mc.group(1).upper()
+                break
+        if not code:
+            # Try inferring from PDF filename e.g. 136_qdqppl_qppl_2026.pdf -> 136/2026/QĐ-UBND
+            fn = os.path.basename(files[0]["url"]).lower()
+            mf = re.search(r"(\d+)[_-](?:202\d)[_-](qd|nq)", fn) or re.search(r"(\d+)[_-](qd|nq)", fn)
+            yr = date_str[-4:] if date_str else "2026"
+            if mf:
+                num, kind = mf.group(1), mf.group(2)
+                code = f"{num}/{yr}/{'NQ-HĐND' if kind == 'nq' else 'QĐ-UBND'}"
+            else:
+                code = "QĐ-UBND" if "quyết định" in title.lower() else "NQ-HĐND"
+
+        ltype, ltype_raw = classify_local_type(code, title)
+        is_city = ts >= int(datetime(2026, 4, 30, tzinfo=timezone(timedelta(hours=7))).timestamp()) or "thành phố đồng nai" in title.lower()
+        if ltype == "nq-hdnd":
+            agency = "HĐND Thành phố Đồng Nai" if is_city else "HĐND tỉnh Đồng Nai"
+        else:
+            agency = "UBND Thành phố Đồng Nai" if is_city else "UBND tỉnh Đồng Nai"
+
+        m_id = re.search(r"-(\d+)\.html$", url)
+        doc_id = f"dnp-{m_id.group(1)}" if m_id else f"dnp-{abs(hash(url)) % 10**9}"
+
+        return {
+            "id": doc_id,
+            "province": "dong-nai",
+            "code": code,
+            "type": ltype,
+            "typeRaw": ltype_raw,
+            "title": title,
+            "agency": agency,
+            "date": date_str,
+            "ts": ts,
+            "url": url,
+            "source": "dongnai-portal",
+            "files": files[:3],
+        }
+
+    docs = []
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for res in ex.map(fetch_article, candidates):
+            if res:
+                docs.append(res)
+    print(f"[ĐN Portal PDF] Collected {len(docs)} Đồng Nai docs with direct PDFs")
+    return docs
+
+
+def _file_kind(f):
+    u = (f.get("url") or "").lower()
+    n = (f.get("name") or "").lower()
+    if ".docx" in u or ".doc" in u or "word" in n:
+        return "word"
+    if ".pdf" in u or "pdf" in n:
+        return "pdf"
+    return "other"
+
+
+def _organize_local_files(files):
+    pdfs, words, others = [], [], []
+    seen_u = set()
+    for f in files:
+        u = f.get("url") or ""
+        if not u or u in seen_u:
+            continue
+        seen_u.add(u)
+        k = _file_kind(f)
+        if k == "pdf":
+            if len(pdfs) < 2:
+                pdfs.append(f)
+        elif k == "word":
+            if len(words) < 2:
+                words.append(f)
+        else:
+            if len(others) < 2:
+                others.append(f)
+    return pdfs + words + others
+
+
 def main():
     all_raw = []
 
-    # 1. Fetch fresh Đồng Nai docs from Công báo Thành phố Đồng Nai
+    # 1. Fetch fresh Đồng Nai docs from BOTH Công báo TP. Đồng Nai (Word) & dongnai.gov.vn (signed PDFs up to Dec 2026)
     all_raw.extend(fetch_dongnai_congbao())
+    all_raw.extend(fetch_dongnai_portal_pdfs())
 
     # 2. Fetch all 34 provinces from vanban.chinhphu.vn + 2024-2026 global sweep in parallel
     print(f"[CP-Local] Fetching all {len(PROVINCES)} provinces/cities from vanban.chinhphu.vn...")
@@ -821,34 +991,36 @@ def main():
         except Exception as e:
             print(f"  [CP-Global] failed: {e}", file=sys.stderr)
 
-    # Deduplicate per province by (province, code_key, year)
+    # Deduplicate per province by (province, code_key, year) & merge PDF + Word files
     dedup = {}
+    src_rank = {"dongnai-portal": 3, "congbao-dn": 2, "chinhphu": 1}
     for d in all_raw:
         pid = d.get("province")
         if not pid:
             continue
         ck = code_key(d.get("code"))
         yr = (d.get("date") or "")[-4:]
-        key = (pid, ck, yr) if ck else (pid, "url:" + d["url"], "")
+        # Avoid collapsing generic fallback codes without numbers
+        has_num = bool(re.search(r"\d", ck))
+        key = (pid, ck, yr) if (ck and has_num) else (pid, "url:" + d["url"], "")
         if key not in dedup:
+            d = dict(d)
+            d["files"] = _organize_local_files(d.get("files") or [])
             dedup[key] = d
         else:
             prev = dedup[key]
-            # Prefer congbao-dn or record with files / longer title
             prefer_new = (
-                (d.get("source") == "congbao-dn" and prev.get("source") != "congbao-dn")
-                or (len(d.get("files") or []) > len(prev.get("files") or []))
+                src_rank.get(d.get("source"), 0) > src_rank.get(prev.get("source"), 0)
                 or (len(d.get("title") or "") > len(prev.get("title") or "") + 15)
             )
             base, other = (dict(d), prev) if prefer_new else (dict(prev), d)
-            files = list(base.get("files") or [])
-            seen_u = {f["url"] for f in files}
-            for f in other.get("files") or []:
-                if f["url"] not in seen_u and len(files) < 3:
-                    seen_u.add(f["url"])
-                    files.append(f)
-            base["files"] = files
-            if other.get("url") and other["url"] != base.get("url"):
+            if (not base.get("ts") or other.get("ts", 0) > base.get("ts", 0)) and other.get("ts"):
+                # Keep more accurate date if base lacked one
+                if not base.get("ts"):
+                    base["ts"] = other["ts"]
+                    base["date"] = other["date"]
+            base["files"] = _organize_local_files(list(base.get("files") or []) + list(other.get("files") or []))
+            if other.get("url") and other["url"] != base.get("url") and not base.get("altUrl"):
                 base["altUrl"] = other["url"]
             dedup[key] = base
 
@@ -863,7 +1035,7 @@ def main():
     for p in PROVINCES:
         pid = p["id"]
         arr = sorted(by_prov[pid], key=lambda x: (x.get("ts", 0), x.get("code", "")), reverse=True)
-        cap = 250 if pid == "dong-nai" else 70
+        cap = 260 if pid == "dong-nai" else 70
         arr = arr[:cap]
         final_items.extend(arr)
         prov_meta.append({
@@ -881,7 +1053,7 @@ def main():
     vn_tz = timezone(timedelta(hours=7))
     payload = {
         "updatedAt": datetime.now(vn_tz).strftime("%Y-%m-%d %H:%M"),
-        "source": "Công báo TP. Đồng Nai & Cổng TTĐT Chính phủ (34 tỉnh, thành phố)",
+        "source": "Cổng TTĐT & Công báo TP. Đồng Nai, Cổng TTĐT Chính phủ (34 tỉnh/TP)",
         "defaultProvince": "dong-nai",
         "total": len(final_items),
         "provinces": prov_meta,
@@ -893,8 +1065,12 @@ def main():
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
 
     size_kb = os.path.getsize(OUT_PATH) / 1024
+    pdf_c = sum(1 for it in final_items if any(_file_kind(f) == "pdf" for f in it.get("files", [])))
+    word_c = sum(1 for it in final_items if any(_file_kind(f) == "word" for f in it.get("files", [])))
+    both_c = sum(1 for it in final_items if any(_file_kind(f) == "pdf" for f in it.get("files", [])) and any(_file_kind(f) == "word" for f in it.get("files", [])))
     print(f"\nSaved {len(final_items)} provincial land docs across 34 provinces ({size_kb:.1f} KB) to {OUT_PATH}")
-    for pm in prov_meta:
+    print(f"  Formats: PDF={pdf_c} | Word={word_c} | Both PDF+Word={both_c}")
+    for pm in prov_meta[:10]:
         tag = "TP" if pm["isCity"] else "Tỉnh"
         print(f"  [{tag:4s}] {pm['name']:24s}: {pm['count']:3d} docs")
 

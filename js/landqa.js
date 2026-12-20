@@ -7,8 +7,8 @@
   'use strict';
 
   const CACHE_KEY = 'landqa_cache_v1';
-  const DOCS_CACHE_KEY = 'landdocs_cache_v2';
-  const LOCAL_CACHE_KEY = 'landlocal_cache_v1';
+  const DOCS_CACHE_KEY = 'landdocs_cache_v3';
+  const LOCAL_CACHE_KEY = 'landlocal_cache_v2';
   const DEFAULT_PROVINCE = 'dong-nai';
   const SOURCE_URL = 'https://chinhsachonline.chinhphu.vn/hoi-dap-ve-quyen-su-dung-dat/t3/12.htm';
   const BASE_URL = 'https://chinhsachonline.chinhphu.vn';
@@ -137,6 +137,7 @@
     } catch (e) { }
     try {
       localStorage.removeItem('landdocs_cache_v1');
+      localStorage.removeItem('landdocs_cache_v2');
       const rawD = localStorage.getItem(DOCS_CACHE_KEY);
       if (rawD) {
         const parsedD = JSON.parse(rawD);
@@ -144,6 +145,7 @@
       }
     } catch (e) { }
     try {
+      localStorage.removeItem('landlocal_cache_v1');
       const rawL = localStorage.getItem(LOCAL_CACHE_KEY);
       if (rawL) {
         const parsedL = JSON.parse(rawL);
@@ -1166,9 +1168,35 @@
   function sourceLabel(url) {
     if (!url) return 'Trang gốc';
     if (url.includes('congbao.dongnai.gov.vn')) return 'Công báo Đồng Nai';
+    if (url.includes('dongnai.gov.vn')) return 'Cổng TTĐT Đồng Nai';
+    if (url.includes('congbao.chinhphu.vn')) return 'Công báo Chính phủ';
     if (url.includes('chinhphu.vn')) return 'Cổng Chính phủ';
     if (url.includes('qldd.mae.gov.vn')) return 'Cục QLĐĐ';
     return 'Trang gốc';
+  }
+
+  function renderFileBtn(f) {
+    const esc = ctx.esc;
+    const u = (f.url || '').toLowerCase();
+    const n = (f.name || '').toLowerCase();
+    const isWord = u.includes('.docx') || u.includes('.doc') || n.includes('word');
+    const isPdf = !isWord && (u.includes('.pdf') || n.includes('pdf'));
+    const cls = isPdf ? 'doc-file-btn doc-file-pdf' : (isWord ? 'doc-file-btn doc-file-word' : 'doc-file-btn');
+    const icon = isPdf ? '📕 ' : (isWord ? '📘 ' : '📄 ');
+    return '<a class="' + cls + '" href="' + esc(f.url) + '" target="_blank" rel="noopener">' + icon + esc(f.name) + '</a>';
+  }
+
+  function renderFilesHtml(files) {
+    if (!files || !files.length) return '';
+    const seenLabel = new Set();
+    const out = [];
+    for (const f of files) {
+      const lbl = (f.name || '').trim();
+      if ((lbl === 'Tải PDF' || lbl === 'Tải Word') && seenLabel.has(lbl)) continue;
+      seenLabel.add(lbl);
+      out.push(renderFileBtn(f));
+    }
+    return out.join('');
   }
 
   function buildExtSearchBar(q, provName) {
@@ -1226,9 +1254,7 @@
         '<div class="qa-ctitle">' + esc(it.title) + '</div>' +
         (metaParts.length ? '<div class="qa-cfoot"><span>' + metaParts.join(' · ') + '</span></div>' : '') +
         '<div class="doc-files">' +
-          (it.files || []).map(f =>
-            '<a class="doc-file-btn" href="' + esc(f.url) + '" target="_blank" rel="noopener">📄 ' + esc(f.name) + '</a>'
-          ).join('') +
+          renderFilesHtml(it.files) +
           '<a class="doc-file-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 ' + esc(sourceLabel(it.url)) + '</a>' +
           (it.altUrl ? '<a class="doc-file-btn" href="' + esc(it.altUrl) + '" target="_blank" rel="noopener">🔗 ' + esc(sourceLabel(it.altUrl)) + '</a>' : '') +
         '</div>';
@@ -1288,9 +1314,7 @@
         '<div class="qa-ctitle">' + esc(it.title) + '</div>' +
         (it.agency ? '<div class="qa-cfoot"><span>🏛️ ' + esc(it.agency) + '</span></div>' : '') +
         '<div class="doc-files">' +
-          (it.files || []).map(f =>
-            '<a class="doc-file-btn" href="' + esc(f.url) + '" target="_blank" rel="noopener">📄 ' + esc(f.name) + '</a>'
-          ).join('') +
+          renderFilesHtml(it.files) +
           '<a class="doc-file-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 ' + esc(sourceLabel(it.url)) + '</a>' +
           (it.altUrl ? '<a class="doc-file-btn" href="' + esc(it.altUrl) + '" target="_blank" rel="noopener">🔗 ' + esc(sourceLabel(it.altUrl)) + '</a>' : '') +
         '</div>';
