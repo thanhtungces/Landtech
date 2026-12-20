@@ -1,13 +1,13 @@
 /*
  * Tung_LandTech – Hỏi đáp & Văn bản Pháp luật Đất đai (Bộ Nông nghiệp và Môi trường)
  * Nguồn Hỏi đáp: Cổng TTĐT Chính phủ (chinhsachonline.chinhphu.vn)
- * Nguồn Văn bản: Cục Quản lý đất đai – Bộ NN&MT (qldd.mae.gov.vn)
+ * Nguồn Văn bản: Cục Quản lý đất đai – Bộ NN&MT (qldd.mae.gov.vn) & Cổng TTĐT Chính phủ (vanban.chinhphu.vn)
  */
 (function () {
   'use strict';
 
   const CACHE_KEY = 'landqa_cache_v1';
-  const DOCS_CACHE_KEY = 'landdocs_cache_v1';
+  const DOCS_CACHE_KEY = 'landdocs_cache_v2';
   const SOURCE_URL = 'https://chinhsachonline.chinhphu.vn/hoi-dap-ve-quyen-su-dung-dat/t3/12.htm';
   const BASE_URL = 'https://chinhsachonline.chinhphu.vn';
   const DOCS_BASE_URL = 'https://qldd.mae.gov.vn';
@@ -46,10 +46,54 @@
     (u) => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
   ];
 
+  const CYR_MAP = { 'А': 'A', 'а': 'a', 'В': 'B', 'Е': 'E', 'е': 'e', 'К': 'K', 'к': 'k', 'М': 'M', 'Н': 'H', 'О': 'O', 'о': 'o', 'Р': 'P', 'р': 'p', 'С': 'C', 'с': 'c', 'Т': 'T', 'Х': 'X', 'х': 'x', 'І': 'I', 'і': 'i' };
+
+  function normHomoglyphs(s) {
+    return (s || '').replace(/[АаВЕеКкМНОоРрСсТХхІі]/g, ch => CYR_MAP[ch] || ch);
+  }
+
+  function stripAccents(s) {
+    return normHomoglyphs(s || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[đĐ]/g, 'd')
+      .toLowerCase();
+  }
+
+  function codeKey(code) {
+    return normHomoglyphs(code || '')
+      .trim()
+      .toUpperCase()
+      .replace(/^SỐ\s+/, '')
+      .replace(/\s+/g, '')
+      .replace(/^0+(\d)/, '$1');
+  }
+
+  function docYearOf(it) {
+    if (it._year !== undefined) return it._year;
+    let m = (it.date || '').match(/(\d{4})\s*$/);
+    if (!m) m = (it.code || '').match(/\/(\d{4})\//);
+    it._year = m ? m[1] : '';
+    return it._year;
+  }
+
+  function ensureDocSearch(it) {
+    if (it._search !== undefined) return it._search;
+    const aliases = it.type === 'nghi-dinh' ? ' nd nghi dinh nd-cp'
+      : it.type === 'thong-tu' ? ' tt thong tu'
+      : it.type === 'vbhn' ? ' vbhn hop nhat'
+      : it.type === 'luat' ? ' luat nq nghi quyet' : '';
+    it._search = stripAccents(
+      (it.code || '') + ' ' + (it.title || '') + ' ' + (it.typeRaw || '') + ' ' +
+      (it.field || '') + ' ' + (it.agency || '') + ' ' + (it.signer || '') + ' ' + (it.date || '')
+    ) + aliases;
+    return it._search;
+  }
+
   let ctx = {};
   let data = { updatedAt: '', items: [] };
   let docsData = { updatedAt: '', maxId: 257, items: [] };
-  let state = { tab: 'qa', cat: 'all', docType: 'all', q: '', docQ: '', selectedId: null, loading: false, syncing: false };
+  let state = { tab: 'qa', cat: 'all', docType: 'all', docYear: 'all', docLimit: 60, q: '', docQ: '', selectedId: null, loading: false, syncing: false };
 
   const catInfo = (id) => CATS.find(c => c.id === id) || CATS[0];
   const docTypeInfo = (id) => DOC_TYPES.find(c => c.id === id) || DOC_TYPES[0];
@@ -63,6 +107,7 @@
       }
     } catch (e) { }
     try {
+      localStorage.removeItem('landdocs_cache_v1');
       const rawD = localStorage.getItem(DOCS_CACHE_KEY);
       if (rawD) {
         const parsedD = JSON.parse(rawD);
@@ -75,7 +120,19 @@
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (e) { }
   }
   function saveDocsCache() {
-    try { localStorage.setItem(DOCS_CACHE_KEY, JSON.stringify(docsData)); } catch (e) { }
+    try {
+      const cleanItems = docsData.items.map(it => {
+        const cp = Object.assign({}, it);
+        delete cp._search;
+        delete cp._year;
+        return cp;
+      });
+      localStorage.setItem(DOCS_CACHE_KEY, JSON.stringify({
+        updatedAt: docsData.updatedAt,
+        maxId: docsData.maxId,
+        items: cleanItems
+      }));
+    } catch (e) { }
   }
 
   function mergeItems(newItems, updatedAt) {
@@ -96,41 +153,90 @@
 
   function mergeDocs(newItems, updatedAt, maxId) {
     const map = new Map();
-    for (const it of docsData.items) map.set(Number(it.id), it);
+    const keyOf = (it) => codeKey(it.code) || ('id:' + String(it.id));
+    for (const it of docsData.items) map.set(keyOf(it), it);
     let added = 0;
-    for (const it of newItems) {
-      const id = Number(it.id);
-      if (!map.has(id)) added++;
-      map.set(id, it);
+    for (const rawIt of newItems) {
+      const it = Object.assign({}, rawIt);
+      it.type = normalizeDocType(it.typeRaw || '', it.code || '');
+      const k = keyOf(it);
+      if (!map.has(k)) {
+        added++;
+        map.set(k, it);
+      } else {
+        const prev = map.get(k);
+        // Merge files & richer metadata when updating an existing doc
+        const files = (it.files && it.files.length) ? it.files.slice() : (prev.files || []).slice();
+        const seen = new Set(files.map(f => f.url));
+        for (const f of (prev.files || [])) {
+          if (!seen.has(f.url)) { seen.add(f.url); files.push(f); }
+        }
+        map.set(k, Object.assign({}, prev, it, {
+          signer: it.signer || prev.signer || '',
+          agency: it.agency || prev.agency || '',
+          altUrl: it.altUrl || prev.altUrl || '',
+          files
+        }));
+      }
+      const qid = Number(it.qlddId || (/^\d+$/.test(String(it.id)) ? it.id : 0));
+      if (qid > (docsData.maxId || 0)) docsData.maxId = qid;
     }
-    docsData.items = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0) || Number(b.id) - Number(a.id));
-    if (docsData.items.length > 200) docsData.items.length = 200;
+    docsData.items = Array.from(map.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0) || (Number(b.qlddId || b.cpId || 0) - Number(a.qlddId || a.cpId || 0)));
+    if (docsData.items.length > 3000) docsData.items.length = 3000;
     if (updatedAt) docsData.updatedAt = updatedAt;
     if (maxId && maxId > (docsData.maxId || 0)) docsData.maxId = maxId;
     saveDocsCache();
     return added;
   }
 
-  async function loadBundledJson(bust) {
-    const url = 'data/land_qa.json' + (bust ? ('?t=' + Date.now()) : '');
-    const res = await fetch(url, bust ? { cache: 'no-cache' } : undefined);
+  const REMOTE_DATA_BASE = 'https://thanhtungces.github.io/Landtech/data/';
+
+  async function fetchJsonSafe(url, bust) {
+    const res = await fetch(url + (bust ? ('?t=' + Date.now()) : ''), bust ? { cache: 'no-cache' } : undefined);
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if (json && Array.isArray(json.items)) {
-      return { added: mergeItems(json.items, json.updatedAt), total: json.items.length };
+    return res.json();
+  }
+
+  async function loadBundledJson(bust) {
+    let added = 0, total = 0;
+    try {
+      const json = await fetchJsonSafe('data/land_qa.json', bust);
+      if (json && Array.isArray(json.items)) {
+        added += mergeItems(json.items, json.updatedAt);
+        total = json.items.length;
+      }
+    } catch (e) { }
+    if (bust && (window.AndroidBridge || location.hostname === 'appassets.androidplatform.net')) {
+      try {
+        const rjson = await fetchJsonSafe(REMOTE_DATA_BASE + 'land_qa.json', true);
+        if (rjson && Array.isArray(rjson.items)) {
+          added += mergeItems(rjson.items, rjson.updatedAt);
+          total = Math.max(total, rjson.items.length);
+        }
+      } catch (e) { }
     }
-    return { added: 0, total: 0 };
+    return { added, total };
   }
 
   async function loadBundledDocsJson(bust) {
-    const url = 'data/land_docs.json' + (bust ? ('?t=' + Date.now()) : '');
-    const res = await fetch(url, bust ? { cache: 'no-cache' } : undefined);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const json = await res.json();
-    if (json && Array.isArray(json.items)) {
-      return { added: mergeDocs(json.items, json.updatedAt, json.maxId), total: json.items.length };
+    let added = 0, total = 0;
+    try {
+      const json = await fetchJsonSafe('data/land_docs.json', bust);
+      if (json && Array.isArray(json.items)) {
+        added += mergeDocs(json.items, json.updatedAt, json.maxId);
+        total = json.items.length;
+      }
+    } catch (e) { }
+    if (bust && (window.AndroidBridge || location.hostname === 'appassets.androidplatform.net')) {
+      try {
+        const rjson = await fetchJsonSafe(REMOTE_DATA_BASE + 'land_docs.json', true);
+        if (rjson && Array.isArray(rjson.items)) {
+          added += mergeDocs(rjson.items, rjson.updatedAt, rjson.maxId);
+          total = Math.max(total, rjson.items.length);
+        }
+      } catch (e) { }
     }
-    return { added: 0, total: 0 };
+    return { added, total };
   }
 
   async function fetchViaProxy(url) {
@@ -259,11 +365,16 @@
   }
 
   function normalizeDocType(typeRaw, code) {
-    const t = (typeRaw + ' ' + code).toLowerCase();
-    if (t.includes('hợp nhất') || t.includes('vbhn')) return 'vbhn';
-    if (t.includes('luật') || t.includes('nghị quyết') || t.includes('/qh')) return 'luat';
-    if (t.includes('nghị định') || t.includes('nđ-cp')) return 'nghi-dinh';
-    if (t.includes('thông tư') || t.includes('/tt-')) return 'thong-tu';
+    const c = normHomoglyphs(code || '').toLowerCase();
+    const t = normHomoglyphs(typeRaw || '').toLowerCase();
+    if (c.includes('vbhn') || t.includes('hợp nhất')) return 'vbhn';
+    if (c.includes('nđ-cp') || c.includes('nd-cp') || c.includes('/nđ-')) return 'nghi-dinh';
+    if (c.includes('/tt-') || c.includes('/ttlt-') || c.includes('tt-b')) return 'thong-tu';
+    if (c.includes('/qh') || c.includes('/nq-cp') || c.includes('/nq-ubtvqh') || c.includes('-nq/tw') || c.includes('/ubtvqh')) return 'luat';
+    if (c.includes('/qđ-') || c.includes('/qd-')) return 'khac';
+    if (t.includes('nghị định')) return 'nghi-dinh';
+    if (t.includes('thông tư')) return 'thong-tu';
+    if (t.includes('luật') || t.includes('nghị quyết') || t.includes('pháp lệnh')) return 'luat';
     return 'khac';
   }
 
@@ -280,9 +391,9 @@
       }
       return null;
     };
-    const code = (getVal('Số ký hiệu')?.textContent || '').trim();
-    const typeRaw = (getVal('Loại văn bản')?.textContent || '').trim();
-    const title = (getVal('Trích yếu')?.textContent || '').trim();
+    const code = normHomoglyphs((getVal('Số ký hiệu')?.textContent || '').trim());
+    const typeRaw = normHomoglyphs((getVal('Loại văn bản')?.textContent || '').trim());
+    const title = normHomoglyphs((getVal('Trích yếu')?.textContent || '').trim());
     if (!code && !title) return null;
 
     const field = (getVal('Lĩnh vực')?.textContent || '').trim() || 'Đất đai';
@@ -307,18 +418,21 @@
       });
     }
 
+    const docType = normalizeDocType(typeRaw, code);
     return {
-      id: docId,
+      id: String(docId),
+      qlddId: docId,
       code,
-      type: normalizeDocType(typeRaw, code),
-      typeRaw: typeRaw || 'Văn bản',
+      type: docType,
+      typeRaw: (docType === 'nghi-dinh' && !typeRaw.toLowerCase().includes('nghị định')) ? 'Nghị định' : (typeRaw || 'Văn bản'),
       title: title || code,
       field,
       signer,
-      agency,
+      agency: agency || (docType === 'nghi-dinh' ? 'Chính phủ' : ''),
       date: dateStr,
       ts,
       url,
+      source: 'qldd',
       files
     };
   }
@@ -457,7 +571,18 @@
     }
   }
 
-  function updateSyncBar() {
+  function docsStatusHtml(matchedCount) {
+    const total = docsData.items.length;
+    const isFiltered = state.docType !== 'all' || state.docYear !== 'all' || state.docQ.trim().length > 0;
+    const countPart = (isFiltered && typeof matchedCount === 'number')
+      ? ('Tìm thấy <b>' + matchedCount + '</b> / ' + total + ' văn bản')
+      : ('<b>' + total + '</b> văn bản');
+    return 'Nguồn: Cục QLĐĐ (Bộ NN&MT) & Cổng Chính phủ · ' + countPart +
+      (state.syncing ? ' · <span class="qa-syncing">Đang kiểm tra văn bản mới…</span>' :
+        (docsData.updatedAt ? (' · Cập nhật: ' + ctx.esc(docsData.updatedAt)) : ''));
+  }
+
+  function updateSyncBar(matchedCount) {
     const btn = document.getElementById('qaSync');
     if (btn) {
       btn.disabled = state.syncing;
@@ -466,9 +591,7 @@
     const st = document.querySelector('#qaPage .qa-status');
     if (!st) return;
     if (state.tab === 'docs') {
-      st.innerHTML = 'Nguồn: Cục Quản lý đất đai (Bộ NN&MT) · <b>' + docsData.items.length + '</b> văn bản' +
-        (state.syncing ? ' · <span class="qa-syncing">Đang kiểm tra văn bản mới trực tuyến…</span>' :
-          (docsData.updatedAt ? (' · Cập nhật: ' + ctx.esc(docsData.updatedAt)) : ''));
+      st.innerHTML = docsStatusHtml(matchedCount);
     } else {
       st.innerHTML = 'Nguồn: Bộ Nông nghiệp & Môi trường · <b>' + data.items.length + '</b> câu' +
         (state.syncing ? ' · <span class="qa-syncing">Đang kiểm tra câu hỏi mới trực tuyến…</span>' :
@@ -498,6 +621,22 @@
     });
   }
 
+  function getDocYearOptions() {
+    const counts = {};
+    let older = 0;
+    for (const it of docsData.items) {
+      const y = Number(docYearOf(it));
+      if (!y) continue;
+      if (y >= 2014) counts[y] = (counts[y] || 0) + 1;
+      else older++;
+    }
+    const yrs = Object.keys(counts).map(Number).sort((a, b) => b - a);
+    const out = [{ id: 'all', name: '📅 Tất cả năm (' + docsData.items.length + ')' }];
+    for (const y of yrs) out.push({ id: String(y), name: 'Năm ' + y + ' (' + counts[y] + ')' });
+    if (older > 0) out.push({ id: 'older', name: 'Trước 2014 (' + older + ')' });
+    return out;
+  }
+
   function formatAnswerHtml(text) {
     const esc = ctx.esc;
     return text.split(/\n{2,}/).map(p => {
@@ -515,23 +654,54 @@
   }
 
   function filteredItems() {
-    const q = state.q.trim().toLowerCase();
+    const qNorm = stripAccents(state.q.trim());
+    const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
     return data.items.filter(it => {
       if (state.cat !== 'all' && it.cat !== state.cat) return false;
-      if (!q) return true;
-      const hay = (it.title + ' ' + it.question + ' ' + it.answer + ' ' + (it.laws || []).join(' ')).toLowerCase();
-      return hay.includes(q);
+      if (!tokens.length) return true;
+      if (it._search === undefined) {
+        it._search = stripAccents(it.title + ' ' + it.question + ' ' + it.answer + ' ' + (it.laws || []).join(' '));
+      }
+      for (const tk of tokens) {
+        if (!it._search.includes(tk)) return false;
+      }
+      return true;
     });
   }
 
   function filteredDocs() {
-    const q = state.docQ.trim().toLowerCase();
+    const qNorm = stripAccents(state.docQ.trim());
+    const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
     return docsData.items.filter(it => {
       if (state.docType !== 'all' && it.type !== state.docType) return false;
-      if (!q) return true;
-      const hay = (it.code + ' ' + it.title + ' ' + it.typeRaw + ' ' + it.agency + ' ' + it.signer).toLowerCase();
-      return hay.includes(q);
+      if (state.docYear !== 'all') {
+        const y = Number(docYearOf(it));
+        if (state.docYear === 'older') {
+          if (!y || y >= 2014) return false;
+        } else if (String(y) !== state.docYear) {
+          return false;
+        }
+      }
+      if (!tokens.length) return true;
+      const hay = ensureDocSearch(it);
+      for (const tk of tokens) {
+        if (!hay.includes(tk)) return false;
+      }
+      return true;
     });
+  }
+
+  function openDocSearch(lawLabel) {
+    const m = lawLabel.match(/\d+(?:\.\d+)?\/\d{4}\/[A-ZĐ0-9-]+/i);
+    let q = m ? m[0] : lawLabel;
+    if (/Luật Đất đai(?:\s+năm)?\s+2024/i.test(lawLabel)) q = '31/2024/QH15';
+    state.tab = 'docs';
+    state.selectedId = null;
+    state.docType = 'all';
+    state.docYear = 'all';
+    state.docLimit = 60;
+    state.docQ = q;
+    render();
   }
 
   function getPage() { return document.getElementById('qaPage'); }
@@ -587,7 +757,7 @@
               (it.date ? '<span>📅 ' + esc(it.date) + '</span>' : '') +
               '<span>🏛️ ' + esc(it.agency || 'Bộ Nông nghiệp và Môi trường') + '</span>' +
             '</div>' +
-            (it.laws && it.laws.length ? '<div class="qa-laws">' + it.laws.map(l => '<span class="qa-law">' + esc(l) + '</span>').join('') + '</div>' : '') +
+            (it.laws && it.laws.length ? '<div class="qa-laws">' + it.laws.map(l => '<button type="button" class="qa-law qa-law-btn" data-law="' + esc(l) + '" title="Tra văn bản này">🔎 ' + esc(l) + '</button>').join('') + '</div>' : '') +
             '<div class="qa-box qa-qbox"><div class="qa-blab">❓ Chi tiết câu hỏi</div><div class="qa-btxt">' + esc(it.question).replace(/\n/g, '<br>') + '</div></div>' +
             '<div class="qa-box qa-abox"><div class="qa-blab">⚖️ Trả lời chính thức</div><div class="qa-btxt">' + formatAnswerHtml(it.answer) + '</div></div>' +
             '<div class="btnrow">' +
@@ -599,6 +769,9 @@
 
       document.getElementById('qaBack').onclick = () => { state.selectedId = null; render(); };
       document.getElementById('qaClose').onclick = closePage;
+      page.querySelectorAll('.qa-law-btn').forEach(btn => {
+        btn.onclick = () => openDocSearch(btn.dataset.law || '');
+      });
       document.getElementById('qaCopy').onclick = async () => {
         const txt = it.title + '\n(' + it.date + ' - ' + it.agency + ')\n\nHỎI:\n' + it.question + '\n\nTRẢ LỜI:\n' + it.answer + '\n\nNguồn: ' + it.url;
         try {
@@ -614,6 +787,7 @@
     if (state.tab === 'docs') {
       const counts = { all: docsData.items.length };
       for (const it of docsData.items) counts[it.type] = (counts[it.type] || 0) + 1;
+      const yearOpts = getDocYearOptions();
 
       page.innerHTML =
         '<header class="qap-head">' +
@@ -624,8 +798,8 @@
         '<div class="qap-subbar">' +
           '<div class="qap-inner">' +
             renderTabsHtml() +
-            '<div class="qa-filters">' +
-              '<input type="text" id="docSearch" placeholder="Tìm số hiệu, tên Luật, Nghị định, Thông tư (vd: 47/2026, 49/2026)..." value="' + esc(state.docQ) + '">' +
+            '<div class="qa-filters doc-filters">' +
+              '<input type="text" id="docSearch" placeholder="Tìm số hiệu, nội dung không dấu (vd: 101/2024, 226/2025, boi thuong, gia dat)..." value="' + esc(state.docQ) + '">' +
               '<select id="docType" aria-label="Lọc theo loại văn bản">' +
                 DOC_TYPES.map(t =>
                   '<option value="' + t.id + '"' + (state.docType === t.id ? ' selected' : '') + '>' +
@@ -633,11 +807,15 @@
                   '</option>'
                 ).join('') +
               '</select>' +
+              '<select id="docYear" aria-label="Lọc theo năm ban hành">' +
+                yearOpts.map(y =>
+                  '<option value="' + y.id + '"' + (state.docYear === y.id ? ' selected' : '') + '>' +
+                    esc(y.name) +
+                  '</option>'
+                ).join('') +
+              '</select>' +
             '</div>' +
-            '<div class="qa-status">Nguồn: Cục Quản lý đất đai (Bộ NN&MT) · <b>' + docsData.items.length + '</b> văn bản' +
-              (state.syncing ? ' · <span class="qa-syncing">Đang kiểm tra văn bản mới trực tuyến…</span>' :
-                (docsData.updatedAt ? (' · Cập nhật: ' + esc(docsData.updatedAt)) : '')) +
-            '</div>' +
+            '<div class="qa-status">' + docsStatusHtml() + '</div>' +
           '</div>' +
         '</div>' +
         '<div class="qap-scroll" id="qaScroll">' +
@@ -648,9 +826,10 @@
       document.getElementById('qaClose').onclick = closePage;
       bindTabs(page);
       const inp = document.getElementById('docSearch');
-      inp.oninput = () => { state.docQ = inp.value; renderDocsListOnly(); };
+      inp.oninput = () => { state.docQ = inp.value; state.docLimit = 60; renderDocsListOnly(); };
       document.getElementById('qaSync').onclick = () => syncUpdates({ silent: false });
-      document.getElementById('docType').onchange = (e) => { state.docType = e.target.value; renderDocsListOnly(); };
+      document.getElementById('docType').onchange = (e) => { state.docType = e.target.value; state.docLimit = 60; renderDocsListOnly(); };
+      document.getElementById('docYear').onchange = (e) => { state.docYear = e.target.value; state.docLimit = 60; renderDocsListOnly(); };
       return;
     }
 
@@ -733,25 +912,55 @@
     listEl.appendChild(frag);
   }
 
+  function sourceLabel(url) {
+    if (!url) return 'Trang gốc';
+    if (url.includes('chinhphu.vn')) return 'Cổng Chính phủ';
+    if (url.includes('qldd.mae.gov.vn')) return 'Cục QLĐĐ';
+    return 'Trang gốc';
+  }
+
+  function buildExtSearchBar(q) {
+    const esc = ctx.esc;
+    const bar = document.createElement('div');
+    bar.className = 'doc-ext-bar';
+    const cpUrl = 'https://www.google.com/search?q=' + encodeURIComponent('site:vanban.chinhphu.vn ' + q);
+    const tvplUrl = 'https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=' + encodeURIComponent(q);
+    bar.innerHTML =
+      '<span>🔎 Tra thêm trực tuyến cho <b>"' + esc(q) + '"</b>:</span>' +
+      '<a class="doc-file-btn" href="' + esc(cpUrl) + '" target="_blank" rel="noopener">🏛️ Cổng Chính phủ</a>' +
+      '<a class="doc-file-btn" href="' + esc(tvplUrl) + '" target="_blank" rel="noopener">📚 Thư viện Pháp luật</a>';
+    return bar;
+  }
+
   function renderDocsListOnly() {
     const listEl = document.getElementById('docList');
     if (!listEl) return;
     const esc = ctx.esc;
     const list = filteredDocs();
+    updateSyncBar(list.length);
     listEl.innerHTML = '';
     if (state.loading && !docsData.items.length) {
       listEl.innerHTML = '<div class="qa-empty">Đang tải danh sách văn bản pháp luật…</div>';
       return;
     }
+    const qTrim = state.docQ.trim();
     if (!list.length) {
-      listEl.innerHTML = '<div class="qa-empty">Không có văn bản nào phù hợp bộ lọc.</div>';
+      listEl.innerHTML = '<div class="qa-empty">Không có văn bản nào trong danh mục phù hợp bộ lọc.</div>';
+      if (qTrim) listEl.appendChild(buildExtSearchBar(qTrim));
       return;
     }
     const frag = document.createDocumentFragment();
-    for (const it of list) {
+    const visible = list.slice(0, state.docLimit);
+    for (const it of visible) {
       const t = docTypeInfo(it.type);
       const card = document.createElement('div');
       card.className = 'qa-card';
+      const metaParts = [];
+      if (it.agency) metaParts.push('🏛️ ' + esc(it.agency));
+      if (it.signer) metaParts.push('✍️ ' + esc(it.signer));
+      if (it.field && it.field !== 'Đất đai' && (!it.agency || !it.agency.includes(it.field))) {
+        metaParts.push('🏷️ ' + esc(it.field));
+      }
       card.innerHTML =
         '<div class="qa-chead">' +
           '<span class="doc-code">' + esc(it.code || it.typeRaw) + '</span>' +
@@ -760,16 +969,30 @@
           '<span class="qa-date">' + esc(it.date || '') + '</span>' +
         '</div>' +
         '<div class="qa-ctitle">' + esc(it.title) + '</div>' +
-        '<div class="qa-cfoot">' +
-          '<span>🏛️ ' + esc(it.agency || 'Cơ quan ban hành') + (it.signer ? (' · ✍️ ' + esc(it.signer)) : '') + '</span>' +
-        '</div>' +
+        (metaParts.length ? '<div class="qa-cfoot"><span>' + metaParts.join(' · ') + '</span></div>' : '') +
         '<div class="doc-files">' +
           (it.files || []).map(f =>
             '<a class="doc-file-btn" href="' + esc(f.url) + '" target="_blank" rel="noopener">📄 ' + esc(f.name) + '</a>'
           ).join('') +
-          '<a class="doc-file-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 Trang gốc</a>' +
+          '<a class="doc-file-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 ' + esc(sourceLabel(it.url)) + '</a>' +
+          (it.altUrl ? '<a class="doc-file-btn" href="' + esc(it.altUrl) + '" target="_blank" rel="noopener">🔗 ' + esc(sourceLabel(it.altUrl)) + '</a>' : '') +
         '</div>';
       frag.appendChild(card);
+    }
+    if (list.length > state.docLimit) {
+      const rem = list.length - state.docLimit;
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'doc-more-btn';
+      moreBtn.textContent = '⬇ Xem thêm (' + rem + ' văn bản còn lại)';
+      moreBtn.onclick = () => {
+        state.docLimit += 60;
+        renderDocsListOnly();
+      };
+      frag.appendChild(moreBtn);
+    }
+    if (qTrim) {
+      frag.appendChild(buildExtSearchBar(qTrim));
     }
     listEl.appendChild(frag);
   }
