@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24 13:56",
+  "updatedAt": "2026-12-25 14:14",
   "source": "Cổng TTĐT Chính phủ (chinhsachonline.chinhphu.vn) – Bộ Nông nghiệp và Môi trường",
   "sourceUrl": "https://chinhsachonline.chinhphu.vn/hoi-dap-ve-quyen-su-dung-dat/t3/12.htm",
   "categories": [
@@ -28,8 +28,43 @@
       "name": "Cấp Giấy chứng nhận (Sổ đỏ)"
     }
   ],
-  "total": 92,
+  "total": 94,
   "items": [
+    {
+      "id": "95269",
+      "title": "Đất lấn, chiếm trước ngày 1/7/2014 có được xem xét cấp sổ đỏ?",
+      "author": "Nguyễn Tiến Ngọc Tú",
+      "date": "25/12/2026",
+      "time": "10:04 25/12/2026",
+      "ts": 1798193040,
+      "url": "https://chinhsachonline.chinhphu.vn/dat-lan-chiem-truoc-ngay-1-7-2014-co-duoc-xem-xet-cap-so-do-95269.htm",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "cat": "cap-gcn",
+      "laws": [
+        "Luật Đất đai năm 2024",
+        "Nghị quyết 254/2025/QH15",
+        "Nghị định 101/2024/NĐ-CP"
+      ],
+      "question": "Ông Nguyễn Văn A thuê thầu đất mặt nước của UBND xã, hợp đồng đã kết thúc từ năm 2013. Trong quá trình sử dụng đất ông A đã san lấp đất làm nhà ở một phần mặt nước được UBND xã cho thuê, khi kết thúc hợp đồng ông A đã bàn giao lại toàn bộ diện tích mặt nước (tại thời điểm kết thúc hợp đồng). UBND xã đã tiếp nhận toàn bộ diện tích đất mặt nước trừ diện tích đất ông A đã san lấp. Nhận bàn giao xong, UBND xã đã cho cá nhân khác thuê thầu diện tích đất mặt nước. Ông A đã xây nhà ở sử dụng ổn định không tranh chấp, đã được ghi nhận trên bản đồ hiện trạng và bản đồ quy hoạch sử dụng đất là với mục đích là đất ở. Tôi xin hỏi, vậy diện tích ông A đang sử dụng với nguồn gốc như vậy có được xem xét công nhận và cấp Giấy chứng nhận quyền sử dụng đất là đất chiếm theo quy định tại Điều 139 Luật Đất đai năm 2024 không?",
+      "answer": "Bộ Nông nghiệp và Môi trường trả lời vấn đề này như sau:\n\nViệc giải quyết cấp Giấy chứng nhận đối với trường hợp hộ gia đình, cá nhân sử dụng đất có vi phạm pháp luật đất đai trước ngày 1/7/2014 được quy định tại Điều 139 Luật Đất đai năm 2024.\n\nTại điểm e khoản 2 Điều 11 Nghị quyết số 254/2025/QH15 của Quốc hội quy định trường hợp đất được giao để quản lý theo quy định tại Điều 7 Luật Đất đai mà thuộc trường hợp quy định tại Điều 139 Luật Đất đai thì được xem xét cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất theo quy định tại Điều 139 Luật Đất đai.\n\nTại Điều 25 Nghị định số 101/2024/NĐ-CP ngày 29/7/2024 của Chính phủ đã quy định cụ thể việc cấp Giấy chứng nhận đối với trường hợp hộ gia đình, cá nhân sử dụng đất có vi phạm pháp luật đất đai trước ngày 1/7/2014 do lấn đất, chiếm đất hoặc sử dụng đất không đúng mục đích đã được Nhà nước giao đất, cho thuê đất, công nhận quyền sử dụng đất.\n\nTheo đó, trường hợp người đang sử dụng đất sử dụng đất ổn định, đáp ứng điều kiện về quy hoạch theo quy định thì được xem xét cấp Giấy chứng nhận và phải thực hiện nghĩa vụ tài chính theo quy định của pháp luật.\n\nBộ Nông nghiệp và Môi trường thông tin đến ông để biết, nghiên cứu, thực hiện theo quy định của pháp luật đất đai và các quy định cụ thể của địa phương đã ban hành theo thẩm quyền."
+    },
+    {
+      "id": "95240",
+      "title": "Quy định hỗ trợ tiền khi thu hồi đất, bố trí tái định cư",
+      "author": "Nguyễn Hữu Lộc",
+      "date": "24/12/2026",
+      "time": "10:04 24/12/2026",
+      "ts": 1798106640,
+      "url": "https://chinhsachonline.chinhphu.vn/quy-dinh-ho-tro-tien-khi-thu-hoi-dat-bo-tri-tai-dinh-cu-95240.htm",
+      "agency": "Cục Quản lý đất đai, Bộ Nông nghiệp và Môi trường",
+      "cat": "boi-thuong",
+      "laws": [
+        "Luật Đất đai năm 2024",
+        "Nghị định 88/2024/NĐ-CP"
+      ],
+      "question": "Gia đình tôi sống tại căn hộ cư xá đang trong diện giải tỏa. Nếu cư xá giải tỏa, gia đình tôi chọn phương án tái định cư tại chỗ. Xin hỏi, nếu giá trị đền bù thấp hơn suất căn hộ tái định cư tối thiểu, phần tiền chênh lệch đó nhà nước sẽ hỗ trợ và gia đình chỉ việc nhận đúng căn hộ theo suất tối thiểu mà không phải trả phần chênh lệch có đúng không?",
+      "answer": "Cục Quản lý đất đai, Bộ Nông nghiệp và Môi trường trả lời vấn đề này như sau:\n\nTại khoản 8 Điều 111 Luật Đất đai năm 2024 quy định:\n\n\"Điều 111. Bố trí tái định cư\n\n8. Trường hợp người có đất ở thu hồi mà phải di chuyển chỗ ở và được bồi thường bằng giao đất ở hoặc nhà ở tái định cư nhưng tiền bồi thường về đất ở không đủ so với giá trị của một suất tái định cư tối thiểu thì được Nhà nước hỗ trợ tiền đủ để được giao một suất tái định cư tối thiểu\".\n\nTại khoản 1 Điều 24 Nghị định số 88/2024/NĐ-CP quy định:\n\n\"Điều 24. Bố trí tái định cư\n\n1. Suất tái định cư tối thiểu quy định tại khoản 8 Điều 111 của Luật Đất đai thực hiện như sau:\n\na) Suất tái định cư tối thiểu được quy định bằng đất ở, nhà ở hoặc bằng nhà ở hoặc bằng tiền để phù hợp với việc lựa chọn của người được bố trí tái định cư;\n\nb) Trường hợp suất tái định cư tối thiểu được quy định bằng đất ở, nhà ở thì diện tích đất ở tái định cư không nhỏ hơn diện tích tối thiểu theo quy định của Ủy ban nhân dân cấp tỉnh về diện tích tối thiểu tại khoản 2 Điều 220 của Luật Đất đai và diện tích nhà ở tái định cư không nhỏ hơn diện tích căn hộ tối thiểu theo quy định của pháp luật về nhà ở.\n\nTrường hợp suất tái định cư tối thiểu được quy định bằng nhà ở thì diện tích nhà ở tái định cư không nhỏ hơn diện tích căn hộ tối thiểu theo quy định của pháp luật về nhà ở.\n\nTrường hợp suất tái định cư tối thiểu được tính bằng tiền thì khoản tiền cho suất tái định cư tối thiểu tương đương với giá trị một suất tái định cư tối thiểu bằng đất ở, nhà ở tại nơi bố trí tái định cư;\n\nc) Căn cứ quy định tại điểm a và điểm b khoản này và tình hình cụ thể của địa phương, Ủy ban nhân dân cấp tỉnh quy định suất tái định cư tối thiểu bằng đất ở, nhà ở, bằng nhà ở và bằng tiền\".\n\nDo nội dung ông nêu là trường hợp cụ thể, không có hồ sơ, tài liệu kèm theo nên đề nghị ông nghiên cứu các quy định của pháp luật nêu trên và liên hệ với cơ quan quản lý đất đai tại địa phương để được hướng dẫn theo thẩm quyền."
+    },
     {
       "id": "95082",
       "title": "Đất ao tách từ thửa vườn, ao có được chuyển sang đất ở?",
