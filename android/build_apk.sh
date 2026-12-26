@@ -8,7 +8,7 @@ DIST_DIR="$ANDROID_DIR/dist"
 SDK="/opt/android-sdk"
 BT="$SDK/build-tools/35.0.0"
 PLATFORM="$SDK/platforms/android-34/android.jar"
-VERSION="2026.12.20"
+VERSION="2026.12.26"
 APK_NAME="Tung_LandTech-${VERSION}.apk"
 KEYSTORE="$HOME/.android/landtech-release.jks"
 
