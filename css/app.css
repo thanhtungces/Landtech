@@ -155,30 +155,31 @@ button.mini { padding: 2px 7px; font-size: 12px; border-radius: 6px; margin-righ
 .vf input.cell { width: 100%; font-size: 15px; padding: 8px; }
 .vf .ro { padding: 6px 2px; }
 
-/* ---------- Xem lùi thời gian ảnh vệ tinh ---------- */
-#timeBar { position: absolute; z-index: 1050; left: 8px; right: 70px; bottom: calc(26px + env(safe-area-inset-bottom)); background: rgba(28,34,43,.95); border: 1px solid var(--border); border-radius: 12px; padding: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
-#timeBar .tb-head { display: flex; align-items: center; gap: 6px; }
-#timeBar .tb-head button { width: 38px; height: 38px; padding: 0; flex: none; }
+/* ---------- Xem lùi thời gian ảnh vệ tinh (gọn 2 dòng) ---------- */
+#timeBar { position: absolute; z-index: 1050; left: 8px; right: 70px; max-width: 520px; bottom: calc(22px + env(safe-area-inset-bottom)); background: rgba(24,30,38,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--border); border-radius: 12px; padding: 6px 8px; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+#timeBar .tb-top { display: flex; align-items: center; gap: 4px; }
+#timeBar .tb-ic { width: 30px; height: 30px; padding: 0; flex: none; font-size: 13px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
 #timeBar button:disabled { opacity: .35; }
-#timeBar .tb-info { flex: 1; min-width: 0; text-align: center; }
-#tbDate { font-weight: 700; color: #ffd54a; font-variant-numeric: tabular-nums; }
-#timeBar .tb-meta { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#timeBar .tb-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 6px; scrollbar-width: none; }
+#timeBar .tb-info { flex: 1; min-width: 0; text-align: center; padding: 0 2px; line-height: 1.2; }
+#timeBar .tb-line1 { display: flex; align-items: baseline; justify-content: center; gap: 5px; white-space: nowrap; }
+#tbDate { font-weight: 700; font-size: 13.5px; color: #ffd54a; font-variant-numeric: tabular-nums; }
+#timeBar .tb-cnt { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#timeBar .tb-meta { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#timeBar .tb-op { width: 52px; flex: none; accent-color: var(--accent); margin: 0 2px; cursor: pointer; }
+@media (max-width: 420px) { #timeBar .tb-op { width: 40px; } }
+#timeBar .tb-chips { display: flex; align-items: center; gap: 4px; overflow-x: auto; padding: 5px 0 1px; scrollbar-width: none; }
 #timeBar .tb-chips::-webkit-scrollbar { display: none; }
-#timeBar .tb-chips button { flex: none; padding: 4px 9px; font-size: 13px; border-radius: 14px; font-variant-numeric: tabular-nums; }
+#timeBar .tb-chips button { flex: none; padding: 2px 8px; font-size: 11.5px; border-radius: 10px; font-variant-numeric: tabular-nums; }
 #timeBar .tb-chips button.on, #timeBar button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-#timeBar .tb-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-#timeBar .tb-row button { padding: 5px 9px; font-size: 13px; }
-#timeBar .tb-op { flex: 1; min-width: 110px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
-#timeBar .tb-op input { flex: 1; min-width: 50px; }
+#timeBar .tb-more { flex: none; font-size: 12px; color: var(--muted); padding: 0 4px; }
 body.hud-open #gpsBox { bottom: calc(144px + env(safe-area-inset-bottom)); }
-body.time-on #coordBox, body.time-on #measureBox, body.time-on #stakeBox { bottom: calc(158px + env(safe-area-inset-bottom)); }
-body.time-on #gpsBox { bottom: calc(218px + env(safe-area-inset-bottom)); }
-body.time-on.hud-open #gpsBox { bottom: calc(276px + env(safe-area-inset-bottom)); }
-body.time-on #fab { bottom: calc(170px + env(safe-area-inset-bottom)); }
+body.time-on #coordBox, body.time-on #measureBox, body.time-on #stakeBox { bottom: calc(102px + env(safe-area-inset-bottom)); }
+body.time-on #gpsBox { bottom: calc(162px + env(safe-area-inset-bottom)); }
+body.time-on.hud-open #gpsBox { bottom: calc(220px + env(safe-area-inset-bottom)); }
+body.time-on #fab { bottom: calc(112px + env(safe-area-inset-bottom)); }
 #swipe { position: absolute; z-index: 980; top: 0; bottom: 0; width: 0; pointer-events: none; }
-#swipe .sw-line { position: absolute; top: 0; bottom: 0; left: -1px; width: 3px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.8); }
-#swipe .sw-knob { position: absolute; top: 32%; left: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; pointer-events: auto; touch-action: none; box-shadow: 0 2px 8px rgba(0,0,0,.6); cursor: ew-resize; }
+#swipe .sw-line { position: absolute; top: 0; bottom: 0; left: -1px; width: 2.5px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.8); }
+#swipe .sw-knob { position: absolute; top: 32%; left: -18px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; pointer-events: auto; touch-action: none; box-shadow: 0 2px 8px rgba(0,0,0,.6); cursor: ew-resize; }
 #swipe .sw-lab { position: absolute; top: calc(118px + env(safe-area-inset-top)); background: rgba(0,0,0,.65); color: #fff; font-size: 12px; padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
 #swipe .sw-l { right: 8px; }
 #swipe .sw-r { left: 8px; }

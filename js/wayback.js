@@ -1,8 +1,8 @@
 /*
  * Xem lùi thời gian ảnh vệ tinh – dùng kho ảnh lưu trữ Esri World Imagery Wayback (2014 → nay).
- * - Chỉ liệt kê các mốc mà ảnh TẠI VỊ TRÍ ĐANG XEM thực sự thay đổi (dịch vụ tilemap của Wayback).
- * - Hiện ngày chụp, nguồn ảnh, độ phân giải (dịch vụ metadata).
- * - Chế độ so sánh: kéo vạch để xem ảnh cũ (trái) và ảnh nền hiện tại (phải).
+ * - Hiển thị ngay các mốc đầu tiên trong khi tiếp tục quét ngầm các mốc cũ hơn (nhanh hơn nhiều lần).
+ * - Lưu đệm danh sách mốc theo vùng & tải trước ô ảnh mốc kế cận để chuyển ◀ / ▶ tức thì.
+ * - Giao diện 2 dòng siêu gọn, hỗ trợ phím mũi tên ← / → trên máy tính và kéo vạch so sánh.
  */
 (function (global) {
   'use strict';
@@ -12,19 +12,23 @@
 
   let ctx, map, releases = null, byNum = {}, versions = [], idx = -1, layer = null, active = false;
   let compare = false, divX = 0.5, lastKey = '', searching = 0;
+  let searchAc = null, metaAc = null, loadingMore = false;
   const metaCache = {};
+  const tileCache = {};
+  const preloaded = new Set();
   const $ = (id) => document.getElementById(id);
   const dmy = (iso) => iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4);
+  const my = (iso) => iso.slice(5, 7) + '/' + iso.slice(0, 4);
 
   async function loadConfig() {
     if (releases) return releases;
     let cfg = null;
     try {
       const c = JSON.parse(localStorage.getItem('waybackCfg') || 'null');
-      if (c && Date.now() - c.t < 24 * 3600e3) cfg = c.d;
+      if (c && Date.now() - c.t < 7 * 24 * 3600e3) cfg = c.d;
     } catch (e) { }
     if (!cfg) {
-      const r = await fetch(CONFIG_URL, { cache: 'no-cache' });
+      const r = await fetch(CONFIG_URL, { cache: 'default' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       cfg = await r.json();
       try { localStorage.setItem('waybackCfg', JSON.stringify({ t: Date.now(), d: cfg })); } catch (e) { }
@@ -37,27 +41,33 @@
     return releases;
   }
 
-  function centerTile() {
-    const z = Math.max(10, Math.min(17, Math.round(map.getZoom())));
+  function centerTile(maxZ) {
+    const z = Math.max(10, Math.min(maxZ || 15, Math.round(map.getZoom())));
     const c = map.getCenter(), n = Math.pow(2, z);
     const x = Math.floor((c.lng + 180) / 360 * n);
     const y = Math.floor((1 - Math.asinh(Math.tan(c.lat * Math.PI / 180)) / Math.PI) / 2 * n);
     return { z, x, y };
   }
 
-  /** Các mốc có ảnh thay đổi tại ô ảnh ở tâm màn hình (mới → cũ). */
-  async function findVersions() {
+  /** Quét dần các mốc có ảnh thay đổi tại ô ảnh tâm màn hình (mới → cũ), gọi onStep ngay khi có mốc mới. */
+  async function findVersions(t, signal, onStep) {
     const rel = await loadConfig();
-    const t = centerTile();
     const out = [];
+    const seen = new Set();
     let i = 0;
     while (i < rel.length) {
-      const r = await fetch(TILEMAP_URL + rel[i].num + '/' + t.z + '/' + t.y + '/' + t.x);
+      if (signal.aborted) return out;
+      const r = await fetch(TILEMAP_URL + rel[i].num + '/' + t.z + '/' + t.y + '/' + t.x, { signal });
+      if (!r.ok) break;
       const j = await r.json();
       if (!j.data || !j.data[0]) break;
       const sel = j.select && j.select[0] != null ? byNum[j.select[0]] : rel[i];
       if (!sel) break;
-      if (!out.includes(sel)) out.push(sel);
+      if (!seen.has(sel.num)) {
+        seen.add(sel.num);
+        out.push(sel);
+        if (onStep) onStep(out.slice());
+      }
       const next = rel.indexOf(sel) + 1;
       i = next > i ? next : i + 1;
     }
@@ -66,33 +76,58 @@
 
   async function metadata(r) {
     const c = map.getCenter(), z = Math.max(10, Math.min(23, Math.round(map.getZoom())));
-    const key = r.num + '|' + z + '|' + c.lat.toFixed(4) + ',' + c.lng.toFixed(4);
+    const key = r.num + '|' + z + '|' + c.lat.toFixed(3) + ',' + c.lng.toFixed(3);
     if (metaCache[key]) return metaCache[key];
+    if (metaAc) { try { metaAc.abort(); } catch (e) { } }
+    metaAc = new AbortController();
+    const ac = metaAc;
     const url = r.meta + '/' + (23 - z) + '/query?geometry=' + c.lng + ',' + c.lat +
-      '&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SRC_DATE2,NICE_DESC,SRC_RES,SRC_ACC&returnGeometry=false&f=json';
+      '&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=SRC_DATE2,NICE_DESC,SRC_RES&returnGeometry=false&f=json';
     try {
-      const ac = new AbortController();
-      const to = setTimeout(() => ac.abort(), 30000); // máy chủ metadata các năm cũ có thể trả lời chậm
+      const to = setTimeout(() => ac.abort(), 8000);
       const j = await (await fetch(url, { signal: ac.signal })).json();
       clearTimeout(to);
       const a = j.features && j.features[0] && j.features[0].attributes;
       if (!a) return null;
       const d = a.SRC_DATE2 ? new Date(a.SRC_DATE2).toISOString().slice(0, 10) : null;
-      return (metaCache[key] = { date: d, src: a.NICE_DESC, res: a.SRC_RES, acc: a.SRC_ACC });
+      return (metaCache[key] = { date: d, src: a.NICE_DESC, res: a.SRC_RES });
     } catch (e) { return null; }
   }
 
-  // ---------- Giao diện ----------
+  /** Tải trước 1 ô trung tâm của mốc lân cận vào cache trình duyệt để bấm ◀ / ▶ tức thì. */
+  function preloadNear(i) {
+    const t = centerTile(19);
+    [i + 1, i - 1].forEach(k => {
+      const v = versions[k];
+      if (!v) return;
+      const key = v.num + '/' + t.z + '/' + t.y + '/' + t.x;
+      if (preloaded.has(key)) return;
+      preloaded.add(key);
+      if (preloaded.size > 120) preloaded.clear();
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = TILE_URL.replace('{rel}', v.num).replace('{z}', t.z).replace('{y}', t.y).replace('{x}', t.x);
+    });
+  }
+
+  // ---------- Giao diện gọn 2 dòng ----------
   function buildUI() {
     const bar = document.createElement('div');
     bar.id = 'timeBar'; bar.className = 'hidden';
     bar.innerHTML =
-      '<div class="tb-head"><button id="tbPrev" aria-label="Cũ hơn">◀</button>' +
-      '<div class="tb-info"><div id="tbDate">—</div><div id="tbMeta" class="tb-meta"></div></div>' +
-      '<button id="tbNext" aria-label="Mới hơn">▶</button></div>' +
-      '<div id="tbChips" class="tb-chips"></div>' +
-      '<div class="tb-row"><button id="tbCompare">⇆ So sánh</button><button id="tbReload">↻ Tìm tại đây</button>' +
-      '<label class="tb-op">Độ mờ <input type="range" id="tbOpacity" min="20" max="100" value="100"></label><button id="tbClose">✕</button></div>';
+      '<div class="tb-top">' +
+        '<button id="tbPrev" class="tb-ic" title="Ảnh cũ hơn" aria-label="Cũ hơn">◀</button>' +
+        '<div class="tb-info">' +
+          '<div class="tb-line1"><span id="tbDate">—</span><span id="tbCount" class="tb-cnt"></span></div>' +
+          '<div id="tbMeta" class="tb-meta"></div>' +
+        '</div>' +
+        '<button id="tbNext" class="tb-ic" title="Ảnh mới hơn" aria-label="Mới hơn">▶</button>' +
+        '<button id="tbCompare" class="tb-ic" title="So sánh kéo vạch">⇆</button>' +
+        '<input type="range" id="tbOpacity" class="tb-op" min="20" max="100" value="100" title="Độ mờ ảnh lịch sử">' +
+        '<button id="tbReload" class="tb-ic" title="Tìm lại mốc ảnh tại đây">↻</button>' +
+        '<button id="tbClose" class="tb-ic" title="Đóng">✕</button>' +
+      '</div>' +
+      '<div id="tbChips" class="tb-chips"></div>';
     document.body.appendChild(bar);
     const sw = document.createElement('div');
     sw.id = 'swipe'; sw.className = 'hidden';
@@ -120,10 +155,18 @@
 
   function renderChips() {
     const box = $('tbChips');
-    box.innerHTML = versions.map((v, i) => '<button data-i="' + i + '" class="' + (i === idx ? 'on' : '') + '">' + dmy(v.date).slice(3) + '</button>').join('');
+    let html = versions.map((v, i) => '<button data-i="' + i + '" class="' + (i === idx ? 'on' : '') + '">' + my(v.date) + '</button>').join('');
+    if (loadingMore) html += '<span class="tb-more">…</span>';
+    box.innerHTML = html;
     box.querySelectorAll('button').forEach(b => b.onclick = () => select(+b.dataset.i));
     const on = box.querySelector('.on');
     if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+
+  function updateNav() {
+    $('tbPrev').disabled = idx < 0 || idx >= versions.length - 1;
+    $('tbNext').disabled = idx <= 0;
+    $('tbCount').textContent = versions.length ? ((versions.length - idx) + '/' + versions.length + (loadingMore ? '+' : '')) : '';
   }
 
   async function select(i) {
@@ -133,51 +176,101 @@
     const url = TILE_URL.replace('{rel}', v.num);
     if (!layer) {
       if (!map.getPane('waybackPane')) { const p = map.createPane('waybackPane'); p.style.zIndex = 250; }
-      layer = L.tileLayer(url, { pane: 'waybackPane', maxNativeZoom: 19, maxZoom: 22, opacity: $('tbOpacity').value / 100, attribution: 'Ảnh lịch sử © Esri World Imagery Wayback' });
+      layer = L.tileLayer(url, {
+        pane: 'waybackPane', maxNativeZoom: 19, maxZoom: 22,
+        keepBuffer: 2, updateWhenIdle: false, updateWhenZooming: false,
+        opacity: $('tbOpacity').value / 100,
+        attribution: 'Ảnh lịch sử © Esri World Imagery Wayback'
+      });
       layer.on('load tileload', clip);
       layer.addTo(map);
     } else layer.setUrl(url);
-    $('tbDate').textContent = 'Phiên bản ' + dmy(v.date) + '  (' + (versions.length - i) + '/' + versions.length + ')';
-    $('tbMeta').textContent = 'Đang lấy ngày chụp…';
-    $('tbPrev').disabled = i >= versions.length - 1;
-    $('tbNext').disabled = i <= 0;
+    $('tbDate').textContent = dmy(v.date);
+    $('tbMeta').textContent = 'Đang lấy thông tin ảnh…';
+    updateNav();
     document.querySelector('#swipe .sw-l').textContent = dmy(v.date);
     renderChips();
     clip();
+    preloadNear(i);
     const m = await metadata(v);
-    if (versions[idx] !== v) return;
+    if (versions[idx] !== v || !active) return;
     if (m) {
       const parts = [];
-      if (m.date) parts.push('Ngày chụp ' + dmy(m.date));
       if (m.src) parts.push(m.src);
-      if (m.res) parts.push('độ phân giải ' + (+m.res).toFixed(2) + ' m');
-      $('tbMeta').textContent = parts.join(' · ');
-      if (m.date) { $('tbDate').textContent = 'Ảnh chụp ' + dmy(m.date) + '  (' + (versions.length - idx) + '/' + versions.length + ')'; document.querySelector('#swipe .sw-l').textContent = dmy(m.date); }
-    } else $('tbMeta').textContent = 'Không rõ ngày chụp (hiển thị ngày phát hành)';
+      if (m.res) parts.push((+m.res).toFixed(2) + 'm');
+      $('tbMeta').textContent = parts.join(' · ') || 'Esri Wayback';
+      if (m.date) {
+        $('tbDate').textContent = dmy(m.date);
+        document.querySelector('#swipe .sw-l').textContent = dmy(m.date);
+      }
+    } else $('tbMeta').textContent = 'Ngày phát hành · Esri Wayback';
   }
 
-  async function refresh(force) {
-    const t = centerTile();
-    const key = t.z + '/' + t.x + '/' + t.y;
-    if (!force && key === lastKey) return;
-    lastKey = key;
-    const my = ++searching;
-    $('tbMeta').textContent = 'Đang tìm các mốc ảnh tại vị trí này…';
-    try {
-      const keepDate = versions[idx] ? versions[idx].date : null;
-      const vs = await findVersions();
-      if (my !== searching || !active) return;
-      if (!vs.length) { versions = []; $('tbChips').innerHTML = ''; $('tbDate').textContent = 'Không có ảnh lưu trữ tại đây'; $('tbMeta').textContent = ''; return; }
-      versions = vs;
-      // giữ mốc gần nhất với mốc đang xem; lần đầu chọn mốc cũ thứ 2 (để thấy khác biệt)
+  function applyVersions(vs, keepDate, pickedYet) {
+    versions = vs;
+    if (!pickedYet) {
       let pick = vs.length > 1 ? 1 : 0;
       if (keepDate) {
         let best = Infinity;
         vs.forEach((v, i) => { const d = Math.abs(Date.parse(v.date) - Date.parse(keepDate)); if (d < best) { best = d; pick = i; } });
       }
       select(pick);
+    } else {
+      updateNav();
+      renderChips();
+      preloadNear(idx);
+    }
+  }
+
+  async function refresh(force) {
+    const t = centerTile(15);
+    const key = t.z + '/' + t.x + '/' + t.y;
+    if (!force && key === lastKey) return;
+    lastKey = key;
+    const myId = ++searching;
+    if (searchAc) { try { searchAc.abort(); } catch (e) { } }
+    searchAc = new AbortController();
+    const keepDate = versions[idx] ? versions[idx].date : null;
+
+    if (!force && tileCache[key]) {
+      loadingMore = false;
+      applyVersions(tileCache[key], keepDate, false);
+      return;
+    }
+
+    loadingMore = true;
+    $('tbMeta').textContent = 'Đang tìm mốc ảnh…';
+    let picked = false;
+    try {
+      const vs = await findVersions(t, searchAc.signal, (partial) => {
+        if (myId !== searching || !active) return;
+        // Hiện ngay khi có mốc thứ 2 (hoặc mốc đầu tiên) để không phải chờ quét xong toàn bộ
+        if (!picked && partial.length >= 2) {
+          picked = true;
+          applyVersions(partial, keepDate, false);
+        } else if (picked) {
+          applyVersions(partial, keepDate, true);
+        }
+      });
+      if (myId !== searching || !active) return;
+      loadingMore = false;
+      if (!vs.length) {
+        versions = []; idx = -1;
+        $('tbChips').innerHTML = '';
+        $('tbDate').textContent = 'Không có ảnh lưu trữ';
+        $('tbCount').textContent = '';
+        $('tbMeta').textContent = '';
+        return;
+      }
+      tileCache[key] = vs;
+      applyVersions(vs, keepDate, picked);
     } catch (e) {
-      if (my === searching) { $('tbMeta').textContent = 'Lỗi kết nối kho ảnh lịch sử: ' + e.message; ctx.toast('Không tải được ảnh lịch sử. Kiểm tra kết nối Internet.', true); }
+      if (e && e.name === 'AbortError') return;
+      loadingMore = false;
+      if (myId === searching) {
+        $('tbMeta').textContent = 'Lỗi kết nối kho ảnh lịch sử';
+        ctx.toast('Không tải được ảnh lịch sử. Kiểm tra kết nối Internet.', true);
+      }
     }
   }
 
@@ -209,11 +302,14 @@
     $('timeBar').classList.toggle('hidden', !active);
     document.body.classList.toggle('time-on', active);
     if (active) {
-      if (map.getZoom() < 12) ctx.toast('Phóng to tới khu vực cần xem (mức xã/phường) để tìm đủ các mốc ảnh.', false, 5000);
+      if (map.getZoom() < 12) ctx.toast('Phóng to tới khu vực cần xem (mức xã/phường) để tìm đủ các mốc ảnh.', false, 4000);
       lastKey = '';
-      refresh(true);
+      refresh(false);
     } else {
       searching++;
+      loadingMore = false;
+      if (searchAc) { try { searchAc.abort(); } catch (e) { } searchAc = null; }
+      if (metaAc) { try { metaAc.abort(); } catch (e) { } metaAc = null; }
       setCompare(false);
       if (layer) { map.removeLayer(layer); layer = null; }
       versions = []; idx = -1;
@@ -225,7 +321,14 @@
     buildUI();
     $('btnTime').onclick = () => toggle();
     map.on('move zoom', clip);
-    map.on('moveend', () => { if (active) { clearTimeout(init._t); init._t = setTimeout(() => refresh(false), 700); } });
+    map.on('moveend', () => { if (active) { clearTimeout(init._t); init._t = setTimeout(() => refresh(false), 900); } });
+    document.addEventListener('keydown', (e) => {
+      if (!active || !versions.length) return;
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); select(idx + 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); select(idx - 1); }
+    });
   }
 
   global.Wayback = { init, toggle };
