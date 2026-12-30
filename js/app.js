@@ -5,10 +5,10 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2026.12.30' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2026.12.30.1' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
-  const DEF = { mode: 'auto', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
+  const DEF = { mode: 'vn3', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
   let S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem('settings') || '{}')); } catch (e) { }
   const save = () => { try { localStorage.setItem('settings', JSON.stringify(S)); } catch (e) { } };
@@ -16,6 +16,7 @@
   if (S.base === 'esri') S.base = 'gsat';
   if (!S.baseDef2026) { S.base = 'gsat'; S.baseDef2026 = 1; save(); } // bản 2026.11.29: mặc định vệ tinh Google mới & nét nhất
   if (!S.luDef0) { S.luAlpha = 0; S.luDef0 = 1; save(); } // bản 2.17: mặc định không tô màu nền (0%)
+  if (!S.crsDefVn3) { S.mode = 'vn3'; S.crsDefVn3 = 1; save(); } // bản 2026.12.30: mặc định VN-2000 múi 3° (k=0,9999)
   window.__dgnUor = S.dgnUor || 0;
 
   // ---------- Bản đồ ----------
@@ -1103,7 +1104,7 @@
     const html =
       '<label class="f">Hệ tọa độ cho bản vẽ CAD / SHP không có .prj</label>' +
       '<select id="selMode">' +
-      [['auto', 'Tự nhận dạng (VN-2000 múi 3° hoặc WGS84)'], ['vn3', 'VN-2000 múi 3° (k=0,9999) – bản đồ địa chính'], ['vn6', 'VN-2000 múi 6° (k=0,9996)'], ['utm48', 'WGS84 UTM 48N'], ['utm49', 'WGS84 UTM 49N'], ['wgs84', 'WGS84 kinh/vĩ độ']]
+      [['vn3', 'VN-2000 múi 3° (k=0,9999) – bản đồ địa chính'], ['auto', 'Tự nhận dạng (VN-2000 múi 3° hoặc WGS84)'], ['vn6', 'VN-2000 múi 6° (k=0,9996)'], ['utm48', 'WGS84 UTM 48N'], ['utm49', 'WGS84 UTM 49N'], ['wgs84', 'WGS84 kinh/vĩ độ']]
         .map(o => '<option value="' + o[0] + '"' + (S.mode === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
       '<label class="f">Tỉnh / thành phố (kinh tuyến trục)</label><select id="selProv"><option value="">— Chọn tỉnh —</option>' + opts + '</select>' +
       '<label class="f">Kinh tuyến trục (độ thập phân, ví dụ 107.75 = 107°45\')</label><input type="number" step="0.25" id="inLon0" value="' + S.lon0 + '">' +
