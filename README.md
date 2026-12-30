@@ -2,7 +2,7 @@
 
 Ứng dụng xem, tra cứu và biên tập bản đồ địa chính (`SHP`, `GeoJSON`, `GDB`, `KML/KMZ`, `DGN V7/V8`, `DWG`, `DXF`) kết hợp tra cứu **Hỏi đáp & Văn bản Pháp luật Đất đai** (Trung ương và 34 tỉnh/TP), chạy trực tiếp trên trình duyệt, iPhone/iPad (PWA offline) và Android (APK).
 
-**Phiên bản hiện tại:** `2026.12.27`
+**Phiên bản hiện tại:** `2026.12.30`
 
 ## Dùng ngay trên trình duyệt (GitHub Pages)
 
@@ -21,7 +21,7 @@ Không cần cài đặt hay đăng nhập. Dữ liệu bản vẽ CAD/SHP đư�
 ## Cài đặt trên Android (APK)
 
 - **Trang phát hành mới nhất (khuyến nghị):** [GitHub Releases – Latest](https://github.com/thanhtungces/Landtech/releases/latest)
-- **Tải trực tiếp file APK:** [Tung_LandTech-2026.12.27.apk](https://github.com/thanhtungces/Landtech/raw/main/apk/Tung_LandTech-2026.12.27.apk)
+- **Tải trực tiếp file APK:** [Tung_LandTech-2026.12.30.apk](https://github.com/thanhtungces/Landtech/raw/main/apk/Tung_LandTech-2026.12.30.apk)
 
 Sau khi tải về, mở file `.apk` và cho phép cài đặt ứng dụng từ nguồn không xác định (nếu máy hỏi) để cài đặt.
 

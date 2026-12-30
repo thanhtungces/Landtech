@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2026.12.27' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2026.12.30' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
   const DEF = { mode: 'auto', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
@@ -1396,6 +1396,7 @@
     if (measuring) { if (crossOn) $('btnCross').click(); if (staking) setStaking(false); }
     $('btnMeasure').classList.toggle('on', measuring);
     $('measureBox').classList.toggle('hidden', !measuring);
+    document.body.classList.toggle('measuring', measuring);
     syncHudOpen();
     if (measuring) { mMarkers.addTo(map); map.closePopup(); drawMeasure(); }
     else { clearMeasure(); map.removeLayer(mMarkers); }
@@ -1513,6 +1514,7 @@
     }
     $('btnStake').classList.toggle('on', staking);
     $('stakeBox').classList.toggle('hidden', !staking);
+    document.body.classList.toggle('staking', staking);
     syncHudOpen();
     if (staking) updateStakeBox(false);
   }
