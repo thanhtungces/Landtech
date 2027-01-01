@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31 14:34",
+  "updatedAt": "2027-01-01 14:47",
   "source": "Cổng TTĐT Chính phủ (chinhsachonline.chinhphu.vn) – Bộ Nông nghiệp và Môi trường",
   "sourceUrl": "https://chinhsachonline.chinhphu.vn/hoi-dap-ve-quyen-su-dung-dat/t3/12.htm",
   "categories": [
@@ -28,8 +28,28 @@
       "name": "Cấp Giấy chứng nhận (Sổ đỏ)"
     }
   ],
-  "total": 99,
+  "total": 100,
   "items": [
+    {
+      "id": "95476",
+      "title": "Mất giấy tờ mua bán đất viết tay, căn cứ vào đâu để xin cấp sổ đỏ?",
+      "author": "Nguyễn Quỳnh Chi",
+      "date": "31/12/2026",
+      "time": "15:08 31/12/2026",
+      "ts": 1798729680,
+      "url": "https://chinhsachonline.chinhphu.vn/mat-giay-to-mua-ban-dat-viet-tay-can-cu-vao-dau-de-xin-cap-so-do-95476.htm",
+      "agency": "Bộ Nông nghiệp và Môi trường",
+      "cat": "cap-gcn",
+      "laws": [
+        "Luật Đất đai 2024",
+        "Luật Đất đai năm 2024",
+        "Nghị định 151/2025/NĐ-CP",
+        "Nghị định 103/2024/NĐ-CP",
+        "Nghị định 291/2025/NĐ-CP"
+      ],
+      "question": "Bố tôi sinh sống tại thửa đất diện tích 35 m2 từ năm 1987, có hộ khẩu ghi nhận thông tin. Đất mua bán bằng giấy viết tay nhưng đã bị thất lạc giấy tờ trong quá trình xây sửa nhà. Gia đình tôi có chứng từ nộp thuế đất từ năm 1998, hàng xóm liền kề đã ký xác nhận ranh giới đất và xác nhận không tranh chấp. Tôi xin hỏi, gia đình tôi có thể xin cấp Giấy chứng nhận theo khoản 2 Điều 138 Luật Đất đai 2024 không? Nếu được thì phải nộp tiền sử dụng đất như thế nào? Căn cứ văn bản luật nào?",
+      "answer": "Bộ Nông nghiệp và Môi trường trả lời vấn đề này như sau:\n\nNội dung phản ánh của bà là vụ việc cụ thể và cần căn cứ vào hồ sơ lưu trữ, các quy định cụ thể của địa phương đã ban hành theo thẩm để xem xét, giải quyết nên Bộ không có cơ sở trả lời, do đó, Bộ Nông nghiệp và Môi trường thông tin để bà được biết như sau:\n\nĐiều 138 Luật Đất đai năm 2024 đã có quy định việc cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất đối với trường hợp hộ gia đình, cá nhân đang sử dụng đất không có giấy tờ về quyền sử dụng đất mà không vi phạm pháp luật về đất đai, không thuộc trường hợp đất được giao không đúng thẩm quyền.\n\nTại tiết b2(ii), b2(iv) điểm b khoản 3 mục II nội dung C Phần V Phụ lục I của Nghị định số 151/2025/NĐ-CP đã hướng dẫn khi cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất lần đầu (Giấy chứng nhận), đối với trường hợp không có giấy tờ về quyền sử dụng đất \"Việc xác nhận sử dụng đất ổn định được căn cứ vào thời gian và mục đích sử dụng tại một trong các giấy tờ sau: + Biên lai nộp thuế sử dụng đất nông nghiệp, thuế nhà đất; …\"; \"Trường hợp không có giấy tờ về quyền sử dụng đất theo quy định tại Điều 137 Luật Đất đai và thời điểm bắt đầu sử dụng đất thể hiện trên các loại giấy tờ hoặc thông tin quy định nội dung (ii) và nội dung (iii) có sự không thông nhất thì thời điểm bắt đầu sử dụng đất được xác định theo giấy tờ hoặc thông tin có ngày, tháng, năm sử dụng đất sớm nhất\".\n\nBộ Nông nghiệp và Môi trường thông tin đến bà được biết, đối chiếu giữa các giấy tờ của gia đình hiện có và của địa phương đang quản lý để xác định thời điểm sử dụng đất để được giải quyết thực hiện theo quy định.\n\nLiên quan đến chính sách thu tiền sử dụng đất, đề nghị bà nghiên cứu Nghị định số 103/2024/NĐ-CP ngày 30/7/2024 của Chính phủ quy định về tiền sử dụng đất, tiền thuê đất (được sửa đổi, bổ sung tại Nghị định số 291/2025/NĐ-CP ngày 6/11/2025 của Chính phủ) và Nghị định số 50/2026/NĐ-CP ngày 31/1/2026 của Chính phủ để biết, thực hiện. Trường hợp còn vướng mắc, đề nghị bà liên hệ với Bộ Tài chính để được hướng dẫn theo chức năng, nhiệm vụ."
+    },
     {
       "id": "95425",
       "title": "Lệch thông tin sổ đỏ với bản đồ địa chính số, xử lý thế nào?",
