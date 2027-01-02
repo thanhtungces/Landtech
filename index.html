@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#0F3D5E">
   <meta name="format-detection" content="telephone=no">
   <link rel="stylesheet" href="lib/leaflet.css">
-  <link rel="stylesheet" href="css/app.css?v=2026.12.30c">
+  <link rel="stylesheet" href="css/app.css?v=2027.01.03">
 </head>
 <body>
   <div id="map"></div>
@@ -40,6 +40,7 @@
     <button id="btnTime" title="Xem lùi thời gian ảnh vệ tinh">🕘</button>
   </div>
 
+  <div id="visitBox" title="Số lượt mở ứng dụng"></div>
   <div id="coordBox" class="hidden"></div>
   <div id="gpsBox" class="hidden"></div>
   <section id="fInfo" class="hidden"></section>
@@ -84,7 +85,7 @@
   <script src="js/wayback.js?v=2026.12.30c"></script>
   <script src="js/findnav.js?v=2026.11.29e"></script>
   <script src="js/landqa.js?v=2026.12.30"></script>
-  <script src="js/app.js?v=2026.12.30c"></script>
+  <script src="js/app.js?v=2027.01.03"></script>
   <script>
     // bản web / iPhone: chạy offline + xin giữ dữ liệu lâu dài (bản Android không cần)
     if (!window.AndroidBridge && location.protocol === 'https:' && 'serviceWorker' in navigator) {
