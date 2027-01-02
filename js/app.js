@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.2' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.3' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
   const DEF = { mode: 'vn3', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
@@ -467,11 +467,10 @@
       '<div class="fi-card"><div class="fi-l1">' + (head.join(sep) || esc(Ly.name)) + '</div>' + (line2.length ? '<div class="fi-l2">' + line2.join(sep) + '</div>' : '') +
       (chu ? '<div class="fi-l2">' + kv('Chủ sử dụng', esc(chu)) + '</div>' : '') +
       '<div class="fi-src">' + esc(Ly.name) + '</div></div>' +
-      '<div class="fi-btns"><button class="pc">📍 Tọa độ</button><button class="pt">☰ Thuộc tính</button><button class="pd">⬇ CAD</button></div>';
+      '<div class="fi-btns"><button class="pc">📍 Tọa độ</button><button class="pd">⬇ CAD</button></div>';
     box.classList.remove('hidden');
     box.querySelector('.fi-x').onclick = closeInfo;
     box.querySelector('.pc').onclick = () => { box.classList.add('hidden'); Attr.showCoords(Ly, i); };
-    box.querySelector('.pt').onclick = () => { box.classList.add('hidden'); Attr.showTable(Ly, { only: i }); };
     box.querySelector('.pd').onclick = () => { const r = Attr.buildDxf(Ly, [i]); Attr.doSave(Attr.safeName(Ly.name) + '_' + (i + 1) + '.dxf', r.text, 'application/dxf'); };
     box.querySelector('.fi-nav').onclick = () => {
       let p = latlng;
