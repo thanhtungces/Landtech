@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.3' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.4' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
   const DEF = { mode: 'vn3', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
@@ -309,6 +309,19 @@
     if (b && b.isValid()) map.fitBounds(b, { padding: [30, 30], maxZoom: 20 });
     else toast('Không xác định được phạm vi lớp.', true);
   }
+  function zoomAll() {
+    if (!layers.length) return toast('Chưa có bản vẽ nào được mở.', true);
+    const vis = layers.filter(l => l.visible);
+    const list = vis.length ? vis : layers;
+    let all = null;
+    list.forEach(Ly => {
+      const b = boundsOf(Ly);
+      if (b && b.isValid()) all = all ? all.extend(b) : L.latLngBounds(b.getSouthWest(), b.getNorthEast());
+    });
+    if (all && all.isValid()) map.fitBounds(all, { paddingTopLeft: [20, 62], paddingBottomRight: [66, 36], maxZoom: 21 });
+    else toast('Không xác định được phạm vi bản vẽ.', true);
+  }
+  if ($('btnFit')) $('btnFit').onclick = zoomAll;
   function refreshCount() { $('layerCount').textContent = layers.length; }
 
   // Chọn (tô sáng) đối tượng và phóng tới
