@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.1' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.2' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
   const DEF = { mode: 'vn3', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
@@ -22,12 +22,12 @@
   // ---------- Bản đồ ----------
   const map = L.map('map', { zoomControl: false, preferCanvas: true, maxZoom: 22, attributionControl: false }).setView([11.0, 107.2], 9);
 
-  // ---------- Đếm số lượt mở ứng dụng ----------
+  // ---------- Đếm tổng lượt xem trên tất cả các thiết bị ----------
   let appOpens = 0;
   function renderOpens(n) {
     appOpens = n;
     const el = $('visitBox');
-    if (el && n > 0) el.innerHTML = '👁 <b>' + Number(n).toLocaleString('vi-VN') + '</b> lượt mở';
+    if (el && n > 0) el.innerHTML = '👁 <b>' + Number(n).toLocaleString('vi-VN') + '</b> lượt xem';
   }
   (function trackOpens() {
     let localN = 0, cachedG = 0;
@@ -36,21 +36,21 @@
       localStorage.setItem('tlt_opens_local', String(localN));
       cachedG = parseInt(localStorage.getItem('tlt_opens_global') || '0', 10) || 0;
     } catch (e) { localN = 1; }
-    renderOpens(Math.max(localN, cachedG));
+    if (cachedG > 0) renderOpens(cachedG);
+    const fallback = () => { if (!appOpens) renderOpens(Math.max(cachedG, localN)); };
     try {
       const ac = new AbortController();
-      const tm = setTimeout(() => ac.abort(), 6000);
+      const tm = setTimeout(() => { ac.abort(); fallback(); }, 6000);
       fetch('https://abacus.jasoncameron.dev/hit/thanhtungces.github.io-Landtech/opens', { signal: ac.signal, cache: 'no-store' })
         .then(r => r.ok ? r.json() : null)
         .then(d => {
           clearTimeout(tm);
           if (d && typeof d.value === 'number' && d.value > 0) {
-            const val = Math.max(d.value, localN);
-            try { localStorage.setItem('tlt_opens_global', String(val)); } catch (e) { }
-            renderOpens(val);
-          }
-        }).catch(() => clearTimeout(tm));
-    } catch (e) { }
+            try { localStorage.setItem('tlt_opens_global', String(d.value)); } catch (e) { }
+            renderOpens(d.value);
+          } else fallback();
+        }).catch(() => { clearTimeout(tm); fallback(); });
+    } catch (e) { fallback(); }
   })();
 
   const GO = (l) => 'https://mt{s}.google.com/vt/lyrs=' + l + '&x={x}&y={y}&z={z}&hl=vi';
@@ -459,12 +459,6 @@
     if (per != null) line2.push(kv('Chu vi', fmt(per, 2) + ' m'));
     if (nv) line2.push(kv('Số đỉnh', nv));
     if (area != null && area > 10000) line2.push(kv('', fmt(area / 10000, 4) + ' ha'));
-    let rows = '';
-    Object.keys(props).forEach(k => {
-      if (['color', 'style', 'align'].includes(k) || props[k] == null || props[k] === '') return;
-      const label = k === 'layer' ? (Ly.type === 'DGN' ? 'Level' : 'Layer') : k === 'etype' ? 'Loại' : k;
-      rows += '<tr><td>' + esc(label) + '</td><td>' + esc(props[k]) + '</td></tr>';
-    });
     const box = $('fInfo');
     box.innerHTML =
       '<div class="fi-grip"></div>' +
@@ -473,8 +467,7 @@
       '<div class="fi-card"><div class="fi-l1">' + (head.join(sep) || esc(Ly.name)) + '</div>' + (line2.length ? '<div class="fi-l2">' + line2.join(sep) + '</div>' : '') +
       (chu ? '<div class="fi-l2">' + kv('Chủ sử dụng', esc(chu)) + '</div>' : '') +
       '<div class="fi-src">' + esc(Ly.name) + '</div></div>' +
-      '<div class="fi-btns"><button class="pc">📍 Tọa độ</button><button class="pt">☰ Thuộc tính</button><button class="pd">⬇ CAD</button></div>' +
-      (rows ? '<details class="fi-more"><summary>Tất cả thuộc tính</summary><table>' + rows + '</table></details>' : '');
+      '<div class="fi-btns"><button class="pc">📍 Tọa độ</button><button class="pt">☰ Thuộc tính</button><button class="pd">⬇ CAD</button></div>';
     box.classList.remove('hidden');
     box.querySelector('.fi-x').onclick = closeInfo;
     box.querySelector('.pc').onclick = () => { box.classList.add('hidden'); Attr.showCoords(Ly, i); };
@@ -1165,7 +1158,7 @@
     openSheet('Giới thiệu', '<div class="about"><div class="logo">LT</div><h3>' + APP.name + '</h3><div class="hint">Phiên bản ' + APP.version + '</div>' +
       '<p>Xem, tra cứu và biên tập bản đồ địa chính trên điện thoại.</p>' +
       '<table><tr><td>Tác giả</td><td><b>' + APP.author + '</b></td></tr><tr><td>Đơn vị</td><td>' + APP.unit + '</td></tr><tr><td>Điện thoại</td><td><a href="tel:' + APP.phone + '">' + APP.phone + '</a></td></tr>' +
-      (appOpens > 0 ? '<tr><td>Lượt mở</td><td><b>' + Number(appOpens).toLocaleString('vi-VN') + '</b> lượt</td></tr>' : '') + '</table>' +
+      (appOpens > 0 ? '<tr><td>Tổng lượt xem</td><td><b>' + Number(appOpens).toLocaleString('vi-VN') + '</b> lượt (mọi thiết bị)</td></tr>' : '') + '</table>' +
       '<div class="hint" style="margin-top:12px">Định dạng đọc: Shapefile, GeoJSON, File Geodatabase (.gdb nén zip), KML, KMZ, DGN V7 và V8, DWG, DXF. ' +
       'Chức năng: tắt/bật Layer–Level, tra cứu tờ/thửa/chủ, sửa bảng thuộc tính, bảng tọa độ VN-2000, xuất CAD (DXF) để cắm mốc.</div>' +
       '<div class="hint">© ' + new Date().getFullYear() + ' ' + APP.author + '. Bảo lưu mọi quyền.</div></div>');

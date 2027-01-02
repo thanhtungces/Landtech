@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.tunglandtech.app"
-    android:versionCode="202701031"
-    android:versionName="2027.01.03.1">
+    android:versionCode="202701032"
+    android:versionName="2027.01.03.2">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
 
