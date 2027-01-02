@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03' };
+  const APP = { name: 'Tung_LandTech', author: 'Nguyễn Thanh Tùng', unit: 'Đội đo đạc – Văn phòng đăng ký đất đai thành phố Đồng Nai', phone: '0356198189', version: '2027.01.03.1' };
 
   // ---------- Cài đặt (lưu cục bộ) ----------
   const DEF = { mode: 'vn3', lon0: 107.75, swap: 'auto', usePrj: true, base: 'gsat', labels: true, textMinPx: 3, textScale: 1, dgnUor: 0, prov: 'Đồng Nai', closeLevels: '10,23,31,32', closeTol: 0.1, autoClose: true, autoSave: true, luAlpha: 0 };
@@ -20,8 +20,7 @@
   window.__dgnUor = S.dgnUor || 0;
 
   // ---------- Bản đồ ----------
-  const map = L.map('map', { zoomControl: false, preferCanvas: true, maxZoom: 22, attributionControl: true }).setView([11.0, 107.2], 9);
-  map.attributionControl.setPrefix(APP.name + ' © ' + APP.author + ' · ĐT ' + APP.phone);
+  const map = L.map('map', { zoomControl: false, preferCanvas: true, maxZoom: 22, attributionControl: false }).setView([11.0, 107.2], 9);
 
   // ---------- Đếm số lượt mở ứng dụng ----------
   let appOpens = 0;
@@ -423,11 +422,9 @@
   }
   map.on('zoomend', () => { if (geomSel) showGeomLabels(geomSel.Ly, geomSel.f); });
 
-  // ---------- Popup nổi thông tin thửa đất ----------
+  // ---------- Khung thông tin thửa (dưới đáy màn hình) ----------
   const pick = (o, keys) => { for (const k of Object.keys(o)) { if (keys.includes(k.toLowerCase().replace(/[^a-z0-9]/g, ''))) { const v = o[k]; if (v != null && v !== '') return v; } } return ''; };
-  let featurePopup = null;
   function closeInfo() {
-    if (featurePopup) { map.closePopup(featurePopup); featurePopup = null; }
     $('fInfo').classList.add('hidden');
     clearGeomLabels();
     if (selLy && selLy.fast) selLy.fast.setSelection(null);
@@ -468,66 +465,36 @@
       const label = k === 'layer' ? (Ly.type === 'DGN' ? 'Level' : 'Layer') : k === 'etype' ? 'Loại' : k;
       rows += '<tr><td>' + esc(label) + '</td><td>' + esc(props[k]) + '</td></tr>';
     });
-    const curCol = f.markColor || '';
-    const dots = MARK_COLORS.map(m => '<button class="fc-dot' + (curCol.toLowerCase() === m.c.toLowerCase() ? ' on' : '') + '" data-c="' + m.c + '" title="' + esc(m.n) + '" style="background:' + m.c + '"></button>').join('');
-    const box = document.createElement('div');
-    box.className = 'fi-pop';
+    const box = $('fInfo');
     box.innerHTML =
+      '<div class="fi-grip"></div>' +
       '<div class="fi-head"><div class="fi-title">🧭 ' + (f.kind === 'polygon' ? 'Thông tin thửa đất' : 'Thông tin đối tượng') + '</div>' +
-      '<button class="fi-nav">🚗 Dẫn đường</button></div>' +
+      '<button class="fi-nav"><span class="fi-car">🚗</span>Dẫn đường</button><button class="fi-x" aria-label="Đóng">✕</button></div>' +
       '<div class="fi-card"><div class="fi-l1">' + (head.join(sep) || esc(Ly.name)) + '</div>' + (line2.length ? '<div class="fi-l2">' + line2.join(sep) + '</div>' : '') +
       (chu ? '<div class="fi-l2">' + kv('Chủ sử dụng', esc(chu)) + '</div>' : '') +
       '<div class="fi-src">' + esc(Ly.name) + '</div></div>' +
-      '<div class="fi-colors"><span class="fc-lab">Màu:</span><div class="fc-list">' + dots +
-      '<label class="fc-pick" title="Chọn màu khác"><input type="color" class="fc-inp" value="' + esc(curCol || '#22c55e') + '"><span>🎨</span></label>' +
-      '<button class="fc-clr' + (curCol ? '' : ' hidden') + '" title="Bỏ màu (về mặc định)">↺ Bỏ</button></div></div>' +
       '<div class="fi-btns"><button class="pc">📍 Tọa độ</button><button class="pt">☰ Thuộc tính</button><button class="pd">⬇ CAD</button></div>' +
       (rows ? '<details class="fi-more"><summary>Tất cả thuộc tính</summary><table>' + rows + '</table></details>' : '');
-    L.DomEvent.disableClickPropagation(box);
-    L.DomEvent.disableScrollPropagation(box);
-    const syncColorUI = (c) => {
-      box.querySelectorAll('.fc-dot').forEach(b => b.classList.toggle('on', !!c && b.dataset.c.toLowerCase() === c.toLowerCase()));
-      box.querySelector('.fc-clr').classList.toggle('hidden', !c);
-      if (c) box.querySelector('.fc-inp').value = c;
-    };
-    box.querySelectorAll('.fc-dot').forEach(b => b.onclick = () => { setFeatureColor(Ly, fis, b.dataset.c); syncColorUI(b.dataset.c); });
-    box.querySelector('.fc-inp').oninput = (e) => { setFeatureColor(Ly, fis, e.target.value); syncColorUI(e.target.value); };
-    box.querySelector('.fc-clr').onclick = () => { setFeatureColor(Ly, fis, null); syncColorUI(null); };
-    box.querySelector('.pc').onclick = () => { closeInfo(); Attr.showCoords(Ly, i); };
-    box.querySelector('.pt').onclick = () => { closeInfo(); Attr.showTable(Ly, { only: i }); };
+    box.classList.remove('hidden');
+    box.querySelector('.fi-x').onclick = closeInfo;
+    box.querySelector('.pc').onclick = () => { box.classList.add('hidden'); Attr.showCoords(Ly, i); };
+    box.querySelector('.pt').onclick = () => { box.classList.add('hidden'); Attr.showTable(Ly, { only: i }); };
     box.querySelector('.pd').onclick = () => { const r = Attr.buildDxf(Ly, [i]); Attr.doSave(Attr.safeName(Ly.name) + '_' + (i + 1) + '.dxf', r.text, 'application/dxf'); };
-    let anchor = latlng;
-    if (!anchor && f.pts && f.pts.length) {
-      const ll = Ly.P(f.pts[0]); anchor = L.latLng(ll[0], ll[1]);
-    }
-    if (f.kind === 'polygon') {
-      try { const c = Attr.labelPoint(f.pts.map(q => ({ E: q[0], N: q[1] }))); const ll = Ly.P([c.E, c.N]); if (!anchor) anchor = L.latLng(ll[0], ll[1]); } catch (e) { }
-    }
     box.querySelector('.fi-nav').onclick = () => {
-      let p = anchor;
+      let p = latlng;
       if (f.kind === 'polygon') { try { const c = Attr.labelPoint(f.pts.map(q => ({ E: q[0], N: q[1] }))); const ll = Ly.P([c.E, c.N]); p = L.latLng(ll[0], ll[1]); } catch (e) { } }
       FindNav.navTo(p.lat, p.lng, Ly.name + (thua !== '' ? ' · ' + (to !== '' ? 'tờ ' + to + ' ' : '') + 'thửa ' + thua : ''));
     };
-    if (f.kind === 'polygon' || f.kind === 'line') geomSel = { Ly, f };
-    showGeomLabels(Ly, f);
-    featurePopup = L.popup({
-      className: 'parcel-popup',
-      maxWidth: Math.min(360, window.innerWidth - 36),
-      minWidth: 250,
-      autoPan: true,
-      autoPanPaddingTopLeft: [12, 64],
-      autoPanPaddingBottomRight: [12, 28]
-    }).setLatLng(anchor || map.getCenter()).setContent(box).openOn(map);
-  }
-  map.on('popupclose', (e) => {
-    if (featurePopup && e.popup === featurePopup) {
-      featurePopup = null;
-      clearGeomLabels();
-      if (selLy && selLy.fast) selLy.fast.setSelection(null);
-    } else if ($('fInfo').classList.contains('hidden') && selLy && selLy.fast) {
-      selLy.fast.setSelection(null);
+    // đưa cả thửa vào khoảng trống phía trên khung thông tin
+    if (f.kind === 'polygon' || f.kind === 'line') {
+      const b = L.latLngBounds(f.pts.map(p => { const ll = Ly.P(p); return [ll[0], ll[1]]; }));
+      const h = box.offsetHeight || 220;
+      geomSel = { Ly, f };
+      map.fitBounds(b, { paddingTopLeft: [46, 120], paddingBottomRight: [46, h + 40], maxZoom: 20 });
     }
-  });
+    showGeomLabels(Ly, f);
+  }
+  map.on('popupclose', () => { if ($('fInfo').classList.contains('hidden') && selLy && selLy.fast) selLy.fast.setSelection(null); });
 
   // ---------- Mở file ----------
   $('btnOpen').onclick = () => $('fileInput').click();
